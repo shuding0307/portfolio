@@ -54,7 +54,7 @@ describe("content", () => {
     const tbd = projects.flatMap((p) =>
       Object.values(p.views).flatMap((v) => v?.details.filter((d) => d.tbd).map(() => p.id) ?? []),
     );
-    expect(tbd).toEqual(expect.arrayContaining(["tripick", "ai-cut-editor"]));
+    expect(tbd).toEqual(expect.arrayContaining(["ai-cut-editor", "ttokttok"]));
   });
 });
 

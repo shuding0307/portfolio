@@ -161,3 +161,7 @@ body { margin: 0; background: #fff; word-break: keep-all; -webkit-font-smoothing
 .pf .skip:focus { left: 12px; }
 .pf h3.pill { margin: 0; }
 @container (max-width: 460px) { .pf .nav .wrap { gap: 6px; } .pf .lang a, .pf .role a { padding: 5px 8px; } .pf .nav b { font-size: 16px; } }
+.pf .plinks { display: flex; flex-wrap: wrap; gap: 8px; }
+.pf .plinks a { font-size: 13px; font-weight: 600; color: var(--m-navy); text-decoration: none; border: 1.5px solid var(--m-line); border-radius: 999px; padding: 5px 12px; transition: border-color .15s, color .15s; }
+.pf .plinks a:hover { border-color: var(--m-pink); color: var(--m-pink); }
+.pf .plinks a:focus-visible { outline: 2px solid var(--m-pink); outline-offset: 2px; }

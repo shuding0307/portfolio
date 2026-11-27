@@ -176,6 +176,15 @@ export function Portfolio({ role, lang }: { role: Role; lang: Lang }) {
                         ))}
                       </dl>
                     </details>
+                    {view.links && (
+                      <div className="plinks">
+                        {view.links.map((link) => (
+                          <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer">
+                            {tx(link.label)} ↗
+                          </a>
+                        ))}
+                      </div>
+                    )}
                     {project.live && (
                       <a className="live" href={project.live} target="_blank" rel="noopener noreferrer">
                         {tx(ui.live)}
