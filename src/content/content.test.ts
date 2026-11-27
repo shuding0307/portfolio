@@ -71,7 +71,7 @@ describe("project pages", () => {
 
   it("sorts the full list newest first with unknown dates last", () => {
     const ids = byStartDesc(projectsFor("pm")).map((x) => x.project.id);
-    expect(ids).toEqual(["baeugo", "augu", "tripick", "uni-pass", "planu", "vsgg", "ttokttok"]);
+    expect(ids).toEqual(["baeugo", "augu", "tripick", "uni-pass", "ttokttok", "planu", "vsgg"]);
   });
 
   it("builds project paths under each version", () => {

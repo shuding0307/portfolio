@@ -698,6 +698,7 @@ export const projects: Project[] = [
   },
   {
     id: "ttokttok",
+    start: "2026-03",
     name: { en: "Ttokttok-i", ko: "똑똑이" },
     tone: "pink",
     background: {
