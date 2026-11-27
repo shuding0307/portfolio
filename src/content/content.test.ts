@@ -1,0 +1,70 @@
+import { describe, expect, it } from "vitest";
+import { plain } from "@/components/Rich";
+import { pathFor, ROLES } from "@/lib/i18n";
+import { projectOrder, projects, projectsFor } from "./projects";
+import * as site from "./site";
+
+const HANGUL = /[ㄱ-ㆎ가-힣]/;
+
+/** Every { en, ko } pair anywhere in the content. */
+function localizedPairs(value: unknown, at = "root"): { at: string; en: string; ko: string }[] {
+  if (value === null || typeof value !== "object") return [];
+  const keys = Object.keys(value);
+  if (keys.length === 2 && keys.includes("en") && keys.includes("ko")) {
+    const v = value as { en: unknown; ko: unknown };
+    return [{ at, en: String(v.en), ko: String(v.ko) }];
+  }
+  return keys.flatMap((k) => localizedPairs((value as Record<string, unknown>)[k], `${at}.${k}`));
+}
+
+const allContent = { site, projects };
+const pairs = localizedPairs(allContent);
+
+describe("content", () => {
+  it("has both languages filled in for every string", () => {
+    expect(pairs.length).toBeGreaterThan(100);
+    for (const p of pairs) {
+      expect(p.en.trim(), `${p.at}.en`).not.toBe("");
+      expect(p.ko.trim(), `${p.at}.ko`).not.toBe("");
+    }
+  });
+
+  it("keeps Korean out of the English version", () => {
+    for (const p of pairs) expect(HANGUL.test(p.en), `${p.at}.en: ${p.en}`).toBe(false);
+  });
+
+  it("resolves every project in each version's order, without duplicates", () => {
+    for (const role of ROLES) {
+      expect(() => projectsFor(role)).not.toThrow();
+      expect(new Set(projectOrder[role]).size).toBe(projectOrder[role].length);
+    }
+  });
+
+  it("leads the PM version with the Douzone scope work and the course project", () => {
+    expect(projectOrder.pm.slice(0, 2)).toEqual(["douzone", "graduation"]);
+  });
+
+  it("does not mention GA4 or React.memo anywhere", () => {
+    const text = JSON.stringify(allContent);
+    expect(text).not.toMatch(/GA4/i);
+    expect(text).not.toMatch(/React\.memo|useMemo|memoiz/i);
+  });
+
+  it("marks unknown results as to-be-added instead of inventing them", () => {
+    const tbd = projects.flatMap((p) =>
+      Object.values(p.views).flatMap((v) => v?.details.filter((d) => d.tbd).map(() => p.id) ?? []),
+    );
+    expect(tbd).toEqual(expect.arrayContaining(["tripick", "ai-cut-editor"]));
+  });
+});
+
+describe("helpers", () => {
+  it("strips rich-text markup for metadata", () => {
+    expect(plain("a **b** ==c==")).toBe("a b c");
+  });
+
+  it("puts English at the root and Korean under /ko", () => {
+    expect(pathFor("pm", "en")).toBe("/pm");
+    expect(pathFor("frontend", "ko")).toBe("/ko/frontend");
+  });
+});
