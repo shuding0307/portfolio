@@ -10,6 +10,17 @@ import type { Role, Text } from "@/lib/i18n";
 
 export type Detail = { label: Text; body: Text; tbd?: boolean };
 
+export type Background = { business: Text; pain: Text };
+
+export type Outcome = {
+  /** What worked, with numbers where they exist. */
+  wins: Text[];
+  /** What didn't go well, and what I'd do differently. */
+  miss?: { what: Text; next?: Text };
+  /** A lesson that isn't a miss. */
+  lesson?: Text;
+};
+
 export type Case = { title: Text; problem: Text; solution: Text; result?: Text };
 
 export type ProjectView = {
@@ -31,13 +42,14 @@ export type Project = {
   /** pink = team project, navy = solo or company */
   tone: "pink" | "navy";
   live?: string;
+  /** Business context and the user's pain point. Shared by both versions. */
+  background?: Background;
+  /** Overall result: wins, and any miss with a retrospective. Shared by both versions. */
+  outcome?: Outcome;
   views: Partial<Record<Role, ProjectView>>;
 };
 
-const PROBLEM: Text = { en: "Problem", ko: "문제" };
-const SOLUTION: Text = { en: "Solution", ko: "해결" };
-const DID: Text = { en: "What I did", ko: "한 일" };
-const RESULT: Text = { en: "Result", ko: "결과" };
+const ROLE: Text = { en: "My role", ko: "내 역할" };
 
 export const projects: Project[] = [
   {
@@ -45,6 +57,27 @@ export const projects: Project[] = [
     name: "VSGG",
     tone: "pink",
     live: "https://vsgg.co.kr/",
+    background: {
+      business: {
+        en: "A community where League of Legends players upload game-play clips and other players vote on who was at fault. A live service I worked on for 2 years and 4 months.",
+        ko: "롤 플레이어가 플레이 영상을 올리고, 누구 잘못인지 다른 플레이어들의 투표로 판정받는 커뮤니티. 2년 4개월 동안 함께 운영한 라이브 서비스입니다.",
+      },
+      pain: {
+        en: "On mobile the home page took 4.14 seconds to show its main content, so visitors waited before they could watch or vote.",
+        ko: "모바일에서 홈 화면의 주요 콘텐츠가 보이기까지 4.14초가 걸려, 들어오자마자 영상을 보거나 투표하기 전에 기다려야 했습니다.",
+      },
+    },
+    outcome: {
+      wins: [
+        { en: "Mobile Lighthouse 82 → 97", ko: "모바일 Lighthouse 82 → 97" },
+        { en: "LCP 4.14s → 2.33s (−44%), first-load JS 206 kB → 116 kB (−44%)", ko: "LCP 4.14초 → 2.33초(−44%), 첫 로드 JS 206 kB → 116 kB(−44%)" },
+        { en: "Voting, result graphs, disputes and new vote types shipped through reviewed PRs over 2+ years", ko: "2년 넘게 PR 리뷰를 거쳐 투표, 결과 그래프, 이의제기, 새 투표 유형 출시" },
+      ],
+      lesson: {
+        en: "User experience improves not from one feature but from finding, measuring and fixing friction again and again over a long time.",
+        ko: "사용자 경험은 기능 한 번 추가로 좋아지는 게 아니라, 불편을 발견하고 측정하고 개선하는 일을 오래 반복할 때 좋아진다는 걸 배웠습니다.",
+      },
+    },
     views: {
       frontend: {
         when: { en: "Jun 2024 – Oct 2026 · Frontend Engineer", ko: "2024.06 – 2026.10 · 프론트엔드" },
@@ -59,28 +92,24 @@ export const projects: Project[] = [
           { en: "**2+ yrs** live", ko: "**2년+** 운영" },
         ],
         stack: "Next.js · TypeScript · React Query · Zustand · Tailwind CSS",
-        details: [
+        cases: [
           {
-            label: PROBLEM,
-            body: {
+            title: { en: "Slow mobile first load", ko: "느린 모바일 첫 화면" },
+            problem: {
               en: "The mobile home page loaded slowly: LCP 4.14s and 206 kB of First Load JS.",
               ko: "모바일 홈 화면 로딩이 느렸습니다. LCP 4.14초, First Load JS 206 kB였습니다.",
             },
-          },
-          {
-            label: SOLUTION,
-            body: {
+            solution: {
               en: "Prefetched data on the server with React Query hydration, split mobile and desktop code, and removed unused libraries.",
               ko: "React Query hydration으로 서버에서 데이터를 미리 불러오고, 모바일·데스크톱 코드를 나누고, 쓰지 않는 라이브러리를 정리했습니다.",
             },
-          },
-          {
-            label: RESULT,
-            body: {
+            result: {
               en: "Lighthouse 82 → 97, LCP 4.14s → 2.33s, First Load JS 206 kB → 116 kB.",
               ko: "Lighthouse 82 → 97, LCP 4.14초 → 2.33초, First Load JS 206 kB → 116 kB.",
             },
           },
+        ],
+        details: [
         ],
       },
       pm: {
@@ -91,28 +120,24 @@ export const projects: Project[] = [
           ko: "누가 시키기 전에 페이지가 느리다는 걸 느끼고 측정해서 구체적인 문제로 바꿨습니다. 다른 파트에서 오류가 나면 네트워크 탭과 콘솔로 원인을 좁힌 뒤 수정 방안과 함께 넘기는 걸 원칙으로 했습니다.",
         },
         highlights: ["Lighthouse **82 → 97**", "LCP **−44%**", { en: "**2+ yrs** live", ko: "**2년+** 운영" }],
-        details: [
+        cases: [
           {
-            label: PROBLEM,
-            body: {
+            title: { en: "A slowness nobody had flagged", ko: "아무도 짚지 않은 느림" },
+            problem: {
               en: "Mobile pages loaded slowly: Lighthouse 82, LCP 4.14s, 206 kB of first-load JS.",
               ko: "모바일 페이지가 느렸습니다. Lighthouse 82점, LCP 4.14초, 첫 로드 JS 206 kB였습니다.",
             },
-          },
-          {
-            label: DID,
-            body: {
+            solution: {
               en: "Applied SSR with React Query hydration, code splitting and dependency cleanup, and shipped through reviewed PRs.",
               ko: "React Query hydration을 활용한 SSR, 코드 스플리팅, 의존성 정리를 적용하고 PR 리뷰를 거쳐 반영했습니다.",
             },
-          },
-          {
-            label: RESULT,
-            body: {
+            result: {
               en: "Lighthouse 82 → 97, LCP 4.14s → 2.33s, first-load JS 206 kB → 116 kB.",
               ko: "Lighthouse 82 → 97, LCP 4.14초 → 2.33초, 첫 로드 JS 206 kB → 116 kB.",
             },
           },
+        ],
+        details: [
         ],
       },
     },
@@ -122,6 +147,33 @@ export const projects: Project[] = [
     name: "Augu",
     tone: "navy",
     live: "https://www.augu.site/",
+    background: {
+      business: {
+        en: "The creator economy was about $250B in 2023 and is projected to reach $480B by 2027 (Goldman Sachs). Yet Instagram Insights gives numbers without interpretation, management SaaS is priced for agencies, general AI chatbots aren't grounded in your own data, and consulting is expensive and stops after you post.",
+        ko: "크리에이터 경제는 2023년 약 2,500억 달러에서 2027년 4,800억 달러로 커질 전망입니다(Goldman Sachs). 그런데 인스타그램 인사이트는 해석 없이 지표만 보여주고, SNS 관리 SaaS는 에이전시용 가격이고, 범용 AI 챗봇은 내 계정 데이터에 근거하지 않고, 컨설팅은 비싸고 게시 후까지 따라와 주지 않습니다.",
+      },
+      pain: {
+        en: "Beginner creators can't find their strengths and point of difference, and can't turn how a post performed into what to do next. Reels full of growth tips and consulting requests showed how many people wanted this.",
+        ko: "초보 크리에이터는 자신의 강점과 차별점을 찾기 어렵고, 콘텐츠 성과를 다음 전략으로 잇지 못합니다. 계정 성장 팁 릴스와 컨설팅 요청이 끊이지 않는 데서 이 수요를 확인했습니다.",
+      },
+    },
+    outcome: {
+      wins: [
+        { en: "394 visitors in under 4 weeks after a solo launch", ko: "혼자 출시해 4주 안에 방문자 394명" },
+        { en: "Excellence Award for the business plan, KNU AI·SW Startup Challenge Camp 2026", ko: "2026 강원대 AI·SW 창업도전캠프 사업계획서 발표 우수상" },
+        { en: "Prompts improved through 9 versions; redesigned MVP now recruiting testers", ko: "프롬프트 9차 개선, 다시 설계한 MVP로 테스터 모집 중" },
+      ],
+      miss: {
+        what: {
+          en: "Recruiting creators to test the product was harder than building it.",
+          ko: "서비스를 테스트할 크리에이터를 모으는 일이 만드는 일보다 어려웠습니다.",
+        },
+        next: {
+          en: "Plan from the start how to reach the people who need it and turn that into real use, not only how to build it.",
+          ko: "좋은 서비스를 만드는 것에서 끝내지 않고, 필요한 사용자에게 알리고 실제 사용으로 잇는 방법까지 처음부터 계획하겠습니다.",
+        },
+      },
+    },
     views: {
       frontend: {
         when: {
@@ -138,28 +190,24 @@ export const projects: Project[] = [
           { en: "Excellence Award", ko: "우수상" },
         ],
         stack: "Next.js · TypeScript · OpenAI & Gemini APIs · Apify · Vercel",
-        details: [
+        cases: [
           {
-            label: PROBLEM,
-            body: {
+            title: { en: "Inconsistent, costly AI analysis", ko: "들쭉날쭉하고 비싼 AI 분석" },
+            problem: {
               en: "Early analysis results were inconsistent and API calls were costly.",
               ko: "초기 분석 결과의 품질이 들쭉날쭉했고 API 비용이 컸습니다.",
             },
-          },
-          {
-            label: SOLUTION,
-            body: {
+            solution: {
               en: "Iterated the prompts through 9 versions, then changed them to reflect each user's captions and speaking style after feedback said results weren't personal enough.",
               ko: "프롬프트를 9차례 개선했고, \"개인화가 부족하다\"는 피드백을 받은 뒤 사용자의 캡션과 영상 말투를 반영하도록 바꿨습니다.",
             },
-          },
-          {
-            label: RESULT,
-            body: {
+            result: {
               en: "394 visitors in under 4 weeks and an Excellence Award at the KNU AI·SW Startup Challenge Camp.",
               ko: "4주 만에 방문자 394명, 강원대 AI·SW 창업 챌린지 캠프 우수상.",
             },
           },
+        ],
+        details: [
         ],
       },
       pm: {
@@ -173,47 +221,29 @@ export const projects: Project[] = [
           { en: "Market & competitor research", ko: "시장·경쟁 조사" },
           { en: "Excellence Award", ko: "우수상" },
         ],
+        cases: [
+          {
+            title: { en: "A hypothesis that was only half right", ko: "절반만 맞은 가설" },
+            problem: {
+              en: "I bet that analysis grounded in a creator's own account data would beat general AI. But the first answers were thin, and users said the results weren't personal enough.",
+              ko: "범용 AI와 달리 내 계정 데이터에 근거한 분석이면 초보 크리에이터가 쓸 이유가 생긴다고 봤습니다. 하지만 첫 AI 응답은 허술했고, 사용자들은 개인화가 부족하다고 했습니다.",
+            },
+            solution: {
+              en: "Went back to the problem definition and redesigned the target, problem and features. Iterated the prompts through 9 versions so the analysis reflects each user's captions and speaking style, which also improved output quality and cut API cost.",
+              ko: "기능을 더 붙이기보다 문제 정의로 돌아가 타겟, 문제, 기능을 다시 설계했습니다. 사용자의 캡션과 영상 말투를 반영하도록 프롬프트를 9차례 개선해 결과 품질을 높이고 API 비용도 줄였습니다.",
+            },
+            result: {
+              en: "The redesigned MVP is built and recruiting testers.",
+              ko: "다시 설계한 MVP를 완성해 테스터를 모집하고 있습니다.",
+            },
+          },
+        ],
         details: [
-          {
-            label: PROBLEM,
-            body: {
-              en: "Beginner creators can't find their strengths and point of difference, and can't connect how a post performed to what to do next.",
-              ko: "초보 크리에이터가 자신의 강점과 차별점을 찾지 못하고, 콘텐츠 성과를 다음 전략으로 연결하기 어렵습니다.",
-            },
-          },
-          {
-            label: { en: "Market", ko: "시장" },
-            body: {
-              en: "Creator economy about $250B in 2023, projected $480B by 2027 (Goldman Sachs, 2023). Social media management software $31.2B in 2025, growing 22% a year (Straits Research).",
-              ko: "크리에이터 경제 약 2,500억 달러(2023), 2027년 4,800억 달러 전망(Goldman Sachs, 2023). 소셜미디어 관리 SW 시장 312억 달러(2025), 연 22% 성장(Straits Research).",
-            },
-          },
-          {
-            label: { en: "Gap", ko: "기존 도구" },
-            body: {
-              en: "Instagram Insights shows numbers but no interpretation or next step. Management SaaS is built for agencies and priced for them. General AI chatbots give generic ideas not grounded in your own data. Courses and consulting are expensive and don't track results after you post. None of them closes a personal strategy loop.",
-              ko: "인스타그램 인사이트는 지표만 있고 해석과 다음 행동 제안이 없습니다. SNS 관리 SaaS는 기업·에이전시용이라 기능과 가격이 개인에게 과합니다. 범용 AI 챗봇은 내 계정 데이터에 근거하지 않은 일반론이 많고, 강의·컨설팅은 비싸고 게시 후 결과를 계속 추적해 주지 않습니다. 개인화된 전략 루프를 닫아 주는 도구가 없었습니다.",
-            },
-          },
           {
             label: { en: "User flow", ko: "사용자 흐름" },
             body: {
               en: "Account diagnosis → brand discovery → content planning → posting → performance analysis → strategy update, then around again.",
               ko: "계정 진단 → 브랜드 발견 → 콘텐츠 기획 → 게시 → 성과 분석 → 전략 개선, 그리고 다시 반복.",
-            },
-          },
-          {
-            label: DID,
-            body: {
-              en: "Idea discovery, market and competitor research, service planning, UX/UI design, technical review and development. After launch, changed the prompts to reflect each user's captions and speaking style when feedback said results weren't personal enough, and later redesigned the target, problem definition and features.",
-              ko: "아이디어 발굴, 시장·경쟁사 조사, 서비스 기획, UX/UI 설계, 기술 검토와 개발을 맡았습니다. 출시 후 \"개인화가 부족하다\"는 피드백에 맞춰 사용자의 캡션과 영상 말투를 반영하도록 프롬프트를 고쳤고, 이후 타겟, 문제 정의, 기능을 다시 설계했습니다.",
-            },
-          },
-          {
-            label: RESULT,
-            body: {
-              en: "394 visitors in under 4 weeks and an Excellence Award for the business plan at the KNU AI·SW Startup Challenge Camp 2026. The redesigned MVP is built and recruiting testers, which taught me that finding first users and marketing matter as much as building.",
-              ko: "4주 안에 방문자 394명, 2026 강원대 AI·SW 창업도전캠프 사업계획서 발표 수상. 다시 설계한 MVP는 완성해 테스터를 모집하고 있고, 이 과정에서 제품을 만드는 것만큼 초기 사용자 확보와 마케팅이 중요하다는 걸 배웠습니다.",
             },
           },
         ],
@@ -224,6 +254,27 @@ export const projects: Project[] = [
     id: "planu",
     name: "PlanU",
     tone: "pink",
+    background: {
+      business: {
+        en: "Friends, study groups and project teams coordinate plans again and again. Existing scheduling tools only let you pick days of the week and times.",
+        ko: "친구 약속, 스터디, 팀 프로젝트처럼 일정을 반복해서 맞춰야 하는 모임이 많습니다. 기존 일정 조율 서비스는 요일과 시간만 고를 수 있었습니다.",
+      },
+      pain: {
+        en: "In a group chat, schedules shared one by one get buried as messages pile up, and nobody can see which days this month work for everyone.",
+        ko: "단체 채팅방에서는 각자 공유한 일정이 메시지에 묻히고, 이번 달 중 다 같이 되는 날을 한눈에 보기 어렵습니다.",
+      },
+    },
+    outcome: {
+      wins: [
+        { en: "Deployed with a separate React frontend and Java backend", ko: "React 프론트엔드와 Java 백엔드를 분리한 구조로 배포" },
+        { en: "Real-time chat with read receipts, unread counts and image sharing", ko: "읽음 처리, 안 읽은 사람 수, 이미지 전송을 갖춘 실시간 채팅" },
+        { en: "Led a team of 6 to launch in 10 months, with 3 QA rounds over 13 scenarios", ko: "6인 팀을 이끌어 10개월 만에 출시, 13개 시나리오 3차 QA" },
+      ],
+      lesson: {
+        en: "Agreeing on API specs and data structures with the backend matters as much as the features, and building a product is a different problem from launching it to a market.",
+        ko: "기능이 맞물리는 서비스에서는 백엔드와 API 명세·데이터 구조를 맞추는 협업이 기능만큼 중요하고, 제품을 만드는 것과 시장에 내놓는 것은 다른 문제라는 걸 배웠습니다.",
+      },
+    },
     views: {
       frontend: {
         when: {
@@ -242,28 +293,24 @@ export const projects: Project[] = [
         ],
         stack: "React · TypeScript · React Query · Zustand · STOMP · SCSS Modules",
         links: [{ label: "GitHub", href: "https://github.com/Plan-You/PlanU-FE" }],
-        details: [
+        cases: [
           {
-            label: PROBLEM,
-            body: {
+            title: { en: "Real-time chat for group plans", ko: "그룹 약속을 위한 실시간 채팅" },
+            problem: {
               en: "Sharing availability one by one in a group chat gets harder to compare as messages pile up, so it is hard to see everyone's schedule at a glance.",
               ko: "단체 채팅방에서 각자 일정을 공유하면 메시지가 쌓일수록 비교하기 어렵고, 여러 사람의 일정을 한눈에 보기 어려웠습니다.",
             },
-          },
-          {
-            label: SOLUTION,
-            body: {
+            solution: {
               en: "Built group chat over STOMP and SockJS with date-grouped messages, read receipts, live unread counts and image sending, plus multi-step schedule forms with Zustand. Server data goes through React Query, and components are styled with SCSS Modules.",
               ko: "STOMP·SockJS로 날짜별 메시지 묶음, 읽음 처리, 실시간 안 읽은 사람 수, 이미지 전송을 갖춘 그룹 채팅을 만들고, Zustand로 여러 단계의 일정 폼을 구현했습니다. 서버 데이터는 React Query로 관리하고, 컴포넌트는 SCSS Module로 스타일링했습니다.",
             },
-          },
-          {
-            label: RESULT,
-            body: {
+            result: {
               en: "Built and deployed with a separate React frontend and Java backend, shipping real-time group chat while leading planning as team lead.",
               ko: "React 프론트엔드와 Java 백엔드를 분리한 구조로 개발해 배포까지 했고, 팀장으로 기획을 이끌면서 실시간 그룹 채팅을 완성했습니다.",
             },
           },
+        ],
+        details: [
         ],
       },
       pm: {
@@ -340,17 +387,10 @@ export const projects: Project[] = [
             },
           },
           {
-            label: DID,
+            label: ROLE,
             body: {
               en: "Defined the features from the user\'s side, designed the user flow, wireframes and flowchart, wrote the requirements, and split the work across the team.",
               ko: "사용자 관점에서 기능을 정의하고, 사용자 흐름·와이어프레임·플로우차트와 요구사항을 만들고, 팀에 업무를 나눴습니다.",
-            },
-          },
-          {
-            label: RESULT,
-            body: {
-              en: "Built and deployed with a separate React frontend and Java backend. I learned that agreeing on API specs and data structures across frontend and backend matters as much as the features, and that building a product and launching it to a market are different problems.",
-              ko: "React 프론트엔드와 Java 백엔드를 분리한 구조로 개발해 배포까지 했습니다. 기능이 서로 맞물리는 서비스에서는 프론트와 백엔드가 API 명세와 데이터 구조를 맞추는 협업이 기능만큼 중요하다는 것, 그리고 제품을 만드는 것과 시장에 내놓는 것은 다른 문제라는 것을 배웠습니다.",
             },
           },
         ],
@@ -361,6 +401,22 @@ export const projects: Project[] = [
     id: "fatepet",
     name: "FatePet",
     tone: "pink",
+    background: {
+      business: {
+        en: "A marketplace where pet funeral businesses register their own services and prices, and pet owners find them by location. Built for the KNU Startup Academy Idea Competition.",
+        ko: "반려동물 장례 업체가 서비스와 가격을 직접 등록하고, 보호자가 위치 기반으로 찾는 플랫폼. 강원대 창업아카데미 아이디어 경진대회 프로젝트입니다.",
+      },
+      pain: {
+        en: "Owners need to find and compare funeral services nearby, and businesses need to enter and keep up to date a lot of information: details, up to 100 services and up to 10 photos.",
+        ko: "보호자는 가까운 장례 서비스를 찾아 비교해야 하고, 업체는 정보와 서비스 최대 100개, 사진 최대 10장을 입력하고 계속 고쳐야 합니다.",
+      },
+    },
+    outcome: {
+      wins: [
+        { en: "Complete business registration and edit flow", ko: "업체 등록·수정 흐름 완성" },
+        { en: "Excellence Award 2025, one of 3 winning teams among 130 students", ko: "2025 우수상, 130명 중 수상 3팀" },
+      ],
+    },
     views: {
       frontend: {
         when: {
@@ -378,28 +434,24 @@ export const projects: Project[] = [
           { en: "Excellence Award 2025", ko: "2025 우수상" },
         ],
         stack: "Next.js · TypeScript · React Query · Zustand · Tailwind CSS",
-        details: [
+        cases: [
           {
-            label: PROBLEM,
-            body: {
+            title: { en: "A heavy registration form", ko: "입력할 게 많은 등록 화면" },
+            problem: {
               en: "Businesses had to enter a lot at once: details, up to 100 services and up to 10 photos, and then edit them later.",
               ko: "업체가 정보, 서비스 최대 100개, 사진 최대 10장을 한 번에 입력하고 나중에 수정할 수 있어야 했습니다.",
             },
-          },
-          {
-            label: SOLUTION,
-            body: {
+            solution: {
               en: "Sent only the changed fields as a PATCH object, switched the fetcher to FormData for image upload, and moved the duplicate-name check into a useCheckDuplicateName hook that blocks submission until it passes.",
               ko: "바뀐 항목만 PATCH 객체로 보내고, 이미지 업로드를 위해 fetcher를 FormData 전송으로 바꾸고, 업체명 중복 확인을 useCheckDuplicateName 훅으로 분리해 확인 전에는 제출을 막았습니다.",
             },
-          },
-          {
-            label: RESULT,
-            body: {
+            result: {
               en: "A complete registration and edit flow, and an Excellence Award at the KNU Startup Academy Idea Competition 2025.",
               ko: "등록·수정 흐름을 완성했고, 2025 강원대 창업아카데미 아이디어 경진대회 우수상을 받았습니다.",
             },
           },
+        ],
+        details: [
         ],
       },
     },
@@ -408,6 +460,23 @@ export const projects: Project[] = [
     id: "baeugo",
     name: { en: "Douzone Bizon", ko: "더존비즈온" },
     tone: "navy",
+    background: {
+      business: {
+        en: "A Douzone Bizon internship project: BAEUGO, a short-form learning platform for working professionals and those about to start work. The mentor set required features, and the development period was short.",
+        ko: "더존비즈온 인턴십 프로젝트로, (예비) 직장인 대상 숏폼 학습 플랫폼 BAEUGO(배우고)를 만들었습니다. 멘토가 정한 필수 기능이 있었고, 개발 기간은 짧았습니다.",
+      },
+      pain: {
+        en: "Short videos are easy to watch and easy to forget, so the plan made video → quiz → saved mistakes → re-quiz the core of the service.",
+        ko: "짧은 영상은 보기 쉬운 만큼 남는 게 적기 쉬워서, 영상 → 퀴즈 → 오답 저장 → 재출제를 서비스의 핵심으로 기획했습니다.",
+      },
+    },
+    outcome: {
+      wins: [
+        { en: "Database cut from at least 37 tables to 28", ko: "DB 테이블 최소 37개 → 28개" },
+        { en: "Must-have and differentiating features finished by the deadline", ko: "마감 안에 필수와 차별화 기능까지 완성" },
+        { en: "Protected video playback with signed URLs; access control for 3 roles", ko: "signed URL로 보호 영상 재생, 3가지 역할 권한 구분" },
+      ],
+    },
     views: {
       pm: {
         when: { en: "Sep – Nov 2026 · Web Engineer Intern", ko: "2026.09 – 2026.11 · 웹 엔지니어 인턴" },
@@ -461,6 +530,23 @@ export const projects: Project[] = [
     id: "graduation",
     name: { en: "Graduation Checker", ko: "졸업요건 확인 서비스" },
     tone: "pink",
+    background: {
+      business: {
+        en: "A Software Engineering course project in spring 2026, built by a team of 4.",
+        ko: "2026년 1학기 소프트웨어공학 수업의 4인 팀 프로젝트입니다.",
+      },
+      pain: {
+        en: "Once minors and double majors mix, graduation requirements get complicated, and students have to work them out by hand.",
+        ko: "부전공·복수전공이 섞이면 졸업요건이 복잡해져서, 학생이 직접 따져 보기 어렵습니다.",
+      },
+    },
+    outcome: {
+      wins: [
+        { en: "A+", ko: "A+" },
+        { en: "Requirement checks run on calculation logic, so the part that must not be wrong doesn't depend on AI", ko: "틀리면 안 되는 졸업요건 판정은 AI가 아닌 계산 로직으로 처리" },
+        { en: "Teammates sent coffee and gift cards to say thanks", ko: "팀원들이 고맙다며 커피와 기프티콘을 보내줌" },
+      ],
+    },
     views: {
       pm: {
         when: {
@@ -472,28 +558,24 @@ export const projects: Project[] = [
           ko: "부전공·복수전공이 섞이면 복잡해지는 졸업요건을 자동으로 확인해 주는 서비스. 팀장이 정해지지 않았고 아무도 나서지 않아서, 제가 역할을 나누고 디스코드 회의를 진행하며 끝까지 이끌었습니다.",
         },
         highlights: ["**A+**", { en: "Team of 4", ko: "4인 팀" }, { en: "Led without a title", ko: "직책 없이 진행 리드" }],
-        details: [
+        cases: [
           {
-            label: PROBLEM,
-            body: {
+            title: { en: "A team with no lead", ko: "팀장이 없는 팀" },
+            problem: {
               en: "Students had to work out complex graduation requirements by hand when minors and double majors mixed.",
               ko: "부전공·복수전공이 섞이면 학생이 직접 졸업요건을 확인하기가 너무 복잡했습니다.",
             },
-          },
-          {
-            label: DID,
-            body: {
+            solution: {
               en: "Crawled school policies and documents automatically and answered questions with a RAG chatbot, while the requirement check itself ran on calculation logic so the part that must not be wrong did not depend on AI. Split roles, ran meetings, kept decisions and remaining tasks in Notion, built features, and made and gave the final presentation.",
               ko: "학교 정책과 문서를 크롤링으로 자동 수집하고 RAG 챗봇으로 질문에 답하되, 졸업요건 판정은 계산 로직으로 처리해 틀리면 안 되는 부분을 AI에 맡기지 않았습니다. 역할을 나누고, 회의를 진행하고, 결정 사항과 남은 할 일을 Notion에 정리하고, 개발과 발표 자료 제작·발표까지 맡았습니다.",
             },
-          },
-          {
-            label: RESULT,
-            body: {
+            result: {
               en: "A+, and teammates sent coffee and gift cards to say thanks.",
               ko: "A+를 받았고, 팀원들이 고맙다며 커피와 기프티콘을 보내줬습니다.",
             },
           },
+        ],
+        details: [
         ],
       },
     },
@@ -502,6 +584,33 @@ export const projects: Project[] = [
     id: "tripick",
     name: "Tripick",
     tone: "navy",
+    background: {
+      business: {
+        en: "Policy on shrinking regions focuses on bringing in residents, but research argues for growing the \"living population\": visitors who come, stay and spend. The Korea Tourism Organization's 2026 trends also point to local, taste-driven travel.",
+        ko: "지역 소멸 대응 정책은 정주인구 늘리기에 집중되어 있지만, 연구들은 지역에 와서 머물고 소비하는 생활인구를 늘려야 한다고 말합니다. 한국관광공사 2026 관광트렌드도 취향 중심의 로컬 여행 확대를 보여줍니다.",
+      },
+      pain: {
+        en: "Little-known regions lack travel information and transport guidance, and travel apps focus on famous spots. In our survey, 81.3% of 91 travelers named a lack of local information as a main pain point.",
+        ko: "잘 알려지지 않은 지역은 관광 정보와 교통 안내가 부족하고, 여행 앱은 유명 관광지 중심입니다. 설문에서 91명 중 81.3%가 지역 관광 정보 부족을 주요 불편으로 꼽았습니다.",
+      },
+    },
+    outcome: {
+      wins: [
+        { en: "Recommendations, routes, transport and missions built as one connected service", ko: "추천, 동선, 교통, 미션을 하나로 연결한 핵심 기능 구현" },
+        { en: "71 of 91 survey respondents (78%) reacted positively to the service", ko: "설문 응답자 91명 중 71명(78%)이 서비스에 긍정적" },
+        { en: "Kakao Maps risk found early and worked around with a web view", ko: "카카오맵 일정 리스크를 초기에 발견해 웹뷰로 우회" },
+      ],
+      miss: {
+        what: {
+          en: "A teammate owned the backend integration with the Korea Tourism Organization's public API. Busy with my own part, I didn't check it early, and the recommendations ended up purely rule-based with no AI, in a project meant to be an AI service. I think it cost us at the final presentation.",
+          ko: "팀원 한 명이 백엔드에서 한국관광공사 공공 API 연동을 맡았는데, 제 작업을 하느라 일찍 확인하지 못했습니다. 그 결과 AI 서비스를 만드는 프로젝트였는데도 추천 로직이 AI 없이 룰베이스로만 만들어졌고, 발표에서 더 좋은 점수를 받지 못한 원인이 됐다고 생각합니다.",
+        },
+        next: {
+          en: "Next time I lead, I'll lay out in the design what each member will build, and keep checking that the work still follows the planned direction.",
+          ko: "다음에 팀장을 맡는다면 팀원별로 어떤 작업을 할지 설계 단계에서 제대로 따져 정하고, 작업이 기획 방향대로 흘러가는지 중간중간 확인하겠습니다.",
+        },
+      },
+    },
     views: {
       pm: {
         when: { en: "Apr – Jun 2026 · Capstone · Team lead, planning, full-stack", ko: "2026.04 – 2026.06 · 캡스톤 · 팀장 · 기획 · 풀스택" },
@@ -561,13 +670,6 @@ export const projects: Project[] = [
         ],
         details: [
           {
-            label: { en: "Why", ko: "근거" },
-            body: {
-              en: "Policy research argues that regions should grow their \"living population\" (visitors who stay and spend) rather than only residents, and the Korea Tourism Organization's 2026 trends point to local, taste-driven travel. More visits lead to more local spending and a more sustainable region.",
-              ko: "정책 연구는 주민등록 인구만이 아니라 지역에 와서 머물고 소비하는 생활인구를 늘려야 한다고 보고, 한국관광공사 2026 관광트렌드도 취향 중심의 로컬 여행 확대를 보여줍니다. 생활인구 증가 → 소비 증가 → 지역 경제 활성화로 이어지는 구조입니다.",
-            },
-          },
-          {
             label: { en: "Features", ko: "핵심 기능" },
             body: {
               en: "Taste-based place recommendations (TourAPI) · AI route generation with an LLM · Public transport guidance (ODsay API) · Map exploration with Kakao Maps · Missions and stamps that pull visitors to more local places.",
@@ -575,7 +677,7 @@ export const projects: Project[] = [
             },
           },
           {
-            label: DID,
+            label: ROLE,
             body: {
               en: "As team lead I ran the schedule, coordinated the team and drove key decisions. Co-planned the problem and core features, defined the user flow and main screens, built features (React Native front end, FastAPI back end; Kakao Maps as a React web view over postMessage), and integrated everyone's work through to the finished service.",
               ko: "팀장으로 일정을 관리하고 팀원 간 업무를 조율하며 주요 결정을 이끌었습니다. 문제 정의와 핵심 기능을 함께 기획하고, 사용자 흐름과 주요 화면을 설계하고, 기능을 개발했습니다(프론트 React Native, 백엔드 FastAPI, 카카오맵은 React 웹뷰와 postMessage로 연결). 팀원들의 작업을 통합해 서비스 완성까지 이끌었습니다.",
@@ -589,6 +691,22 @@ export const projects: Project[] = [
     id: "ttokttok",
     name: { en: "Ttokttok-i", ko: "똑똑이" },
     tone: "pink",
+    background: {
+      business: {
+        en: "A team project for Startup for All, a Korean government startup program: a voice-command app that guides older adults through their smartphone.",
+        ko: "정부 창업 지원 프로그램 '모두의 창업'에 낸 팀 프로젝트로, 시니어가 음성 명령으로 스마트폰 사용을 안내받는 앱입니다.",
+      },
+      pain: {
+        en: "For older adults new to digital devices, apps are text-heavy and busy, and it's hard to tell what to press next.",
+        ko: "디지털이 낯선 고령층에게 앱은 글자가 많고 복잡해서, 다음에 무엇을 눌러야 할지 알기 어렵습니다.",
+      },
+    },
+    outcome: {
+      wins: [
+        { en: "Passed round 1 of Startup for All in both cohort 1 and cohort 2", ko: "모두의 창업 1기·2기 모두 1차 통과" },
+        { en: "Accessibility rules set from user traits: contrast ≥ 4.5:1, body ≥ 16sp, 60dp main buttons", ko: "사용자 특성에서 정한 접근성 기준: 대비 4.5:1 이상, 본문 16sp 이상, 주요 버튼 60dp" },
+      ],
+    },
     views: {
       pm: {
         when: { en: "Team project · Planning & UI/UX", ko: "팀 프로젝트 · 기획 · UI/UX" },
@@ -601,33 +719,29 @@ export const projects: Project[] = [
           { en: "**60dp** main buttons", ko: "주요 버튼 **60dp**" },
           { en: "Startup for All, Round 1", ko: "모두의 창업 1차 통과" },
         ],
-        details: [
+        cases: [
           {
-            label: PROBLEM,
-            body: {
+            title: { en: "A busy screen for seniors", ko: "시니어에게 복잡한 화면" },
+            problem: {
               en: "Apps for seniors were still text-heavy and visually busy.",
               ko: "시니어용 앱인데도 글자가 많고 화면이 정신없었습니다.",
             },
+            solution: {
+              en: "Designed the user flow and wireframes: large buttons and simple menus, voice command and execution right on the main screen, a floating button to reach the service from inside other apps, an overlay spotlight that leaves only the next button to press and dims the rest by 70%, easy access to help and account settings, and flows for when the AI answer or screen recognition fails.",
+              ko: "사용자 흐름과 와이어프레임을 설계했습니다. 큰 버튼과 직관적인 메뉴, 메인 화면에서 바로 쓰는 음성 명령과 실행, 다른 앱을 쓰는 중에도 들어올 수 있는 플로팅 버튼, 다음에 눌러야 할 버튼만 남기고 나머지를 70% 어둡게 덮는 오버레이 강조, 사용 방법·계정 설정 같은 부가 기능의 쉬운 접근, AI 응답 실패나 화면 인식 실패 같은 예외 상황 흐름까지 설계했습니다.",
+            },
+            result: {
+              en: "Passed round 1 of Startup for All, a Korean government startup program, in both cohort 1 and cohort 2.",
+              ko: "정부 창업 지원 프로그램 '모두의 창업'에서 1기와 2기 모두 1차를 통과했습니다.",
+            },
           },
+        ],
+        details: [
           {
             label: { en: "Criteria", ko: "기준" },
             body: {
               en: "Broke \"busy\" down into user traits (presbyopia, lower contrast sensitivity, color vision differences, hand tremor) and set a rule for each: contrast of at least 4.5:1, body text of at least 16sp, 60dp main buttons. Compared three colour candidates by contrast (blue 6.4:1, deep teal 5.1:1) and unified the screens on one signature blue.",
               ko: "\"정신없다\"를 노안, 대비 감도 저하, 색각이상, 손 떨림 같은 사용자 특성으로 쪼개고 각각 기준을 정했습니다. 대비 4.5:1 이상, 본문 16sp 이상, 주요 버튼 60dp. 색 후보 세 가지를 대비 수치로 비교해(블루 6.4:1, 딥 틸 5.1:1) 시그니처 블루 하나로 정리했습니다.",
-            },
-          },
-          {
-            label: DID,
-            body: {
-              en: "Designed the user flow and wireframes: large buttons and simple menus, voice command and execution right on the main screen, a floating button to reach the service from inside other apps, an overlay spotlight that leaves only the next button to press and dims the rest by 70%, easy access to help and account settings, and flows for when the AI answer or screen recognition fails.",
-              ko: "사용자 흐름과 와이어프레임을 설계했습니다. 큰 버튼과 직관적인 메뉴, 메인 화면에서 바로 쓰는 음성 명령과 실행, 다른 앱을 쓰는 중에도 들어올 수 있는 플로팅 버튼, 다음에 눌러야 할 버튼만 남기고 나머지를 70% 어둡게 덮는 오버레이 강조, 사용 방법·계정 설정 같은 부가 기능의 쉬운 접근, AI 응답 실패나 화면 인식 실패 같은 예외 상황 흐름까지 설계했습니다.",
-            },
-          },
-          {
-            label: RESULT,
-            body: {
-              en: "Passed round 1 of Startup for All, a Korean government startup program, in both cohort 1 and cohort 2.",
-              ko: "정부 창업 지원 프로그램 '모두의 창업'에서 1기와 2기 모두 1차를 통과했습니다.",
             },
           },
           {

@@ -253,3 +253,14 @@ body { margin: 0; background: #fff; word-break: keep-all; -webkit-font-smoothing
 .pf .caps:has(> .cap:nth-child(4)) .cap-big { font-size: 34px; }
 @container (max-width: 1000px) { .pf .caps:has(> .cap:nth-child(4)) { grid-template-columns: repeat(2, 1fr); } }
 @container (max-width: 760px) { .pf .caps:has(> .cap:nth-child(4)) { grid-template-columns: 1fr; } }
+.pf-detail .pdp-block { display: grid; gap: 12px; }
+.pf-detail .pdp-block + .pdp-block { margin-top: 14px; }
+.pf-detail .pdp-h { margin: 0; font: 800 clamp(22px, 2.6cqi, 28px) / 1.2 var(--f-display), var(--f-body), sans-serif; letter-spacing: -.02em; display: flex; align-items: center; gap: 10px; }
+.pf-detail .pdp-h::before { content: ""; width: 6px; height: 1em; border-radius: 3px; background: var(--m-pink); }
+.pf-detail .pdp-card h3 { margin: 0; display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 700; }
+.pf-detail .wins { margin: 0; padding-left: 20px; display: grid; gap: 8px; font-size: 15px; line-height: 1.65; }
+.pf-detail .wins li::marker { color: var(--m-pink); }
+.pf-detail .lesson { margin: 4px 0 0; font-size: 15px; line-height: 1.7; color: var(--m-ink); }
+.pf-detail .lesson b { color: var(--m-navy); }
+.pf-detail .retro { border: 1.5px solid var(--m-hl); }
+.pf-detail .retro .ps { background: var(--m-blush); }

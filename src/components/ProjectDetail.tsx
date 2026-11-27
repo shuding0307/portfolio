@@ -79,43 +79,110 @@ export function ProjectDetail({ role, lang, id }: { role: Role; lang: Lang; id: 
 
           <section className="band-gray pdp-body">
             <div className="wrap">
-              {view.cases?.map((c, i) => (
-                <article className="pdp-card case" key={i}>
-                  <h2>
-                    <span className="case-n">{i + 1}</span>
-                    {tx(c.title)}
+              {project.background && (
+                <section className="pdp-block" aria-labelledby="bg">
+                  <h2 className="pdp-h" id="bg">
+                    {tx(ui.background)}
                   </h2>
-                  <dl className="pd-rows">
-                    <div className="ps">
-                      <dt>{tx(ui.problem)}</dt>
-                      <dd>{tx(c.problem)}</dd>
-                    </div>
-                    <div className="ps">
-                      <dt>{tx(role === "pm" ? ui.did : ui.solution)}</dt>
-                      <dd>{tx(c.solution)}</dd>
-                    </div>
-                    {c.result && (
+                  <div className="pdp-card">
+                    <dl className="pd-rows">
                       <div className="ps">
-                        <dt>{tx(ui.result)}</dt>
-                        <dd>{tx(c.result)}</dd>
+                        <dt>{tx(ui.business)}</dt>
+                        <dd>{tx(project.background.business)}</dd>
                       </div>
+                      <div className="ps">
+                        <dt>{tx(ui.pain)}</dt>
+                        <dd>{tx(project.background.pain)}</dd>
+                      </div>
+                    </dl>
+                  </div>
+                </section>
+              )}
+
+              {view.cases && view.cases.length > 0 && (
+                <section className="pdp-block" aria-labelledby="cases">
+                  <h2 className="pdp-h" id="cases">
+                    {tx(ui.problemsAndSolutions)}
+                  </h2>
+                  {view.cases.map((c, i) => (
+                    <article className="pdp-card case" key={i}>
+                      <h3>
+                        <span className="case-n">{i + 1}</span>
+                        {tx(c.title)}
+                      </h3>
+                      <dl className="pd-rows">
+                        <div className="ps">
+                          <dt>{tx(ui.problem)}</dt>
+                          <dd>{tx(c.problem)}</dd>
+                        </div>
+                        <div className="ps">
+                          <dt>{tx(role === "pm" ? ui.did : ui.solution)}</dt>
+                          <dd>{tx(c.solution)}</dd>
+                        </div>
+                        {c.result && (
+                          <div className="ps">
+                            <dt>{tx(ui.result)}</dt>
+                            <dd>{tx(c.result)}</dd>
+                          </div>
+                        )}
+                      </dl>
+                    </article>
+                  ))}
+                </section>
+              )}
+
+              {project.outcome && (
+                <section className="pdp-block" aria-labelledby="outcome">
+                  <h2 className="pdp-h" id="outcome">
+                    {tx(ui.outcome)}
+                  </h2>
+                  <div className="pdp-card">
+                    <ul className="wins">
+                      {project.outcome.wins.map((w, i) => (
+                        <li key={i}>{tx(w)}</li>
+                      ))}
+                    </ul>
+                    {project.outcome.lesson && (
+                      <p className="lesson">
+                        <b>{tx(ui.lesson)}</b> {tx(project.outcome.lesson)}
+                      </p>
                     )}
-                  </dl>
-                </article>
-              ))}
+                  </div>
+                  {project.outcome.miss && (
+                    <div className="pdp-card retro">
+                      <dl className="pd-rows">
+                        <div className="ps">
+                          <dt>{tx(ui.miss)}</dt>
+                          <dd>{tx(project.outcome.miss.what)}</dd>
+                        </div>
+                        {project.outcome.miss.next && (
+                          <div className="ps">
+                            <dt>{tx(ui.nextTime)}</dt>
+                            <dd>{tx(project.outcome.miss.next)}</dd>
+                          </div>
+                        )}
+                      </dl>
+                    </div>
+                  )}
+                </section>
+              )}
 
               {view.details.length > 0 && (
-                <article className="pdp-card">
-                  {view.cases && view.cases.length > 0 && <h2>{tx(ui.aboutProject)}</h2>}
-                  <dl className="pd-rows">
-                    {view.details.map((d, i) => (
-                      <div className="ps" key={i}>
-                        <dt>{tx(d.label)}</dt>
-                        <dd className={d.tbd ? "tbd" : undefined}>{tx(d.body)}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                </article>
+                <section className="pdp-block" aria-labelledby="about">
+                  <h2 className="pdp-h" id="about">
+                    {tx(ui.aboutProject)}
+                  </h2>
+                  <div className="pdp-card">
+                    <dl className="pd-rows">
+                      {view.details.map((d, i) => (
+                        <div className="ps" key={i}>
+                          <dt>{tx(d.label)}</dt>
+                          <dd className={d.tbd ? "tbd" : undefined}>{tx(d.body)}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </div>
+                </section>
               )}
 
               <nav className="pager" aria-label={tx(ui.moreProjects)}>
