@@ -80,8 +80,8 @@ export const projects: Project[] = [
     live: "https://vsgg.co.kr/",
     background: {
       business: {
-        en: "A community where League of Legends players upload game-play clips and other players vote on who was at fault. A live service I worked on for 2 years and 4 months.",
-        ko: "롤 플레이어가 플레이 영상을 올리고, 누구 잘못인지 다른 플레이어들의 투표로 판정받는 커뮤니티. 2년 4개월 동안 함께 운영한 라이브 서비스입니다.",
+        en: "A community where League of Legends players upload game-play clips and other players vote on who was at fault. A live service I have worked on for over 2 years and still maintain.",
+        ko: "롤 플레이어가 플레이 영상을 올리고, 누구 잘못인지 다른 플레이어들의 투표로 판정받는 커뮤니티. 2년 넘게 함께 운영하고 있는 라이브 서비스입니다.",
       },
       pain: {
         en: "On mobile, it took 4.14 seconds for the home page's main content to appear, so the loading time was long.",
@@ -109,8 +109,8 @@ export const projects: Project[] = [
     views: {
       frontend: {
         when: {
-          en: "Jun 2024 – Oct 2026 · Team project · Frontend Engineer",
-          ko: "2024.06 – 2026.10 · 팀 프로젝트 · 프론트엔드",
+          en: "Jun 2024 – Present · Team project · Frontend Engineer",
+          ko: "2024.06 – 현재 · 팀 프로젝트 · 프론트엔드",
         },
         summary: {
           en: "A League of Legends (LoL) fault-judging community service.\nImproved mobile performance through SSR with TanStack Query hydration, code splitting and dependency cleanup, and maintained the live product for 2+ years through reviewed PRs.",
@@ -142,10 +142,10 @@ export const projects: Project[] = [
         ],
         details: [
           {
-            label: { en: "Features I built", ko: "만든 기능" },
+            label: { en: "Key features", ko: "주요 구현 기능" },
             body: {
-              en: "Voting: the voting flow and API, result graphs and donut charts, a judgment-period setting, a judgment-record page, and in 2026 a new \"claim\" voting type where users argue their side. Comments: comment API and deletion, replies, scroll to comment, and @mentions. Also a custom fetcher, Naver login and refresh tokens, search, meta tags and sitemap, and mobile layouts across two redesigns.",
-              ko: "투표: 투표하기 흐름과 API, 결과 그래프·도넛차트, 판결 기간 설정, 판결 전적 페이지, 그리고 2026년에는 각자 주장을 펼치는 새 투표 유형 '주장 판결'. 댓글: 댓글 API와 삭제, 답글, 댓글 스크롤, 멘션. 그 밖에 커스텀 fetcher, 네이버 로그인과 리프레시 토큰, 검색, 메타태그·사이트맵, 두 번의 디자인 리뉴얼에 걸친 모바일 화면.",
+              en: "• Voting system: the voting flow, result graphs and donut charts, a judgment-period setting and a judgment-record page\n• New feature: in 2026, a new \"claim\" voting type where users argue their own side\n• Community: comments, replies, deletion and mentions, with automatic scroll to the comment\n• Shared service features: a custom fetcher, Naver login with refresh-token handling, and search\n• Responsive UI: mobile screens adapted to two design redesigns",
+              ko: "• 투표 시스템: 투표 참여 흐름, 투표 결과 그래프·도넛 차트, 판결 기간 설정, 판결 전적 페이지 구현\n• 신규 기능 확장: 2026년 사용자들이 각자의 주장을 펼칠 수 있는 신규 투표 유형 '주장 판결' 추가\n• 커뮤니티 기능: 댓글·답글·삭제·멘션 기능 및 댓글 위치 자동 스크롤 구현\n• 서비스 공통 기능: 커스텀 Fetcher, 네이버 로그인 및 리프레시 토큰 처리, 검색 구현\n• 반응형 UI: 두 차례의 디자인 리뉴얼에 맞춰 모바일 화면 대응",
             },
           },
         ],
@@ -154,8 +154,8 @@ export const projects: Project[] = [
         stack: "Next.js · TypeScript · React Query · Zustand · Tailwind CSS",
         wide: true,
         when: {
-          en: "Jun 2024 – Oct 2026 · Team project · Frontend",
-          ko: "2024.06 – 2026.10 · 팀 프로젝트 · 프론트엔드",
+          en: "Jun 2024 – Present · Team project · Frontend",
+          ko: "2024.06 – 현재 · 팀 프로젝트 · 프론트엔드",
         },
         summary: {
           en: "A League of Legends (LoL) fault-judging community service.\nI noticed pages felt slow before anyone asked, measured it, and turned it into a concrete problem. When other parts broke, I narrowed down the cause with the network tab and console before handing it over with fix options.",
@@ -188,10 +188,10 @@ export const projects: Project[] = [
         ],
         details: [
           {
-            label: { en: "Features I built", ko: "만든 기능" },
+            label: { en: "Key features", ko: "주요 구현 기능" },
             body: {
-              en: "Voting: the voting flow and API, result graphs and donut charts, a judgment-period setting, a judgment-record page, and in 2026 a new \"claim\" voting type where users argue their side. Comments: comment API and deletion, replies, scroll to comment, and @mentions. Also a custom fetcher, Naver login and refresh tokens, search, meta tags and sitemap, and mobile layouts across two redesigns.",
-              ko: "투표: 투표하기 흐름과 API, 결과 그래프·도넛차트, 판결 기간 설정, 판결 전적 페이지, 그리고 2026년에는 각자 주장을 펼치는 새 투표 유형 '주장 판결'. 댓글: 댓글 API와 삭제, 답글, 댓글 스크롤, 멘션. 그 밖에 커스텀 fetcher, 네이버 로그인과 리프레시 토큰, 검색, 메타태그·사이트맵, 두 번의 디자인 리뉴얼에 걸친 모바일 화면.",
+              en: "• Voting system: the voting flow, result graphs and donut charts, a judgment-period setting and a judgment-record page\n• New feature: in 2026, a new \"claim\" voting type where users argue their own side\n• Community: comments, replies, deletion and mentions, with automatic scroll to the comment\n• Shared service features: a custom fetcher, Naver login with refresh-token handling, and search\n• Responsive UI: mobile screens adapted to two design redesigns",
+              ko: "• 투표 시스템: 투표 참여 흐름, 투표 결과 그래프·도넛 차트, 판결 기간 설정, 판결 전적 페이지 구현\n• 신규 기능 확장: 2026년 사용자들이 각자의 주장을 펼칠 수 있는 신규 투표 유형 '주장 판결' 추가\n• 커뮤니티 기능: 댓글·답글·삭제·멘션 기능 및 댓글 위치 자동 스크롤 구현\n• 서비스 공통 기능: 커스텀 Fetcher, 네이버 로그인 및 리프레시 토큰 처리, 검색 구현\n• 반응형 UI: 두 차례의 디자인 리뉴얼에 맞춰 모바일 화면 대응",
             },
           },
           {
@@ -227,38 +227,38 @@ export const projects: Project[] = [
     outcome: {
       wins: [
         {
-          en: "394 visitors in under 4 weeks after a solo launch",
-          ko: "혼자 출시해 4주 안에 방문자 394명",
+          en: "Launched the service as a solo planner and developer and reached 394 visitors in 4 weeks",
+          ko: "1인 기획·개발로 서비스 출시, 4주간 방문자 394명 확보",
         },
         {
-          en: "Excellence Award for the business plan, KNU AI·SW Startup Challenge Camp 2026",
-          ko: "2026 강원대 AI·SW 창업도전캠프 사업계획서 발표 우수상",
+          en: "Excellence Award for the business plan presentation at the 2026 Kangwon National University AI·SW Startup Challenge Camp",
+          ko: "2026 강원대학교 AI·SW 창업도전캠프 사업계획서 발표 우수상 수상",
         },
         {
-          en: "Pivoted to public-post analysis to get around data access limits, and saw early user interest",
-          ko: "데이터 접근 제약을 공개 게시물 분석으로 우회해 초기 사용자 관심 확인",
+          en: "Launched the MVP with an analysis based on public posts, given Instagram's limits on data access",
+          ko: "Instagram 데이터 접근 제약을 고려해 공개 게시물 기반 분석 방식으로 MVP 출시",
         },
       ],
       lesson: {
-        en: "Compared with Tripick, where differentiation stayed unclear, I planned Augu in order: find the user problem, compare four kinds of existing tools to pin down the difference, set a hypothesis, launch an MVP, and change course on user feedback. The award was for the business plan, so I read it as a plan that held up, not as proof of the market.",
-        ko: "차별성이 불명확했던 Tripick 때와 달리, Augu는 사용자 문제 발견 → 기존 도구 4종 비교로 차별점 설정 → 가설 설정 → MVP 출시 → 사용자 피드백 기반 개선 순서로 기획했습니다. 창업캠프 수상은 사업계획서에 대한 평가라서, 시장성이 증명됐다기보다 기획이 설득력을 얻었다는 의미로 받아들입니다.",
+        en: "On Tripick I came up with features first and did not define how we differed from existing services. To make up for that, on Augu I found the user problem first, compared four existing tools to set the point of difference, and went from forming the hypothesis through to launching the MVP.\n\nIn particular, I went beyond initial planning to check real users' reactions and think about how to improve. I take the startup camp award not as proof that the market is validated, but as recognition that the business plan and product direction were convincing.",
+        ko: "Tripick 프로젝트에서는 기능을 먼저 구상하면서 기존 서비스와의 차별점을 충분히 정의하지 못했습니다. 이를 보완하기 위해 Augu에서는 사용자 문제를 먼저 발견하고, 기존 도구 4종을 비교해 차별점을 설정한 뒤 가설 수립부터 MVP 출시까지 진행했습니다.\n\n특히 초기 기획에 그치지 않고 실제 사용자의 반응을 확인하고 개선 방향을 고민하는 과정을 경험했습니다. 창업캠프 우수상 역시 시장성이 검증되었다는 의미보다는 사업계획과 제품 방향의 설득력을 인정받은 결과로 받아들이고 있습니다.",
       },
       miss: {
         what: {
-          en: "Lowering the barrier brought users in, but weakened personalization, the core value. The redesigned version, built around brand guides, has few users so far and is on hold.",
-          ko: "진입 장벽을 낮추자 사용자는 늘었지만 핵심 가치였던 개인화가 약해졌습니다. 브랜드 가이드 중심으로 다시 설계한 버전은 아직 사용자가 적어 현재 보류 중입니다.",
+          en: "I lowered the barrier by analysing public posts without connecting an Instagram account, but that made it hard to understand each user's context, so personalization was weak.\n\nI then redesigned the service to offer personalised brand guides, but the changed version did not get enough user response. I have put further development of that version on hold.",
+          ko: "Instagram 계정 연결 없이 공개 게시물만으로 분석할 수 있도록 진입 장벽을 낮췄지만, 그만큼 사용자별 맥락을 충분히 파악하기 어려워 개인화 수준이 낮아졌습니다.\n\n이후 개인화된 브랜드 가이드를 제공하는 방향으로 서비스를 재설계했지만, 변경된 버전에서는 충분한 사용자 반응을 확보하지 못했습니다. 현재는 해당 버전의 추가 개발을 보류한 상태입니다.",
         },
         next: {
-          en: "I'd split it from the start into a light try-it-out stage and a connect-your-account stage for deeper use, so checking interest and delivering personalization move together.",
-          ko: "처음부터 '가볍게 써 보는 단계'와 '계정을 연결해 깊게 쓰는 단계'를 나눠, 사용자 관심 확인과 개인화를 같이 가져가겠습니다.",
+          en: "I would design the service in two stages from the start.\n1. Light trial stage: lower the barrier with public posts and check interest in the service.\n2. Deep analysis stage: when users feel the need, let them add information or connect an account to get more personalised results.\n\nThat would secure both early user inflow and personalization, the core value, and I would measure conversion and satisfaction at each stage to validate the product direction.",
+          ko: "처음부터 서비스를 두 단계로 나누어 설계하겠습니다.\n1. 가벼운 체험 단계: 공개 게시물 기반으로 진입 장벽을 낮추고 서비스에 대한 관심을 확인합니다.\n2. 심화 분석 단계: 사용자가 필요성을 느낀 시점에 추가 정보를 입력하거나 계정을 연결해 더 개인화된 결과를 제공합니다.\n\n이를 통해 초기 사용자 유입과 핵심 가치인 개인화를 함께 확보하고, 단계별 사용자 전환율과 만족도를 측정하며 제품 방향을 검증하겠습니다.",
         },
       },
     },
     views: {
       frontend: {
         when: {
-          en: "Sep 2026 – Present · Solo project · Founder & Product Developer",
-          ko: "2026.09 – 현재 · 개인 프로젝트 · 창업 · 프로덕트 개발",
+          en: "Sep 2026 – Present · Solo project",
+          ko: "2026.09 – 현재 · 개인 프로젝트",
         },
         summary: {
           en: "AI service for Instagram branding. Launched it solo, iterated the prompts through 9 versions to improve output quality and reduce API costs, and reworked the analysis when users said it wasn't personal enough.",
@@ -325,8 +325,8 @@ export const projects: Project[] = [
           ],
         },
         when: {
-          en: "Sep 2026 – Present (on hold) · Solo project · Research, planning, build",
-          ko: "2026.09 – 현재 (보류 중) · 개인 프로젝트 · 기획·개발",
+          en: "Sep 2026 – Present (on hold) · Solo project",
+          ko: "2026.09 – 현재 (보류 중) · 개인 프로젝트",
         },
         summary: {
           en: "An AI personal-branding service for beginner creators.\nWithout a business registration, Instagram data was only open to registered testers, so I pivoted to analysing public posts from a handle and saw early user interest with 394 visitors in 4 weeks. Users then said it wasn't personal enough, so I went back to the original plan of brand guides and checking an account against them. The redesigned version is on hold for now.",
@@ -1058,8 +1058,8 @@ export const projects: Project[] = [
     views: {
       frontend: {
         when: {
-          en: "Apr – Jun 2026 · Team project · Capstone · Team lead, full-stack",
-          ko: "2026.04 – 2026.06 · 팀 프로젝트 · 캡스톤 · 팀장 · 풀스택",
+          en: "Apr – Jun 2026 · Team project · Team lead, full-stack",
+          ko: "2026.04 – 2026.06 · 팀 프로젝트 · 팀장 · 풀스택",
         },
         summary: {
           en: "A travel app that leads people to regions facing population decline.\nKakao Maps doesn't render directly in React Native, so I built the map as a React + Vite web app inside a WebView and connected it to the app with a postMessage bridge.",
@@ -1148,8 +1148,8 @@ export const projects: Project[] = [
       pm: {
         stack: "React Native · React · Vite · Kakao Maps · FastAPI",
         when: {
-          en: "Apr – Jun 2026 · Team project · Capstone · Team lead, planning, full-stack",
-          ko: "2026.04 – 2026.06 · 팀 프로젝트 · 캡스톤 · 팀장 · 기획 · 풀스택",
+          en: "Apr – Jun 2026 · Team project · Team lead, full-stack",
+          ko: "2026.04 – 2026.06 · 팀 프로젝트 · 팀장 · 풀스택",
         },
         summary: {
           en: "A travel app that leads people to regions facing population decline.\nTourism can bring visitors and spending to these regions, but little-known places lack travel information and transport guidance. A survey of 91 travelers in their 20s and 30s confirmed it: 81.3% named a lack of local information as a main pain point.",
