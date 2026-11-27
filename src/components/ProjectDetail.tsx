@@ -3,8 +3,10 @@ import { findProject, isPink, projectOrder, projects } from "@/content/projects"
 import { ui } from "@/content/site";
 import { pathFor, projectPath, t, type Lang, type Role, type Text } from "@/lib/i18n";
 import { Rich } from "./Rich";
+import { When } from "./When";
 import { SiteFooter } from "./SiteFooter";
 import { SiteNav } from "./SiteNav";
+import { splitStack, TechIcons } from "./TechIcons";
 
 /** A project's own page: summary, every problem → solution case, context, and prev/next. */
 export function ProjectDetail({ role, lang, id }: { role: Role; lang: Lang; id: string }) {
@@ -49,7 +51,11 @@ export function ProjectDetail({ role, lang, id }: { role: Role; lang: Lang; id: 
               </Link>
               <div className="head">
                 <h1 className={isPink(role, project) ? "pill" : "pill solo"}>{tx(project.name)}</h1>
-                <span className="when">{tx(view.when)}</span>
+                {project.logo && (
+                  // eslint-disable-next-line @next/next/no-img-element -- small static logo
+                  <img className="co-logo" src={project.logo.src} alt={project.logo.alt} width={project.logo.width} height={project.logo.height} />
+                )}
+                <When text={tx(view.when)} />
               </div>
               <p className="lead">{tx(view.summary)}</p>
               <div className="nums">
@@ -59,7 +65,7 @@ export function ProjectDetail({ role, lang, id }: { role: Role; lang: Lang; id: 
                   </span>
                 ))}
               </div>
-              {view.stack && <div className="stack">{view.stack}</div>}
+              {view.stack && <TechIcons items={splitStack(view.stack)} />}
               {(view.links || project.live) && (
                 <div className="plinks">
                   {project.live && (

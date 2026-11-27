@@ -42,6 +42,8 @@ export type Project = {
   /** pink = team project, navy = solo or company */
   tone: "pink" | "navy";
   live?: string;
+  /** Company logo in /public, shown next to the project name. */
+  logo?: { src: string; alt: string; width: number; height: number };
   /** When the project started, "YYYY-MM". Used to sort the full list newest first. Omit if unknown. */
   start?: string;
   /** Business context and the user's pain point. Shared by both versions. */
@@ -475,6 +477,7 @@ export const projects: Project[] = [
   },
   {
     id: "baeugo",
+    logo: { src: "/logos/douzone.png", alt: "Douzone Bizon", width: 143, height: 21 },
     start: "2026-09",
     name: { en: "Douzone Bizon", ko: "더존비즈온" },
     tone: "navy",

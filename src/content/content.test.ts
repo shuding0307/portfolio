@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { plain } from "@/components/Rich";
 import { pathFor, projectPath, ROLES } from "@/lib/i18n";
 import { byStartDesc, featured, findProject, projectOrder, projects, projectsFor } from "./projects";
+import { splitWhen } from "@/lib/when";
 import * as site from "./site";
 
 const HANGUL = /[ㄱ-ㆎ가-힣]/;
@@ -78,6 +79,16 @@ describe("project pages", () => {
   it("sorts the full list newest first with unknown dates last", () => {
     const ids = byStartDesc(projectsFor("pm")).map((x) => x.project.id);
     expect(ids).toEqual(["augu", "baeugo", "tripick", "uni-pass", "ttokttok", "planu", "vsgg"]);
+  });
+
+  it("starts every project's period line with a year, so the date can sit on top", () => {
+    for (const p of projects)
+      for (const v of Object.values(p.views)) {
+        for (const lang of ["en", "ko"] as const) {
+          const when = typeof v.when === "string" ? v.when : v.when[lang];
+          expect(splitWhen(when).date, `${p.id} ${lang}`).toMatch(/20\d\d/);
+        }
+      }
   });
 
   it("builds project paths under each version", () => {

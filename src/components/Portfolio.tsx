@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { byStartDesc, featured, isPink, projectsFor } from "@/content/projects";
 import {
   awards,
@@ -19,6 +18,8 @@ import {
 } from "@/lib/i18n";
 import { ProjectList } from "./ProjectList";
 import { Rich } from "./Rich";
+import { StrengthVisual } from "./StrengthVisual";
+import { TechIcons } from "./TechIcons";
 import { SectionDots } from "./SectionDots";
 import { SiteFooter } from "./SiteFooter";
 import { SiteNav } from "./SiteNav";
@@ -57,23 +58,21 @@ export function Portfolio({ role, lang }: { role: Role; lang: Lang }) {
         />
 
         <header className="hero" id="top">
+          <span className="blob b1" aria-hidden="true" />
+          <span className="blob b2" aria-hidden="true" />
           <div className="wrap">
+            <div className="hero-id">
+              <span className="hero-kicker">{tx(copy.kicker)}</span>
+              <span className="hero-name">{tx(profile.name)}</span>
+            </div>
             <h1>
               <Rich text={tx(copy.headline)} />
             </h1>
-            <p className="intro">{tx(copy.intro)}</p>
-            <div className="cta">
-              <a href="#strengths">{tx(ui.viewStrengths)}</a>
-              <a href="#work">{tx(ui.viewWork)}</a>
-              {profile.resume && <a href={profile.resume}>{tx(ui.resume)}</a>}
-              <a
-                href={profile.github}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                GitHub
-              </a>
-            </div>
+          </div>
+          <div className="cta hero-cta">
+            <a href="#strengths">{tx(ui.viewStrengths)}</a>
+            <a href="#work">{tx(ui.viewWork)}</a>
+            {profile.resume && <a href={profile.resume}>{tx(ui.resume)}</a>}
           </div>
         </header>
 
@@ -87,6 +86,7 @@ export function Portfolio({ role, lang }: { role: Role; lang: Lang }) {
               <div className="caps">
                 {copy.strengths.map((cap, i) => (
                   <article className="cap" key={i}>
+                    {cap.visual && <StrengthVisual kind={cap.visual} lang={lang} />}
                     <div className="cap-big">{tx(cap.big)}</div>
                     <h3>{tx(cap.title)}</h3>
                     <p>{tx(cap.body)}</p>
@@ -187,15 +187,10 @@ export function Portfolio({ role, lang }: { role: Role; lang: Lang }) {
                 <small>{tx(ui.pathSub)}</small>
               </h2>
               <div className="path">
-                <div className="logo" aria-hidden="true">
+                <div className="logo">
                   <span>
-                    {tx(ui.logo)
-                      .split("\n")
-                      .map((line, i) => (
-                        <span key={i} style={{ display: "block" }}>
-                          {line}
-                        </span>
-                      ))}
+                    {/* eslint-disable-next-line @next/next/no-img-element -- small static logo */}
+                    <img src="/logos/douzone.png" alt="Douzone Bizon" width={143} height={21} />
                     <small>{tx(ui.logoSub)}</small>
                   </span>
                 </div>
@@ -206,6 +201,7 @@ export function Portfolio({ role, lang }: { role: Role; lang: Lang }) {
                       <div className="tx">
                         <strong>{tx(item.title)}</strong>
                         <span className="s">{tx(item.sub)}</span>
+                        {item.stack && <TechIcons items={item.stack} size="sm" />}
                         {item.bullets && (
                           <details className="dzd">
                             <summary>

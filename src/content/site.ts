@@ -15,15 +15,28 @@ export const profile = {
 };
 
 /** Which mock UI sits at the top of a strength card. */
-export type StrengthVisualKind = "vitals" | "realtime" | "flow" | "survey" | "scope" | "board";
+export type StrengthVisualKind =
+  | "vitals"
+  | "realtime"
+  | "flow"
+  | "survey"
+  | "scope"
+  | "board";
 
 export type RoleCopy = {
   roleLabel: Text;
   title: Text;
+  kicker: Text;
   headline: Text;
   intro: Text;
   strengthsSub: Text;
-  strengths: { big: Text; title: Text; body: Text; projects?: Text; visual?: StrengthVisualKind }[];
+  strengths: {
+    big: Text;
+    title: Text;
+    body: Text;
+    projects?: Text;
+    visual?: StrengthVisualKind;
+  }[];
   skillsSub: Text;
   skills: { group: Text; items: Text[] }[];
 };
@@ -31,10 +44,14 @@ export type RoleCopy = {
 export const roles: Record<Role, RoleCopy> = {
   frontend: {
     roleLabel: { en: "Frontend", ko: "프론트엔드" },
-    title: { en: "Suhyeon Lee · Frontend Developer", ko: "이수현 · 프론트엔드 개발자" },
+    title: {
+      en: "Suhyeon Lee · Frontend Developer",
+      ko: "이수현 · 프론트엔드 개발자",
+    },
+    kicker: { en: "Portfolio · Developer", ko: "Portfolio · 개발자" },
     headline: {
-      en: "A developer who measures and improves user experience, and understands ==the whole flow of a service== beyond the frontend.",
-      ko: "사용자 경험을 측정하고 개선하며, 프론트엔드를 넘어 ==서비스의 전체 흐름==을 이해하는 개발자.",
+      en: "A developer who thinks about the ==flow== beyond the screen.",
+      ko: "화면 너머의 ==흐름==까지 고민하는 주니어 개발자입니다.",
     },
     intro: {
       en: "I work with Next.js and TypeScript, and I measure before I change things. I raised a live community's mobile Lighthouse score from 82 to 97 and cut LCP by 44%, and launched an AI service solo that reached 394 visitors in under 4 weeks. I'm extending into the backend with FastAPI so I can build the full flow of a product.",
@@ -48,7 +65,10 @@ export const roles: Record<Role, RoleCopy> = {
       {
         visual: "vitals",
         big: "82 → 97",
-        title: { en: "Performance work I measure and improve", ko: "측정하고 개선하는 성능 최적화" },
+        title: {
+          en: "Performance work I measure and improve",
+          ko: "측정하고 개선하는 성능 최적화",
+        },
         body: {
           en: "I measure the performance problems that affect user experience, then fix them. On VSGG, SSR with React Query hydration, code splitting and dependency cleanup raised the mobile Lighthouse score from 82 to 97 and cut LCP by 44%.",
           ko: "사용자 경험에 영향을 주는 성능 문제를 측정하고 개선합니다. VSGG에서 SSR과 React Query hydration, 코드 스플리팅, 의존성 정리를 적용해 모바일 Lighthouse 점수를 82에서 97로 높이고 LCP를 44% 개선했습니다.",
@@ -58,47 +78,85 @@ export const roles: Record<Role, RoleCopy> = {
       {
         visual: "realtime",
         big: { en: "Roles · Live", ko: "권한 · 실시간" },
-        title: { en: "Complex data flows and state", ko: "복잡한 데이터 흐름과 상태 관리" },
+        title: {
+          en: "Complex data flows and state",
+          ko: "복잡한 데이터 흐름과 상태 관리",
+        },
         body: {
           en: "I understand and build service flows with user roles, auth state and real-time data. At Douzone Bizon I implemented role-based access control and route guards, and on PlanU I built STOMP real-time chat with rendering per message type.",
           ko: "사용자 역할, 인증 상태, 실시간 데이터처럼 복잡한 서비스 흐름을 이해하고 구현합니다. 더존비즈온에서 사용자 역할별 접근 제어와 라우트 가드를 구현하고, PlanU에서는 STOMP 기반 실시간 채팅과 메시지 타입별 렌더링을 구현했습니다.",
         },
-        projects: { en: "Featured: Douzone Bizon, PlanU", ko: "대표 프로젝트: 더존비즈온, PlanU" },
+        projects: {
+          en: "Featured: Douzone Bizon, PlanU",
+          ko: "대표 프로젝트: 더존비즈온, PlanU",
+        },
       },
       {
         visual: "flow",
         big: { en: "Full flow", ko: "전체 흐름" },
-        title: { en: "Connecting frontend and backend", ko: "프론트엔드와 백엔드를 연결하는 시스템 이해" },
+        title: {
+          en: "Connecting frontend and backend",
+          ko: "프론트엔드와 백엔드를 연결하는 시스템 이해",
+        },
         body: {
           en: "Beyond building screens, I consider APIs, data structures and how external services connect. At Douzone Bizon I took part in DB schema and API design, and on Tripick I connected React Native and Kakao Maps through a WebView and a postMessage bridge.",
           ko: "화면 구현에 그치지 않고 API와 데이터 구조, 외부 서비스의 연동 방식까지 고려합니다. 더존비즈온에서 DB 스키마와 API 설계에 참여하고, Tripick에서는 React Native와 Kakao Maps를 WebView와 postMessage 브리지로 연결했습니다.",
         },
-        projects: { en: "Featured: Douzone Bizon, Tripick", ko: "대표 프로젝트: 더존비즈온, Tripick" },
+        projects: {
+          en: "Featured: Douzone Bizon, Tripick",
+          ko: "대표 프로젝트: 더존비즈온, Tripick",
+        },
       },
     ],
     skillsSub: { en: "Tools I build with", ko: "주로 다루는 기술" },
     skills: [
       {
         group: { en: "Frontend", ko: "프론트엔드" },
-        items: ["TypeScript", "JavaScript", "React", "Next.js", "React Query", "Zustand", "Tailwind CSS", "WebSocket"],
+        items: [
+          "TypeScript",
+          "JavaScript",
+          "React",
+          "Next.js",
+          "React Query",
+          "Zustand",
+          "Tailwind CSS",
+          "WebSocket",
+        ],
       },
       {
         group: { en: "Performance", ko: "성능 측정" },
-        items: ["Lighthouse", "Core Web Vitals", { en: "Code splitting", ko: "코드 스플리팅" }, "SSR · Hydration"],
+        items: [
+          "Lighthouse",
+          "Core Web Vitals",
+          { en: "Code splitting", ko: "코드 스플리팅" },
+          "SSR · Hydration",
+        ],
       },
-      { group: { en: "Backend", ko: "백엔드" }, items: ["FastAPI", "REST APIs", "PostgreSQL"] },
+      {
+        group: { en: "Backend", ko: "백엔드" },
+        items: ["FastAPI", "REST APIs", "PostgreSQL"],
+      },
       {
         group: { en: "Testing & Tools", ko: "테스트 · 도구" },
-        items: ["Vitest", "pytest", "Storybook", "ESLint", "Git", "Docker", "Vercel"],
+        items: [
+          "Vitest",
+          "pytest",
+          "Storybook",
+          "ESLint",
+          "Git",
+          "Docker",
+          "Vercel",
+        ],
       },
     ],
   },
   pm: {
     roleLabel: { en: "Tech PM", ko: "기술 PM" },
     title: { en: "Suhyeon Lee · Technical PM", ko: "이수현 · 기술 PM" },
+    kicker: { en: "Portfolio · PM", ko: "Portfolio · PM" },
     headline: {
-      en: "I find ==user problems==, try fixes myself, and prove them with results.",
-      ko: "==사용자 문제==를 발견하고, 직접 시도해 결과로 증명합니다.",
+      en: "Starting from ==curiosity==, I define the problem and find the answer by building.",
+      ko: "==호기심==에서 출발해, 문제를 정의하고 실행으로 답을 찾습니다.",
     },
     intro: {
       en: "I spot problems in small inconveniences and curiosity, then validate them with surveys and data. I build the hypothesis into a real service and work with people across roles to create the product's value.",
@@ -112,7 +170,10 @@ export const roles: Record<Role, RoleCopy> = {
       {
         visual: "survey",
         big: "91",
-        title: { en: "Start from curiosity, then check", ko: "호기심에서 시작해 확인합니다" },
+        title: {
+          en: "Start from curiosity, then check",
+          ko: "호기심에서 시작해 확인합니다",
+        },
         body: {
           en: "Augu began with Reels full of growth-advice requests, Tripick with policy papers on shrinking regions. Then I check: 91 people surveyed for Tripick (81.3% named missing local information), and when Augu's first hypothesis proved only half right, I redesigned it.",
           ko: "Augu는 계정 성장 조언을 구하는 릴스에서, Tripick은 지역 소멸 정책 문헌에서 시작했습니다. 그다음엔 확인합니다. Tripick은 91명 설문으로 정보 부족(81.3%)을 확인했고, Augu는 첫 가설이 절반만 맞자 다시 설계했습니다.",
@@ -121,7 +182,10 @@ export const roles: Record<Role, RoleCopy> = {
       {
         visual: "scope",
         big: "MVP",
-        title: { en: "Scope with technical judgment", ko: "기술을 이해하고 범위를 정합니다" },
+        title: {
+          en: "Scope with technical judgment",
+          ko: "기술을 이해하고 범위를 정합니다",
+        },
         body: {
           en: "Because I build too, I know what is hard. At Douzone Bizon I split an oversized plan into must-have, core and later tiers, cut the schema to match (37+ tables to 28), and we finished both the must-have and differentiating features by the deadline.",
           ko: "직접 만들기 때문에 무엇이 어려운지 압니다. 더존비즈온에서는 일정에 비해 많은 기획을 필수, 핵심 차별화, 고도화 세 단계로 나누고 스키마도 37개 이상에서 28개 테이블로 줄여, 마감 안에 필수와 차별화 기능까지 완성했습니다.",
@@ -130,14 +194,20 @@ export const roles: Record<Role, RoleCopy> = {
       {
         visual: "board",
         big: "A+",
-        title: { en: "Align across roles and close it out", ko: "다른 직군과 맞추고 끝까지 매듭짓습니다" },
+        title: {
+          en: "Align across roles and close it out",
+          ko: "다른 직군과 맞추고 끝까지 매듭짓습니다",
+        },
         body: {
           en: "7 of my 8 projects were team projects. I led a 4-person team with no named lead to an A+, ran a 6-person team through 3 QA rounds with issues split by frontend and backend owner, and brought the backend three options with tradeoffs for protected video.",
           ko: "프로젝트 8개 중 7개가 팀 프로젝트였습니다. 팀장이 없던 4인 팀을 이끌어 A+를 받았고, 6인 팀을 3차 QA까지 이끌며 이슈를 프론트·백엔드 담당자별로 나눴고, 보호 영상 문제는 해결안 3가지를 장단점과 함께 백엔드에 제안했습니다.",
         },
       },
     ],
-    skillsSub: { en: "How I work and what I build with", ko: "일하는 방식과 기술" },
+    skillsSub: {
+      en: "How I work and what I build with",
+      ko: "일하는 방식과 기술",
+    },
     skills: [
       {
         group: { en: "Product", ko: "제품" },
@@ -214,7 +284,10 @@ export const awards: { year: string; title: Text; detail: Text }[] = [
   {
     year: "2026",
     title: { en: "Excellence Award", ko: "우수상" },
-    detail: { en: "KNU AI·SW Startup Challenge Camp · Augu", ko: "강원대 AI·SW 창업 챌린지 캠프 · Augu" },
+    detail: {
+      en: "KNU AI·SW Startup Challenge Camp · Augu",
+      ko: "강원대 AI·SW 창업 챌린지 캠프 · Augu",
+    },
   },
   {
     year: "2026",
@@ -235,13 +308,19 @@ export const awards: { year: string; title: Text; detail: Text }[] = [
   {
     year: "2024",
     title: { en: "Best Team Award", ko: "최우수팀상" },
-    detail: { en: "SWYP · Shortudy, top team in the program", ko: "SWYP · Shortudy, 프로그램 최우수팀" },
+    detail: {
+      en: "SWYP · Shortudy, top team in the program",
+      ko: "SWYP · Shortudy, 프로그램 최우수팀",
+    },
   },
 ];
 
 export const teaching: { title: Text; where: Text; body: Text }[] = [
   {
-    title: { en: "Korean Language & Culture Instructor", ko: "한국어·한국 문화 강사" },
+    title: {
+      en: "Korean Language & Culture Instructor",
+      ko: "한국어·한국 문화 강사",
+    },
     where: {
       en: "Masaryk University · Brno, Czech Republic · 2025 – 2026",
       ko: "마사리크 대학교 · 체코 브르노 · 2025 – 2026",
@@ -253,7 +332,10 @@ export const teaching: { title: Text; where: Text; body: Text }[] = [
   },
   {
     title: { en: "Python Coding Instructor", ko: "Python 코딩 강사" },
-    where: { en: "Yubong Girls' Middle School · 2025 · 6 months", ko: "유봉여자중학교 · 2025 · 6개월" },
+    where: {
+      en: "Yubong Girls' Middle School · 2025 · 6 months",
+      ko: "유봉여자중학교 · 2025 · 6개월",
+    },
     body: {
       en: "Taught Python basics to middle-school students as the sole instructor, planning each lesson and explaining concepts through small hands-on exercises.",
       ko: "중학생들에게 Python 기초를 단독 강사로 가르치며, 매 수업을 직접 기획하고 작은 실습으로 개념을 설명했습니다.",
@@ -261,37 +343,57 @@ export const teaching: { title: Text; where: Text; body: Text }[] = [
   },
 ];
 
-export const path: { when: Text; title: Text; sub: Text; bullets?: Text[] }[] = [
+export const path: {
+  when: Text;
+  title: Text;
+  sub: Text;
+  stack?: string[];
+  bullets?: Text[];
+}[] = [
   {
     when: { en: "Sep – Nov 2026", ko: "2026.09 – 2026.11" },
-    title: { en: "Web Engineer Intern, Douzone Bizon", ko: "더존비즈온 · 웹 엔지니어 인턴" },
-    sub: {
-      en: "Remote · BAEUGO, a short-form learning platform for working professionals (Next.js, TypeScript, Tailwind CSS, Zustand)",
-      ko: "원격 · 직장인 대상 숏폼 학습 플랫폼 BAEUGO(배우고) (Next.js, TypeScript, Tailwind CSS, Zustand)",
+    title: {
+      en: "Web Engineer Intern, Douzone Bizon",
+      ko: "더존비즈온 · 웹 엔지니어 인턴",
     },
+    sub: {
+      en: "Remote · BAEUGO, a short-form learning platform for working professionals",
+      ko: "원격 · 직장인 대상 숏폼 학습 플랫폼 BAEUGO(배우고)",
+    },
+    stack: ["GitHub", "Next.js", "TypeScript", "Tailwind CSS", "Zustand"],
     bullets: [
       {
-        en: "Implemented signed URL integration for protected video playback to address authentication and authorization errors (401/403).",
-        ko: "보호된 영상 재생에 signed URL을 연동해 인증·인가 오류(401/403)를 해결했습니다.",
+        en: "Contributed to system architecture, database schema, user flow diagrams, and API endpoint design through collaborative technical planning.",
+        ko: "협업 기반의 기술 기획을 통해 시스템 아키텍처, 데이터베이스 스키마, 사용자 흐름도, API 엔드포인트 설계에 참여했습니다.",
       },
       {
         en: "Built role-based access control and route guards for three user roles.",
         ko: "세 가지 사용자 역할에 대한 역할 기반 접근 제어와 라우트 가드를 구현했습니다.",
       },
+
       {
-        en: "Contributed to system architecture, database schema, user flow diagrams, and API endpoint design through collaborative technical planning.",
-        ko: "협업 기반의 기술 기획을 통해 시스템 아키텍처, 데이터베이스 스키마, 사용자 흐름도, API 엔드포인트 설계에 참여했습니다.",
+        en: "Implemented signed URL integration for protected video playback to address authentication and authorization errors (401/403).",
+        ko: "보호된 영상 재생에 signed URL을 연동해 인증·인가 오류(401/403)를 해결했습니다.",
       },
     ],
   },
   {
     when: { en: "Sep 2025 – Feb 2026", ko: "2025.09 – 2026.02" },
-    title: { en: "Exchange, Masaryk University", ko: "마사리크 대학교 교환학생" },
-    sub: { en: "Faculty of Informatics · Brno, Czech Republic", ko: "정보학부 · 체코 브르노" },
+    title: {
+      en: "Exchange, Masaryk University",
+      ko: "마사리크 대학교 교환학생",
+    },
+    sub: {
+      en: "Faculty of Informatics · Brno, Czech Republic",
+      ko: "정보학부 · 체코 브르노",
+    },
   },
   {
     when: { en: "Mar 2022 – Aug 2027", ko: "2022.03 – 2027.08" },
-    title: { en: "B.S. Computer Science, Kangwon National Univ.", ko: "강원대학교 컴퓨터공학과 학사" },
+    title: {
+      en: "B.S. Computer Science, Kangwon National Univ.",
+      ko: "강원대학교 컴퓨터공학과 학사",
+    },
     sub: { en: "Expected graduation", ko: "졸업 예정" },
   },
   {
@@ -299,7 +401,7 @@ export const path: { when: Text; title: Text; sub: Text; bullets?: Text[] }[] = 
     title: { en: "Certifications & languages", ko: "자격증 · 어학" },
     sub: {
       en: "Engineer Information Processing (2026) · Korean native · English, TOEFL iBT 81 (2025)",
-      ko: "정보처리기사 (2026) · 한국어 원어민 · 영어 TOEFL iBT 81 (2025)",
+      ko: "정보처리기사 (2026) · 영어 TOEFL iBT 81 (2025)",
     },
   },
 ];
@@ -359,7 +461,11 @@ export const ui = {
   did: { en: "What I did", ko: "한 일" },
   result: { en: "Result", ko: "결과" },
   live: { en: "Visit live site ↗", ko: "사이트 바로가기 ↗" },
-  footer: "Let's build ==something.==",
+  footer: { en: "Thank you.", ko: "감사합니다" },
+  footerSub: {
+    en: "If you have any questions,\nfeel free to reach out.",
+    ko: "더 궁금한 점이 있다면\n편하게 연락주세요.",
+  },
   versionLabel: { en: "Portfolio version", ko: "포트폴리오 버전" },
   langLabel: { en: "Language", ko: "언어" },
   sectionsLabel: { en: "Sections", ko: "섹션" },

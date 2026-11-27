@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Rich } from "./Rich";
+import { When } from "./When";
 
 export type ProjectRow = {
   id: string;
@@ -58,7 +59,7 @@ export function ProjectList({
                   ))}
                 </span>
               </span>
-              <span className="when">{row.when}</span>
+              <When text={row.when} />
               <span className="prow-go" aria-hidden="true">
                 →
               </span>
