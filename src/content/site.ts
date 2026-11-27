@@ -52,13 +52,12 @@ const sharedSkills: RoleCopy["skills"] = [
       { en: "TanStack Query", ko: "React Query" },
       "Zustand",
       "Tailwind CSS",
-      "WebSocket",
       "Storybook",
     ],
   },
   {
     group: { en: "Backend", ko: "백엔드" },
-    items: ["Node.js", "FastAPI", "REST APIs", "PostgreSQL"],
+    items: ["Node.js", "FastAPI", "REST APIs", "PostgreSQL", "Supabase"],
   },
   {
     group: { en: "Collaboration tools", ko: "협업 도구" },
@@ -198,16 +197,8 @@ export const awards: { year: string; title: Text; detail: Text }[] = [
     year: "2026",
     title: { en: "Startup for All, Round 1", ko: "모두의 창업 1차 통과" },
     detail: {
-      en: "Korean government startup program · Ttokttok-i, passed round 1 in cohorts 1 and 2 (UI/UX & frontend)",
-      ko: "정부 창업 지원 프로그램 · 똑똑이, 1·2기 모두 1차 통과 (UI/UX · 프론트엔드)",
-    },
-  },
-  {
-    year: "2025",
-    title: { en: "Excellence Award", ko: "우수상" },
-    detail: {
-      en: "KNU Startup Academy Idea Competition · FatePet, one of 3 winning teams among 130 students",
-      ko: "강원대 창업아카데미 아이디어 경진대회 · FatePet, 130명 중 수상 3팀",
+      en: "Korean government startup program · Ttokttok-i, passed round 1 in cohorts 1 and 2",
+      ko: "정부 창업 지원 프로그램 · 똑똑이, 1·2기 모두 1차 통과",
     },
   },
   {
@@ -227,23 +218,23 @@ export const teaching: { title: Text; where: Text; body: Text }[] = [
       ko: "한국어·한국 문화 강사",
     },
     where: {
-      en: "Masaryk University · Brno, Czech Republic · 2025 – 2026",
-      ko: "마사리크 대학교 · 체코 브르노 · 2025 – 2026",
+      en: "Masaryk University · Brno, Czech Republic · Oct – Dec 2025",
+      ko: "마사리크 대학교 · 체코 브르노 · 2025.10 – 2025.12",
     },
     body: {
-      en: "Taught beginner Korean and Korean culture to university students during my exchange semester, a paid role run by the university. Explained grammar and culture in English to students with no Korean background.",
-      ko: "교환학생 기간에 대학이 운영하는 유급 강의로 대학생들에게 초급 한국어와 한국 문화를 가르쳤습니다. 한국어를 처음 접하는 학생들에게 문법과 문화를 영어로 설명했습니다.",
+      en: "During my exchange semester, I took part as an instructor in a paid Korean course run by Masaryk University. For university students learning Korean for the first time, I explained beginner grammar and Korean culture in English and adjusted my explanations to the learners' level.",
+      ko: "교환학생 기간 중 마사리크 대학교에서 운영하는 유급 한국어 강의에 강사로 참여했습니다. 한국어를 처음 배우는 대학생들을 대상으로 초급 문법과 한국 문화를 영어로 설명하고, 학습자의 눈높이에 맞춰 내용을 전달했습니다.",
     },
   },
   {
     title: { en: "Python Coding Instructor", ko: "Python 코딩 강사" },
     where: {
-      en: "Yubong Girls' Middle School · 2025 · 6 months",
-      ko: "유봉여자중학교 · 2025 · 6개월",
+      en: "Yubong Girls' Middle School · Mar – Aug 2025",
+      ko: "유봉여자중학교 · 2025.03 – 2025.08",
     },
     body: {
-      en: "Taught Python basics to middle-school students as the sole instructor, planning each lesson and explaining concepts through small hands-on exercises.",
-      ko: "중학생들에게 Python 기초를 단독 강사로 가르치며, 매 수업을 직접 기획하고 작은 실습으로 개념을 설명했습니다.",
+      en: "I was the sole instructor for a beginner Python course for middle-school students. I put together each lesson's learning goals and practice exercises myself, and used simple hands-on coding exercises to make programming concepts easy to grasp.",
+      ko: "중학생 대상 Python 기초 수업을 단독으로 담당했습니다. 매 수업의 학습 목표와 실습 내용을 직접 구성하고, 간단한 코딩 실습을 통해 프로그래밍 개념을 이해하기 쉽게 전달했습니다.",
     },
   },
 ];
@@ -258,8 +249,8 @@ export const path: {
   {
     when: { en: "Sep – Nov 2026", ko: "2026.09 – 2026.11" },
     title: {
-      en: "Web Engineer Intern, Douzone Bizon",
-      ko: "더존비즈온 · 웹 엔지니어 인턴",
+      en: "Internship, Douzone Bizon",
+      ko: "더존비즈온 · 인턴십",
     },
     sub: {
       en: "Remote · BAEUGO, a short-form learning platform for working professionals",
@@ -339,7 +330,6 @@ export const ui = {
   pathTitle: { en: "PATH", ko: "경력" },
   pathSub: { en: "Experience & education", ko: "경력과 학력" },
   logo: { en: "Douzone\nBizon", ko: "더존\n비즈온" },
-  logoSub: { en: "Intern · 2026", ko: "인턴 · 2026" },
   keyResp: { en: "Key responsibilities", ko: "주요 업무 보기" },
   viewStrengths: { en: "View strengths ↓", ko: "핵심 역량 보기 ↓" },
   viewWork: { en: "View work ↓", ko: "프로젝트 보기 ↓" },

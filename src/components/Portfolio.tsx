@@ -192,7 +192,6 @@ export function Portfolio({ role, lang }: { role: Role; lang: Lang }) {
                   <span>
                     {/* eslint-disable-next-line @next/next/no-img-element -- small static logo */}
                     <img src="/logos/douzone.png" alt="Douzone Bizon" width={143} height={21} />
-                    <small>{tx(ui.logoSub)}</small>
                   </span>
                 </div>
                 <div className="tl">

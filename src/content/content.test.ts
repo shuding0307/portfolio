@@ -43,7 +43,7 @@ describe("content", () => {
 
   it("leads the PM version with Augu and the Douzone scope work, and features neither uni-pass nor 똑똑이", () => {
     expect(projectOrder.pm.slice(0, 2)).toEqual(["augu", "baeugo"]);
-    expect(featured.pm).toEqual(["augu", "baeugo", "planu", "tripick"]);
+    expect(featured.pm).toEqual(["augu", "baeugo", "tripick", "planu"]);
   });
 
   it("features VSGG, Douzone, Tripick and PlanU in the developer version and keeps FatePet and Augu in the full list", () => {

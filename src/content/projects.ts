@@ -21,7 +21,12 @@ export type Outcome = {
   lesson?: Text;
 };
 
-export type Case = { title: Text; problem: Text; solution: Text; result?: Text };
+export type Case = {
+  title: Text;
+  problem: Text;
+  solution: Text;
+  result?: Text;
+};
 
 export type ProjectView = {
   when: Text;
@@ -81,8 +86,14 @@ export const projects: Project[] = [
     outcome: {
       wins: [
         { en: "Mobile Lighthouse 82 → 97", ko: "모바일 Lighthouse 82 → 97" },
-        { en: "LCP 4.14s → 2.33s (−44%), first-load JS 206 kB → 116 kB (−44%)", ko: "LCP 4.14초 → 2.33초(−44%), 첫 로드 JS 206 kB → 116 kB(−44%)" },
-        { en: "Voting, result graphs, disputes and new vote types shipped through reviewed PRs over 2+ years", ko: "2년 넘게 PR 리뷰를 거쳐 투표, 결과 그래프, 이의제기, 새 투표 유형 출시" },
+        {
+          en: "LCP 4.14s → 2.33s (−44%), first-load JS 206 kB → 116 kB (−44%)",
+          ko: "LCP 4.14초 → 2.33초(−44%), 첫 로드 JS 206 kB → 116 kB(−44%)",
+        },
+        {
+          en: "Voting, result graphs, disputes and new vote types shipped through reviewed PRs over 2+ years",
+          ko: "2년 넘게 PR 리뷰를 거쳐 투표, 결과 그래프, 이의제기, 새 투표 유형 출시",
+        },
       ],
       lesson: {
         en: "User experience improves not from one feature but from finding, measuring and fixing friction again and again over a long time.",
@@ -91,7 +102,10 @@ export const projects: Project[] = [
     },
     views: {
       frontend: {
-        when: { en: "Jun 2024 – Oct 2026 · Frontend Engineer", ko: "2024.06 – 2026.10 · 프론트엔드" },
+        when: {
+          en: "Jun 2024 – Oct 2026 · Frontend Engineer",
+          ko: "2024.06 – 2026.10 · 프론트엔드",
+        },
         summary: {
           en: "LoL game-play clip voting community. Improved mobile performance through SSR with TanStack Query hydration, code splitting and dependency cleanup, and maintained the live product for 2+ years through reviewed PRs.",
           ko: "롤(LoL) 플레이 영상 판정 투표 커뮤니티. React Query hydration을 활용한 SSR, 코드 스플리팅, 의존성 정리로 모바일 성능을 개선했고, 리뷰를 거친 PR로 2년 넘게 라이브 서비스를 운영했습니다.",
@@ -120,21 +134,30 @@ export const projects: Project[] = [
             },
           },
         ],
-        details: [
-        ],
+        details: [],
       },
       pm: {
         stack: "Next.js · TypeScript · React Query · Zustand · Tailwind CSS",
         wide: true,
-        when: { en: "Jun 2024 – Oct 2026 · Frontend", ko: "2024.06 – 2026.10 · 프론트엔드" },
+        when: {
+          en: "Jun 2024 – Oct 2026 · Frontend",
+          ko: "2024.06 – 2026.10 · 프론트엔드",
+        },
         summary: {
           en: "I noticed pages felt slow before anyone asked, measured it, and turned it into a concrete problem. When other parts broke, I narrowed down the cause with the network tab and console before handing it over with fix options.",
           ko: "누가 시키기 전에 페이지가 느리다는 걸 느끼고 측정해서 구체적인 문제로 바꿨습니다. 다른 파트에서 오류가 나면 네트워크 탭과 콘솔로 원인을 좁힌 뒤 수정 방안과 함께 넘기는 걸 원칙으로 했습니다.",
         },
-        highlights: ["Lighthouse **82 → 97**", "LCP **−44%**", { en: "**2+ yrs** live", ko: "**2년+** 운영" }],
+        highlights: [
+          "Lighthouse **82 → 97**",
+          { en: "Mobile LCP **−44%**", ko: "모바일 LCP **44%** 개선" },
+          { en: "**2+ yrs** live", ko: "**2년+** 운영" },
+        ],
         cases: [
           {
-            title: { en: "A slowness nobody had flagged", ko: "아무도 짚지 않은 느림" },
+            title: {
+              en: "A slowness nobody had flagged",
+              ko: "아무도 짚지 않은 느림",
+            },
             problem: {
               en: "Mobile pages loaded slowly: Lighthouse 82, LCP 4.14s, 206 kB of first-load JS.",
               ko: "모바일 페이지가 느렸습니다. Lighthouse 82점, LCP 4.14초, 첫 로드 JS 206 kB였습니다.",
@@ -181,9 +204,18 @@ export const projects: Project[] = [
     },
     outcome: {
       wins: [
-        { en: "394 visitors in under 4 weeks after a solo launch", ko: "혼자 출시해 4주 안에 방문자 394명" },
-        { en: "Excellence Award for the business plan, KNU AI·SW Startup Challenge Camp 2026", ko: "2026 강원대 AI·SW 창업도전캠프 사업계획서 발표 우수상" },
-        { en: "Pivoted to public-post analysis to get around data access limits, and saw early user interest", ko: "데이터 접근 제약을 공개 게시물 분석으로 우회해 초기 사용자 관심 확인" },
+        {
+          en: "394 visitors in under 4 weeks after a solo launch",
+          ko: "혼자 출시해 4주 안에 방문자 394명",
+        },
+        {
+          en: "Excellence Award for the business plan, KNU AI·SW Startup Challenge Camp 2026",
+          ko: "2026 강원대 AI·SW 창업도전캠프 사업계획서 발표 우수상",
+        },
+        {
+          en: "Pivoted to public-post analysis to get around data access limits, and saw early user interest",
+          ko: "데이터 접근 제약을 공개 게시물 분석으로 우회해 초기 사용자 관심 확인",
+        },
       ],
       miss: {
         what: {
@@ -214,14 +246,17 @@ export const projects: Project[] = [
         stack: "Next.js · TypeScript · OpenAI & Gemini APIs · Apify · Vercel",
         cases: [
           {
-            title: { en: "Inconsistent, costly AI analysis", ko: "들쭉날쭉하고 비싼 AI 분석" },
+            title: {
+              en: "Inconsistent, costly AI analysis",
+              ko: "들쭉날쭉하고 비싼 AI 분석",
+            },
             problem: {
               en: "Early analysis results were inconsistent and API calls were costly.",
               ko: "초기 분석 결과의 품질이 들쭉날쭉했고 API 비용이 컸습니다.",
             },
             solution: {
               en: "Iterated the prompts through 9 versions, then changed them to reflect each user's captions and speaking style after feedback said results weren't personal enough.",
-              ko: "프롬프트를 9차례 개선했고, \"개인화가 부족하다\"는 피드백을 받은 뒤 사용자의 캡션과 영상 말투를 반영하도록 바꿨습니다.",
+              ko: '프롬프트를 9차례 개선했고, "개인화가 부족하다"는 피드백을 받은 뒤 사용자의 캡션과 영상 말투를 반영하도록 바꿨습니다.',
             },
             result: {
               en: "394 visitors in under 4 weeks and an Excellence Award at the KNU AI·SW Startup Challenge Camp.",
@@ -229,33 +264,65 @@ export const projects: Project[] = [
             },
           },
         ],
-        details: [
-        ],
+        details: [],
       },
       pm: {
         stack: "Next.js · TypeScript · OpenAI & Gemini APIs · Apify · Vercel",
         deck: {
-          title: { en: "Business plan pitch · KNU AI·SW Startup Challenge Camp 2026", ko: "사업계획서 발표 · 2026 강원대 AI·SW 창업도전캠프" },
+          title: {
+            en: "Business plan pitch · KNU AI·SW Startup Challenge Camp 2026",
+            ko: "사업계획서 발표 · 2026 강원대 AI·SW 창업도전캠프",
+          },
           pdf: "/projects/augu/augu-pitch-deck.pdf",
           slides: [
-            { src: "/projects/augu/persona.jpg", alt: { en: "Persona and problem: a food creator with 2,500 followers asking what makes her content stand out", ko: "페르소나와 문제상황: 팔로워 2500명 맛집 크리에이터의 세 가지 고민" } },
-            { src: "/projects/augu/features.jpg", alt: { en: "Augu's five features: account diagnosis, brand guide, Reels analysis, AI content planning, weekly analysis", ko: "AUGU의 5가지 주요 기능: 계정 진단, 브랜드 가이드, 릴스 분석, AI 콘텐츠 기획, 주간 분석" } },
-            { src: "/projects/augu/difference.jpg", alt: { en: "How Augu differs from existing tools: a growth strategy fitted to your account", ko: "AUGU의 차별점: 기존 서비스와 달리 내 계정에 맞는 성장 전략" } },
+            {
+              src: "/projects/augu/persona.jpg",
+              alt: {
+                en: "Persona and problem: a food creator with 2,500 followers asking what makes her content stand out",
+                ko: "페르소나와 문제상황: 팔로워 2500명 맛집 크리에이터의 세 가지 고민",
+              },
+            },
+            {
+              src: "/projects/augu/features.jpg",
+              alt: {
+                en: "Augu's five features: account diagnosis, brand guide, Reels analysis, AI content planning, weekly analysis",
+                ko: "AUGU의 5가지 주요 기능: 계정 진단, 브랜드 가이드, 릴스 분석, AI 콘텐츠 기획, 주간 분석",
+              },
+            },
+            {
+              src: "/projects/augu/difference.jpg",
+              alt: {
+                en: "How Augu differs from existing tools: a growth strategy fitted to your account",
+                ko: "AUGU의 차별점: 기존 서비스와 달리 내 계정에 맞는 성장 전략",
+              },
+            },
           ],
         },
-        when: { en: "Sep 2026 – Present (on hold) · Solo: research, planning, build", ko: "2026.09 – 현재 (보류 중) · 1인 조사·기획·개발" },
+        when: {
+          en: "Sep 2026 – Present (on hold) · Solo: research, planning, build",
+          ko: "2026.09 – 현재 (보류 중) · 1인 기획·개발",
+        },
         summary: {
           en: "An AI personal-branding service for beginner creators. Without a business registration, Instagram data was only open to registered testers, so I pivoted to analysing public posts from a handle and saw early user interest with 394 visitors in 4 weeks. Users then said it wasn't personal enough, so I went back to the original plan of brand guides and checking an account against them. The redesigned version is on hold for now.",
           ko: "초보 크리에이터를 위한 AI 퍼스널 브랜딩 서비스. 사업자 등록 없이는 인스타 데이터를 테스터로 등록된 계정만 쓸 수 있어, 아이디만 넣으면 공개 게시물로 분석하도록 방향을 바꿔 4주 만에 방문자 394명으로 초기 사용자 관심을 확인했습니다. 이후 개인화가 부족하다는 피드백을 받고, 초기 기획이던 브랜드 가이드와 가이드 기반 계정 점검으로 다시 설계했습니다. 재설계 버전은 현재 보류 중입니다.",
         },
         highlights: [
-          { en: "**394** visitors / 4 wks", ko: "4주 방문자 **394**명" },
-          { en: "Market & competitor research", ko: "시장·경쟁 조사" },
-          { en: "Excellence Award", ko: "우수상" },
+          {
+            en: "**394** active users in 4 wks",
+            ko: "4주 활성 사용자 **394**명",
+          },
+          {
+            en: "Product direction improved from user feedback",
+            ko: "사용자 피드백 기반 방향 개선",
+          },
+          { en: "Startup camp Excellence Award", ko: "창업캠프 우수상" },
         ],
         cases: [
           {
-            title: { en: "No Instagram data without a business registration", ko: "사업자 등록 없이는 쓸 수 없는 인스타 데이터" },
+            title: {
+              en: "No Instagram data without a business registration",
+              ko: "사업자 등록 없이는 쓸 수 없는 인스타 데이터",
+            },
             problem: {
               en: "Without a business registration, Instagram data was only available to accounts registered as testers, and that was too high a barrier for new users.",
               ko: "사업자 등록이 없어 인스타그램 데이터는 테스터로 등록한 계정만 가져올 수 있었고, 이 방식은 새 사용자에게 진입 장벽이 너무 높았습니다.",
@@ -270,7 +337,7 @@ export const projects: Project[] = [
             },
           },
           {
-            title: { en: "\"Not personal enough\"", ko: "\"개인화가 부족하다\"" },
+            title: { en: '"Not personal enough"', ko: '"개인화가 부족하다"' },
             problem: {
               en: "The users who came in said the analysis wasn't personal enough.",
               ko: "들어온 사용자들에게서 개인화가 부족하다는 피드백을 받았습니다.",
@@ -323,9 +390,18 @@ export const projects: Project[] = [
     },
     outcome: {
       wins: [
-        { en: "Deployed with a separate React frontend and Java backend", ko: "React 프론트엔드와 Java 백엔드를 분리한 구조로 배포" },
-        { en: "Real-time chat with read receipts, unread counts and image sharing", ko: "읽음 처리, 안 읽은 사람 수, 이미지 전송을 갖춘 실시간 채팅" },
-        { en: "Led a team of 6 to launch in 10 months, with 3 QA rounds over 13 scenarios", ko: "6인 팀을 이끌어 10개월 만에 출시, 13개 시나리오 3차 QA" },
+        {
+          en: "Deployed with a separate React frontend and Java backend",
+          ko: "React 프론트엔드와 Java 백엔드를 분리한 구조로 배포",
+        },
+        {
+          en: "Real-time chat with read receipts, unread counts and image sharing",
+          ko: "읽음 처리, 안 읽은 사람 수, 이미지 전송을 갖춘 실시간 채팅",
+        },
+        {
+          en: "Led a team of 6 to launch in 10 months, with 3 QA rounds over 13 scenarios",
+          ko: "6인 팀을 이끌어 10개월 만에 출시, 13개 시나리오 3차 QA",
+        },
       ],
       lesson: {
         en: "I moved from just building features to finding what users struggle with and designing the service structure and experience around it. Agreeing on API specs and data structures with the backend matters as much as the features, and building a product is a different problem from launching it to a market.",
@@ -348,11 +424,17 @@ export const projects: Project[] = [
           { en: "Unread counts", ko: "안 읽은 사람 수" },
           { en: "Image sharing", ko: "이미지 전송" },
         ],
-        stack: "React · TypeScript · React Query · Zustand · STOMP · SCSS Modules",
-        links: [{ label: "GitHub", href: "https://github.com/Plan-You/PlanU-FE" }],
+        stack:
+          "React · TypeScript · React Query · Zustand · STOMP · SCSS Modules",
+        links: [
+          { label: "GitHub", href: "https://github.com/Plan-You/PlanU-FE" },
+        ],
         cases: [
           {
-            title: { en: "Real-time chat for group plans", ko: "그룹 약속을 위한 실시간 채팅" },
+            title: {
+              en: "Real-time chat for group plans",
+              ko: "그룹 약속을 위한 실시간 채팅",
+            },
             problem: {
               en: "Sharing availability one by one in a group chat gets harder to compare as messages pile up, so it is hard to see everyone's schedule at a glance.",
               ko: "단체 채팅방에서 각자 일정을 공유하면 메시지가 쌓일수록 비교하기 어렵고, 여러 사람의 일정을 한눈에 보기 어려웠습니다.",
@@ -367,7 +449,10 @@ export const projects: Project[] = [
             },
           },
           {
-            title: { en: "Tokens, requests and routes", ko: "토큰 재발급과 API 요청 정리" },
+            title: {
+              en: "Tokens, requests and routes",
+              ko: "토큰 재발급과 API 요청 정리",
+            },
             problem: {
               en: "Expired access tokens interrupted requests, and a route-parameter error caused wrong API calls.",
               ko: "만료된 액세스 토큰 때문에 요청이 끊기고, 라우트 파라미터 오류로 잘못된 API 호출이 발생했습니다.",
@@ -378,14 +463,17 @@ export const projects: Project[] = [
             },
           },
           {
-            title: { en: "Rendering bugs in chat and schedules", ko: "채팅·일정 화면의 렌더링 버그" },
+            title: {
+              en: "Rendering bugs in chat and schedules",
+              ko: "채팅·일정 화면의 렌더링 버그",
+            },
             problem: {
               en: "The creator's name was added again and again in the member box, and entering a chat room showed empty speech bubbles.",
               ko: "일정의 참석자 박스에 생성자 이름이 중복으로 쌓이고, 채팅방에 들어가면 빈 말풍선이 보였습니다.",
             },
             solution: {
               en: "The member box's effect re-ran on every member-list change, so I made it run once on mount and hid the attendee box for personal schedules. For chat, I rendered by message type: text and images as bubbles, join and leave events as a short notice, and nothing for the other types.",
-              ko: "참석자 박스의 effect가 멤버 목록이 바뀔 때마다 다시 실행되던 게 원인이라 처음 한 번만 실행되게 바꾸고, 개인 일정에서는 참석자 박스를 숨겼습니다. 채팅은 메시지 타입별로 렌더링을 나눠 텍스트·이미지는 말풍선, 입장·퇴장은 \"OO님이 입장/퇴장했습니다\" 안내 문구로 보여주고, 나머지 타입은 그리지 않게 했습니다.",
+              ko: '참석자 박스의 effect가 멤버 목록이 바뀔 때마다 다시 실행되던 게 원인이라 처음 한 번만 실행되게 바꾸고, 개인 일정에서는 참석자 박스를 숨겼습니다. 채팅은 메시지 타입별로 렌더링을 나눠 텍스트·이미지는 말풍선, 입장·퇴장은 "OO님이 입장/퇴장했습니다" 안내 문구로 보여주고, 나머지 타입은 그리지 않게 했습니다.',
             },
             result: {
               en: "No more duplicated names or empty bubbles.",
@@ -411,7 +499,8 @@ export const projects: Project[] = [
         ],
       },
       pm: {
-        stack: "React · TypeScript · React Query · Zustand · STOMP · SCSS Modules",
+        stack:
+          "React · TypeScript · React Query · Zustand · STOMP · SCSS Modules",
         when: {
           en: "Nov 2024 – Jun 2025 · Side project · Lead of 6 · Planning, frontend",
           ko: "2024.11 – 2025.06 · 사이드 프로젝트 · 6인 팀 리드 · 기획 · 프론트엔드",
@@ -421,10 +510,9 @@ export const projects: Project[] = [
           ko: "단체 채팅방에서 각자 일정을 공유하면 메시지가 쌓일수록 비교하기 어렵고, 약속뿐 아니라 팀 프로젝트나 정기 모임처럼 반복되는 조율에서도 같은 문제가 생겼습니다. 기존 주간 단위 일정 조율 서비스에서 출발해 범위를 월 단위로 넓히고, 모임 생성부터 약속 당일 만남까지 한 흐름으로 기획했습니다.",
         },
         highlights: [
-          { en: "Problem definition", ko: "문제 정의" },
-          { en: "User flow & wireframes", ko: "사용자 흐름·와이어프레임" },
-          { en: "Tradeoff proposals", ko: "트레이드오프 제안" },
-          { en: "**3** QA rounds · **13** scenarios", ko: "QA **3**차 · 시나리오 **13**개" },
+          { en: "Led a team of **6**", ko: "**6**인 팀 리딩" },
+          { en: "Real-time chat built", ko: "실시간 채팅 기능 구현" },
+          { en: "**3** QA rounds", ko: "**3**차 QA 진행" },
         ],
         links: [
           { label: "GitHub", href: "https://github.com/Plan-You/PlanU-FE" },
@@ -439,7 +527,10 @@ export const projects: Project[] = [
         ],
         cases: [
           {
-            title: { en: "A side project losing momentum", ko: "늘어지던 사이드 프로젝트" },
+            title: {
+              en: "A side project losing momentum",
+              ko: "늘어지던 사이드 프로젝트",
+            },
             problem: {
               en: "I planned the project and formed a team of 6 in September 2024, but with no outside deadline the work kept slipping.",
               ko: "2024년 9월 직접 기획하고 6명 팀을 꾸려 시작했지만, 강제력 없는 사이드 프로젝트라 작업이 점점 늘어졌습니다.",
@@ -454,7 +545,10 @@ export const projects: Project[] = [
             },
           },
           {
-            title: { en: "Decisions that split the team", ko: "갈리는 기술 결정" },
+            title: {
+              en: "Decisions that split the team",
+              ko: "갈리는 기술 결정",
+            },
             problem: {
               en: "Security and performance pulled in different directions on login state, chat connections and layout width.",
               ko: "로그인 상태, 채팅 연결, 화면 폭에서 보안과 성능, 편의가 부딪혔습니다.",
@@ -521,8 +615,14 @@ export const projects: Project[] = [
     },
     outcome: {
       wins: [
-        { en: "Complete business registration and edit flow", ko: "업체 등록·수정 흐름 완성" },
-        { en: "Excellence Award 2025, one of 3 winning teams among 130 students", ko: "2025 우수상, 130명 중 수상 3팀" },
+        {
+          en: "Complete business registration and edit flow",
+          ko: "업체 등록·수정 흐름 완성",
+        },
+        {
+          en: "Excellence Award 2025, one of 3 winning teams among 130 students",
+          ko: "2025 우수상, 130명 중 수상 3팀",
+        },
       ],
     },
     views: {
@@ -544,7 +644,10 @@ export const projects: Project[] = [
         stack: "Next.js · TypeScript · React Query · Zustand · Tailwind CSS",
         cases: [
           {
-            title: { en: "A heavy registration form", ko: "입력할 게 많은 등록 화면" },
+            title: {
+              en: "A heavy registration form",
+              ko: "입력할 게 많은 등록 화면",
+            },
             problem: {
               en: "Businesses had to enter a lot at once: details, up to 100 services and up to 10 photos, and then edit them later.",
               ko: "업체가 정보, 서비스 최대 100개, 사진 최대 10장을 한 번에 입력하고 나중에 수정할 수 있어야 했습니다.",
@@ -559,14 +662,18 @@ export const projects: Project[] = [
             },
           },
         ],
-        details: [
-        ],
+        details: [],
       },
     },
   },
   {
     id: "baeugo",
-    logo: { src: "/logos/douzone.png", alt: "Douzone Bizon", width: 143, height: 21 },
+    logo: {
+      src: "/logos/douzone.png",
+      alt: "Douzone Bizon",
+      width: 143,
+      height: 21,
+    },
     start: "2026-09",
     name: "BAEUGO",
     tone: "navy",
@@ -582,27 +689,48 @@ export const projects: Project[] = [
     },
     outcome: {
       wins: [
-        { en: "Database cut from at least 37 tables to 28", ko: "DB 테이블 최소 37개 → 28개" },
-        { en: "Must-have and differentiating features finished by the deadline", ko: "마감 안에 필수와 차별화 기능까지 완성" },
-        { en: "Protected video playback with signed URLs; access control for 3 roles", ko: "signed URL로 보호 영상 재생, 3가지 역할 권한 구분" },
+        {
+          en: "Database cut from at least 37 tables to 28",
+          ko: "DB 테이블 최소 37개 → 28개",
+        },
+        {
+          en: "Must-have and differentiating features finished by the deadline",
+          ko: "마감 안에 필수와 차별화 기능까지 완성",
+        },
+        {
+          en: "Protected video playback with signed URLs; access control for 3 roles",
+          ko: "signed URL로 보호 영상 재생, 3가지 역할 권한 구분",
+        },
       ],
     },
     views: {
       frontend: {
-        when: { en: "Sep – Nov 2026 · Web Engineer Intern", ko: "2026.09 – 2026.11 · 웹 엔지니어 인턴" },
+        when: {
+          en: "Sep – Nov 2026 · Internship",
+          ko: "2026.09 – 2026.11 · 인턴십",
+        },
         summary: {
           en: "BAEUGO, a short-form learning platform for working professionals. On the frontend I implemented role-based access control and route guards for 3 roles and integrated signed-URL video playback, and I took part in the DB schema and API design.",
           ko: "(예비) 직장인 대상 숏폼 학습 플랫폼 BAEUGO(배우고). 프론트엔드에서 3가지 역할별 접근 제어와 라우트 가드를 구현하고 signed URL 영상 재생을 연동했으며, DB 스키마와 API 설계에 참여했습니다.",
         },
         highlights: [
-          { en: "Access control for **3 roles**", ko: "**3가지 역할** 접근 제어" },
+          {
+            en: "Access control for **3 roles**",
+            ko: "**3가지 역할** 접근 제어",
+          },
           { en: "Route guards", ko: "라우트 가드" },
-          { en: "**Signed URL** video playback", ko: "**signed URL** 영상 재생" },
+          {
+            en: "**Signed URL** video playback",
+            ko: "**signed URL** 영상 재생",
+          },
           { en: "Tables **37+ → 28**", ko: "테이블 **37개+ → 28개**" },
         ],
         cases: [
           {
-            title: { en: "Different access for each role", ko: "역할마다 다른 접근 범위" },
+            title: {
+              en: "Different access for each role",
+              ko: "역할마다 다른 접근 범위",
+            },
             problem: {
               en: "Users in 3 roles needed to see different screens and features.",
               ko: "3가지 역할의 사용자가 볼 수 있는 화면과 기능이 달라야 했습니다.",
@@ -617,7 +745,10 @@ export const projects: Project[] = [
             },
           },
           {
-            title: { en: "Protected videos wouldn't play", ko: "재생되지 않는 보호 영상" },
+            title: {
+              en: "Protected videos wouldn't play",
+              ko: "재생되지 않는 보호 영상",
+            },
             problem: {
               en: "Protected lecture videos failed with 401/403 errors.",
               ko: "보호된 강의 영상이 401/403 오류로 재생되지 않았습니다.",
@@ -632,7 +763,10 @@ export const projects: Project[] = [
             },
           },
           {
-            title: { en: "A data model bigger than the scope", ko: "범위보다 커진 데이터 구조" },
+            title: {
+              en: "A data model bigger than the scope",
+              ko: "범위보다 커진 데이터 구조",
+            },
             problem: {
               en: "The plan had more features than the timeline allowed, and the schema had grown with it.",
               ko: "개발 기간에 비해 기획된 기능이 많았고, DB 스키마도 그만큼 커져 있었습니다.",
@@ -647,25 +781,29 @@ export const projects: Project[] = [
             },
           },
         ],
-        details: [
-        ],
+        details: [],
       },
       pm: {
         stack: "Next.js · TypeScript · Tailwind CSS · Zustand",
-        when: { en: "Sep – Nov 2026 · Web Engineer Intern", ko: "2026.09 – 2026.11 · 웹 엔지니어 인턴" },
+        when: {
+          en: "Sep – Nov 2026 · Internship",
+          ko: "2026.09 – 2026.11 · 인턴십",
+        },
         summary: {
           en: "BAEUGO, a short-form learning platform for working professionals. The plan had far more features than the timeline allowed, so I split them into three tiers and cut the database to match. With a clear split of roles and AI-assisted development, we finished both the must-have and the differentiating features by the deadline.",
           ko: "(예비) 직장인 대상 숏폼 학습 플랫폼 BAEUGO(배우고). 개발 기간에 비해 기획된 기능이 너무 많아서 세 단계로 나누고 DB도 그 범위에 맞춰 줄였습니다. 역할을 잘 나누고 AI를 활용해 마감 안에 필수 기능과 차별화 기능까지 완성했습니다.",
         },
         highlights: [
-          { en: "Tables **37+ → 28**", ko: "테이블 **37개+ → 28개**" },
-          { en: "Must-have + differentiator **on time**", ko: "마감 안 **필수·차별화 완성**" },
-          { en: "Signed-URL proposal", ko: "signed URL 제안" },
-          { en: "RBAC for 3 roles", ko: "3가지 역할 권한" },
+          { en: "DB tables **37+ → 28**", ko: "DB 테이블 **37개+ → 28개**" },
+          { en: "MVP priorities adjusted", ko: "MVP 우선순위 조정" },
+          { en: "Proposed fixes for the lecture-video playback problem", ko: "강의 영상 재생 문제 해결안 제시" },
         ],
         cases: [
           {
-            title: { en: "Too many features for the timeline", ko: "일정보다 많은 기능" },
+            title: {
+              en: "Too many features for the timeline",
+              ko: "일정보다 많은 기능",
+            },
             problem: {
               en: "The planned feature set was too large for the development period.",
               ko: "개발 기간에 비해 기획된 기능이 너무 많았습니다.",
@@ -680,7 +818,10 @@ export const projects: Project[] = [
             },
           },
           {
-            title: { en: "Protected videos wouldn't play", ko: "재생되지 않는 보호 영상" },
+            title: {
+              en: "Protected videos wouldn't play",
+              ko: "재생되지 않는 보호 영상",
+            },
             problem: {
               en: "Protected lecture videos failed with 401/403 errors.",
               ko: "보호된 강의 영상이 401/403 오류로 재생되지 않았습니다.",
@@ -726,8 +867,14 @@ export const projects: Project[] = [
     outcome: {
       wins: [
         { en: "A+", ko: "A+" },
-        { en: "Requirement checks run on calculation logic, so the part that must not be wrong doesn't depend on AI", ko: "틀리면 안 되는 졸업요건 판정은 AI가 아닌 계산 로직으로 처리" },
-        { en: "Teammates sent coffee and gift cards to say thanks", ko: "팀원들이 고맙다며 커피와 기프티콘을 보내줌" },
+        {
+          en: "Requirement checks run on calculation logic, so the part that must not be wrong doesn't depend on AI",
+          ko: "틀리면 안 되는 졸업요건 판정은 AI가 아닌 계산 로직으로 처리",
+        },
+        {
+          en: "Teammates sent coffee and gift cards to say thanks",
+          ko: "팀원들이 고맙다며 커피와 기프티콘을 보내줌",
+        },
       ],
     },
     views: {
@@ -740,7 +887,11 @@ export const projects: Project[] = [
           en: "A service that checks graduation requirements automatically, which get complicated once minors and double majors mix. Nobody was named team lead and no one stepped up, so I split the roles, ran our Discord meetings and kept the project moving to the end.",
           ko: "부전공·복수전공이 섞이면 복잡해지는 졸업요건을 자동으로 확인해 주는 서비스. 팀장이 정해지지 않았고 아무도 나서지 않아서, 제가 역할을 나누고 디스코드 회의를 진행하며 끝까지 이끌었습니다.",
         },
-        highlights: ["**A+**", { en: "Team of 4", ko: "4인 팀" }, { en: "Led without a title", ko: "직책 없이 진행 리드" }],
+        highlights: [
+          "**A+**",
+          { en: "Team of 4", ko: "4인 팀" },
+          { en: "Led without a title", ko: "직책 없이 진행 리드" },
+        ],
         cases: [
           {
             title: { en: "A team with no lead", ko: "팀장이 없는 팀" },
@@ -758,8 +909,7 @@ export const projects: Project[] = [
             },
           },
         ],
-        details: [
-        ],
+        details: [],
       },
     },
   },
@@ -771,7 +921,7 @@ export const projects: Project[] = [
     tone: "navy",
     background: {
       business: {
-        en: "Policy on shrinking regions focuses on bringing in residents, but research argues for growing the \"living population\": visitors who come, stay and spend. The Korea Tourism Organization's 2026 trends also point to local, taste-driven travel.",
+        en: 'Policy on shrinking regions focuses on bringing in residents, but research argues for growing the "living population": visitors who come, stay and spend. The Korea Tourism Organization\'s 2026 trends also point to local, taste-driven travel.',
         ko: "지역 소멸 대응 정책은 정주인구 늘리기에 집중되어 있지만, 연구들은 지역에 와서 머물고 소비하는 생활인구를 늘려야 한다고 말합니다. 한국관광공사 2026 관광트렌드도 취향 중심의 로컬 여행 확대를 보여줍니다.",
       },
       pain: {
@@ -781,9 +931,18 @@ export const projects: Project[] = [
     },
     outcome: {
       wins: [
-        { en: "Recommendations, routes, transport and missions built as one connected service", ko: "추천, 동선, 교통, 미션을 하나로 연결한 핵심 기능 구현" },
-        { en: "71 of 91 survey respondents (78%) reacted positively to the service", ko: "설문 응답자 91명 중 71명(78%)이 서비스에 긍정적" },
-        { en: "Kakao Maps risk found early and worked around with a web view", ko: "카카오맵 일정 리스크를 초기에 발견해 웹뷰로 우회" },
+        {
+          en: "Recommendations, routes, transport and missions built as one connected service",
+          ko: "추천, 동선, 교통, 미션을 하나로 연결한 핵심 기능 구현",
+        },
+        {
+          en: "71 of 91 survey respondents (78%) reacted positively to the service",
+          ko: "설문 응답자 91명 중 71명(78%)이 서비스에 긍정적",
+        },
+        {
+          en: "Kakao Maps risk found early and worked around with a web view",
+          ko: "카카오맵 일정 리스크를 초기에 발견해 웹뷰로 우회",
+        },
       ],
       miss: {
         what: {
@@ -798,22 +957,36 @@ export const projects: Project[] = [
     },
     views: {
       frontend: {
-        when: { en: "Apr – Jun 2026 · Capstone · Team lead, full-stack", ko: "2026.04 – 2026.06 · 캡스톤 · 팀장 · 풀스택" },
+        when: {
+          en: "Apr – Jun 2026 · Capstone · Team lead, full-stack",
+          ko: "2026.04 – 2026.06 · 캡스톤 · 팀장 · 풀스택",
+        },
         summary: {
           en: "A travel app that leads people to regions facing population decline. Kakao Maps doesn't render directly in React Native, so I built the map as a React + Vite web app inside a WebView and connected it to the app with a postMessage bridge.",
           ko: "소멸위기지역으로 여행을 유도하는 여행 앱. 카카오맵은 React Native에서 바로 렌더링되지 않아, 지도를 React + Vite 웹으로 만들어 WebView에 띄우고 postMessage 브리지로 앱과 연결했습니다.",
         },
         highlights: [
-          { en: "React Native + **WebView**", ko: "React Native + **WebView**" },
+          {
+            en: "React Native + **WebView**",
+            ko: "React Native + **WebView**",
+          },
           { en: "**postMessage** bridge", ko: "**postMessage** 브리지" },
           { en: "Map in React + Vite", ko: "React + Vite 지도 웹" },
           { en: "Team lead", ko: "팀장" },
         ],
         stack: "React Native · React · Vite · Kakao Maps · FastAPI",
-        links: [{ label: "GitHub", href: "https://github.com/CapstoneDesignAI/TRIPICK-Paper" }],
+        links: [
+          {
+            label: "GitHub",
+            href: "https://github.com/CapstoneDesignAI/TRIPICK-Paper",
+          },
+        ],
         cases: [
           {
-            title: { en: "Kakao Maps inside React Native", ko: "React Native 안의 카카오맵" },
+            title: {
+              en: "Kakao Maps inside React Native",
+              ko: "React Native 안의 카카오맵",
+            },
             problem: {
               en: "Kakao Maps needs app registration and approval, and it doesn't render directly in React Native. Left late, either could have blocked the schedule.",
               ko: "카카오맵은 앱 등록과 승인을 받아야 하고, React Native에서 바로 렌더링되지도 않습니다. 늦게 알았다면 일정을 막을 수 있는 문제였습니다.",
@@ -840,19 +1013,24 @@ export const projects: Project[] = [
       },
       pm: {
         stack: "React Native · React · Vite · Kakao Maps · FastAPI",
-        when: { en: "Apr – Jun 2026 · Capstone · Team lead, planning, full-stack", ko: "2026.04 – 2026.06 · 캡스톤 · 팀장 · 기획 · 풀스택" },
+        when: {
+          en: "Apr – Jun 2026 · Capstone · Team lead, planning, full-stack",
+          ko: "2026.04 – 2026.06 · 캡스톤 · 팀장 · 기획 · 풀스택",
+        },
         summary: {
           en: "A travel app that leads people to regions facing population decline. Tourism can bring visitors and spending to these regions, but little-known places lack travel information and transport guidance. A survey of 91 travelers in their 20s and 30s confirmed it: 81.3% named a lack of local information as a main pain point.",
           ko: "소멸위기지역으로 여행을 유도하는 여행 앱. 관광은 지역에 방문객과 소비를 불러올 수 있지만, 잘 알려지지 않은 지역은 관광 정보와 교통 안내가 부족합니다. 20~30대 여행 경험자 91명 설문에서 81.3%가 지역 관광 정보 부족을 주요 불편으로 꼽아 이를 확인했습니다.",
         },
         highlights: [
-          { en: "**91** surveyed", ko: "설문 **91**명" },
-          { en: "**81.3%** lack local info", ko: "**81.3%** 정보 부족" },
-          { en: "**71** of 91 (78%) positive", ko: "91명 중 **71**명(78%) 긍정" },
-          { en: "Team lead", ko: "팀장" },
+          { en: "User survey of **91** people", ko: "사용자 설문 **91**명" },
+          { en: "Survey-based feature planning", ko: "설문 기반 기능 기획" },
+          { en: "WebView-based map integration", ko: "WebView 기반 지도 연동" },
         ],
         links: [
-          { label: "GitHub", href: "https://github.com/CapstoneDesignAI/TRIPICK-Paper" },
+          {
+            label: "GitHub",
+            href: "https://github.com/CapstoneDesignAI/TRIPICK-Paper",
+          },
           {
             label: { en: "Design (Figma)", ko: "디자인 (Figma)" },
             href: "https://www.figma.com/design/FRVpFVAMc5iQvbfZaz7A8Q/Tripick?node-id=0-1",
@@ -861,13 +1039,16 @@ export const projects: Project[] = [
             label: { en: "Flowchart (Figma)", ko: "플로우차트 (Figma)" },
             href: "https://www.figma.com/board/g4dQUBKusRyr4yQmhT31wF/Tripick-%ED%94%8C%EB%A1%9C%EC%9A%B0%EC%B0%A8%ED%8A%B8?node-id=0-1",
           },
-          { label: { en: "Slides", ko: "발표 자료" }, href: "https://www.figma.com/deck/lZzMTm0qcuY3izUE2sTlrO" },
+          {
+            label: { en: "Slides", ko: "발표 자료" },
+            href: "https://www.figma.com/deck/lZzMTm0qcuY3izUE2sTlrO",
+          },
         ],
         cases: [
           {
             title: { en: "Why don't people visit?", ko: "왜 가지 않을까" },
             problem: {
-              en: "Policy on shrinking regions focuses on residents, but visitors who stay and spend (the \"living population\") matter too. We needed to know why travelers skip these regions.",
+              en: 'Policy on shrinking regions focuses on residents, but visitors who stay and spend (the "living population") matter too. We needed to know why travelers skip these regions.',
               ko: "지역 소멸 정책은 정주인구에 집중되지만, 와서 머물고 소비하는 생활인구도 중요합니다. 여행자가 이 지역을 찾지 않는 이유부터 확인해야 했습니다.",
             },
             solution: {
@@ -880,7 +1061,10 @@ export const projects: Project[] = [
             },
           },
           {
-            title: { en: "A schedule risk in the map", ko: "지도에 숨은 일정 리스크" },
+            title: {
+              en: "A schedule risk in the map",
+              ko: "지도에 숨은 일정 리스크",
+            },
             problem: {
               en: "Kakao Maps needs app registration and approval, and it doesn't render directly in React Native. Left late, either could have blocked the schedule.",
               ko: "카카오맵은 앱 등록과 승인을 받아야 하고, React Native에서 바로 렌더링되지도 않습니다. 늦게 알았다면 일정을 막을 수 있는 문제였습니다.",
@@ -938,25 +1122,43 @@ export const projects: Project[] = [
     },
     outcome: {
       wins: [
-        { en: "Passed round 1 of Startup for All in both cohort 1 and cohort 2", ko: "모두의 창업 1기·2기 모두 1차 통과" },
-        { en: "Accessibility rules set from user traits: contrast ≥ 4.5:1, body ≥ 16sp, 60dp main buttons", ko: "사용자 특성에서 정한 접근성 기준: 대비 4.5:1 이상, 본문 16sp 이상, 주요 버튼 60dp" },
+        {
+          en: "Passed round 1 of Startup for All in both cohort 1 and cohort 2",
+          ko: "모두의 창업 1기·2기 모두 1차 통과",
+        },
+        {
+          en: "Accessibility rules set from user traits: contrast ≥ 4.5:1, body ≥ 16sp, 60dp main buttons",
+          ko: "사용자 특성에서 정한 접근성 기준: 대비 4.5:1 이상, 본문 16sp 이상, 주요 버튼 60dp",
+        },
       ],
     },
     views: {
       pm: {
-        when: { en: "Mar 2026 – Present · Team project · Planning & UI/UX", ko: "2026.03 – 현재 · 팀 프로젝트 · 기획 · UI/UX" },
+        when: {
+          en: "Mar 2026 – Present · Team project · Planning & UI/UX",
+          ko: "2026.03 – 현재 · 팀 프로젝트 · 기획 · UI/UX",
+        },
         summary: {
           en: "A voice-command app that guides older adults through their smartphone. We planned it as a team; my part was turning the plan into a user flow and UI/UX that people unfamiliar with phones can follow.",
           ko: "디지털이 낯선 시니어가 음성 명령으로 스마트폰 사용을 안내받는 앱. 기획은 팀원들과 함께 했고, 저는 이를 시니어도 따라갈 수 있는 사용 흐름과 UI/UX로 구체화했습니다.",
         },
         highlights: [
-          { en: "Contrast **≥ 4.5:1**", ko: "대비 **4.5:1 이상**" },
-          { en: "**60dp** main buttons", ko: "주요 버튼 **60dp**" },
+          {
+            en: "Text contrast **≥ 4.5:1**",
+            ko: "텍스트 대비율 **4.5:1 이상**",
+          },
+          {
+            en: "**60dp** main buttons secured",
+            ko: "주요 버튼 **60dp** 확보",
+          },
           { en: "Startup for All, Round 1", ko: "모두의 창업 1차 통과" },
         ],
         cases: [
           {
-            title: { en: "A busy screen for seniors", ko: "시니어에게 복잡한 화면" },
+            title: {
+              en: "A busy screen for seniors",
+              ko: "시니어에게 복잡한 화면",
+            },
             problem: {
               en: "Apps for seniors were still text-heavy and visually busy.",
               ko: "시니어용 앱인데도 글자가 많고 화면이 정신없었습니다.",
@@ -975,8 +1177,8 @@ export const projects: Project[] = [
           {
             label: { en: "Criteria", ko: "기준" },
             body: {
-              en: "Broke \"busy\" down into user traits (presbyopia, lower contrast sensitivity, color vision differences, hand tremor) and set a rule for each: contrast of at least 4.5:1, body text of at least 16sp, 60dp main buttons. Compared three colour candidates by contrast (blue 6.4:1, deep teal 5.1:1) and unified the screens on one signature blue.",
-              ko: "\"정신없다\"를 노안, 대비 감도 저하, 색각이상, 손 떨림 같은 사용자 특성으로 쪼개고 각각 기준을 정했습니다. 대비 4.5:1 이상, 본문 16sp 이상, 주요 버튼 60dp. 색 후보 세 가지를 대비 수치로 비교해(블루 6.4:1, 딥 틸 5.1:1) 시그니처 블루 하나로 정리했습니다.",
+              en: 'Broke "busy" down into user traits (presbyopia, lower contrast sensitivity, color vision differences, hand tremor) and set a rule for each: contrast of at least 4.5:1, body text of at least 16sp, 60dp main buttons. Compared three colour candidates by contrast (blue 6.4:1, deep teal 5.1:1) and unified the screens on one signature blue.',
+              ko: '"정신없다"를 노안, 대비 감도 저하, 색각이상, 손 떨림 같은 사용자 특성으로 쪼개고 각각 기준을 정했습니다. 대비 4.5:1 이상, 본문 16sp 이상, 주요 버튼 60dp. 색 후보 세 가지를 대비 수치로 비교해(블루 6.4:1, 딥 틸 5.1:1) 시그니처 블루 하나로 정리했습니다.',
             },
           },
         ],
@@ -988,7 +1190,7 @@ export const projects: Project[] = [
 /** Which projects each version shows, in order. */
 export const projectOrder: Record<Role, string[]> = {
   frontend: ["vsgg", "baeugo", "tripick", "planu", "fatepet", "augu"],
-  pm: ["augu", "baeugo", "planu", "tripick", "uni-pass", "ttokttok", "vsgg"],
+  pm: ["augu", "baeugo", "tripick", "planu", "uni-pass", "ttokttok", "vsgg"],
 };
 
 /**
@@ -997,7 +1199,7 @@ export const projectOrder: Record<Role, string[]> = {
  */
 export const featured: Record<Role, string[]> = {
   frontend: ["vsgg", "baeugo", "tripick", "planu"],
-  pm: ["augu", "baeugo", "planu", "tripick"],
+  pm: ["augu", "baeugo", "tripick", "planu"],
 };
 
 /** Projects for the full list: newest start first, unknown dates last, ties keep the curated order. */
@@ -1015,21 +1217,29 @@ export function byStartDesc<T extends { project: Project }>(items: T[]): T[] {
 
 /** Pill colour: in a version with featured projects, featured ones are pink and the rest navy. */
 export function isPink(role: Role, project: Project): boolean {
-  return featured[role].length > 0 ? featured[role].includes(project.id) : project.tone === "pink";
+  return featured[role].length > 0
+    ? featured[role].includes(project.id)
+    : project.tone === "pink";
 }
 
-export function findProject(role: Role, id: string): { project: Project; view: ProjectView } | null {
+export function findProject(
+  role: Role,
+  id: string,
+): { project: Project; view: ProjectView } | null {
   if (!projectOrder[role].includes(id)) return null;
   const project = projects.find((p) => p.id === id);
   const view = project?.views[role];
   return project && view ? { project, view } : null;
 }
 
-export function projectsFor(role: Role): { project: Project; view: ProjectView }[] {
+export function projectsFor(
+  role: Role,
+): { project: Project; view: ProjectView }[] {
   return projectOrder[role].map((id) => {
     const project = projects.find((p) => p.id === id);
     const view = project?.views[role];
-    if (!project || !view) throw new Error(`Project "${id}" has no ${role} view`);
+    if (!project || !view)
+      throw new Error(`Project "${id}" has no ${role} view`);
     return { project, view };
   });
 }
