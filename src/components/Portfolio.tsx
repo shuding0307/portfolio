@@ -68,8 +68,7 @@ export function Portfolio({ role, lang }: { role: Role; lang: Lang }) {
             </h1>
           </div>
           <div className="cta hero-cta">
-            <a href="#strengths">{tx(ui.viewStrengths)}</a>
-            <a href="#work">{tx(ui.viewWork)}</a>
+            <a href="#strengths">{tx(ui.viewMore)}</a>
             {profile.resume && <a href={profile.resume}>{tx(ui.resume)}</a>}
           </div>
         </header>
@@ -85,6 +84,7 @@ export function Portfolio({ role, lang }: { role: Role; lang: Lang }) {
                 {copy.strengths.map((cap, i) => (
                   <article className="cap" key={i}>
                     {cap.visual && <StrengthVisual kind={cap.visual} lang={lang} />}
+                    {cap.label && <div className="cap-label">{tx(cap.label)}</div>}
                     <h3>{tx(cap.title)}</h3>
                     <div className="cap-body">
                       {tx(cap.body)

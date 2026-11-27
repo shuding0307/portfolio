@@ -30,6 +30,8 @@ export type RoleCopy = {
   headline: Text;
   strengthsSub?: Text;
   strengths: {
+    /** Small numbered label above the title, e.g. "01 · 제품 관점". */
+    label?: Text;
     title: Text;
     body: Text;
     projects?: Text;
@@ -135,41 +137,44 @@ export const roles: Record<Role, RoleCopy> = {
     title: { en: "Suhyeon Lee · Technical PM", ko: "이수현 · 기술 PM" },
     kicker: { en: "Portfolio · PM", ko: "Portfolio · PM" },
     headline: {
-      en: "Starting from ==curiosity==, I define the problem and find the answer by building.",
-      ko: "==호기심==에서 출발해, 문제를 정의하고 실행으로 답을 찾습니다.",
+      en: "I grasp the ==essence of the problem== and find the best way to execute for the situation.",
+      ko: "==문제의 본질==을 파악하고, 상황에 맞는 최선의 실행 방법을 찾습니다.",
     },
     strengths: [
       {
         visual: "augu",
+        label: { en: "01 · Product", ko: "01 · 제품 관점" },
         title: {
           en: "I test hypotheses against user reactions and improve the product direction",
           ko: "사용자 반응을 바탕으로 가설을 검증하고, 제품 방향을 개선합니다",
         },
         body: {
-          en: "On Tripick, I pivoted from context-based recommendations to the problem of missing travel information in shrinking regions. In a survey, 81.3% of 91 people named a lack of information as a difficulty, which supported the hypothesis, but I did not clearly define how we differed from existing services.\n\nOn Augu afterwards, I ran interviews and a survey with real creators to understand their problems and the tools they needed, and compared four existing tools to set a direction for differentiation. After launching a public-account MVP I reached 394 visitors in 4 weeks, and used user feedback to redesign the service around personalised brand guides.",
-          ko: "Tripick에서는 맥락 기반 추천에서 소멸지역의 여행 정보 부족 문제로 피보팅했습니다. 91명 중 81.3%가 정보 부족을 어려움으로 꼽아 가설을 뒷받침했지만, 기존 서비스와의 차별점을 명확히 정의하지 못했습니다.\n\n이후 Augu에서는 실제 크리에이터들과 인터뷰·설문조사를 진행해 문제와 필요한 도구를 파악하고, 기존 도구 4종을 비교해 차별화 방향을 설정했습니다. 공개 계정 기반 MVP 출시 후 4주간 방문자 394명을 확보했으며, 사용자 피드백을 반영해 개인화된 브랜드 가이드 중심으로 서비스를 재설계했습니다.",
+          en: "On Tripick, I pivoted from context-based recommendations to the problem of missing travel information in shrinking regions. In a survey, 81.3% of 91 people named a lack of travel information as a difficulty, which supported the problem hypothesis, but I did not go as far as concretising a differentiation strategy against existing services.\n\nOn Augu, I ran interviews and a survey with real creators to understand their problems and the tools they needed, and compared four existing tools to shape the direction for differentiation. After launching a public-account MVP I reached 394 active users in 4 weeks, and used user feedback to redesign the service around personalised brand guides.",
+          ko: "Tripick에서는 맥락 기반 추천에서 소멸지역의 여행 정보 부족 문제로 피보팅했습니다. 91명 중 81.3%가 여행 정보 부족을 어려움으로 꼽아 문제 가설을 뒷받침했지만, 기존 서비스와의 차별화 전략까지 구체화하지는 못했습니다.\n\nAugu에서는 실제 크리에이터들과 인터뷰·설문조사를 진행해 문제와 필요한 도구를 파악하고, 기존 도구 4종을 비교하며 서비스의 차별화 방향을 구체화했습니다. 공개 계정 기반 MVP 출시 후 4주간 활성 사용자 394명을 확보했으며, 사용자 피드백을 반영해 개인화된 브랜드 가이드 중심으로 서비스를 재설계했습니다.",
         },
       },
       {
         visual: "scope",
+        label: { en: "02 · Technical judgment", ko: "02 · 기술적 판단" },
         title: {
-          en: "I design the MVP around what is technically feasible",
-          ko: "기술적 실현 가능성을 고려해 MVP를 설계합니다",
+          en: "I design the MVP around technical feasibility and development priorities",
+          ko: "기술적 실현 가능성과 개발 우선순위를 고려해 MVP를 설계합니다",
         },
         body: {
-          en: "On the Douzone Bizon BAEUGO project, I weighed the limited development period and the product's core value, divided the features into must-have, core differentiator and later tiers, and adjusted their priorities.\n\nI simplified the schema to the MVP too: an EDITING status instead of course-version and review-history tables, with keeping the published version live during review pushed to the later tier, which cut the tables from 37+ to 28. As a result we finished both the must-have and the core differentiating features on time.",
-          ko: "더존비즈온 BAEUGO 프로젝트에서 제한된 개발 기간과 제품의 핵심 가치를 고려해 기능을 필수·핵심 차별화·고도화 단계로 구분하고 우선순위를 조정했습니다.\n\n스키마도 MVP 기준으로 단순화해, 강좌 버전·검수 이력 테이블 대신 EDITING 상태값을 쓰고 검수 중 공개본 유지 기능은 고도화로 미뤄 테이블을 37개 이상에서 28개로 줄였습니다. 그 결과 정해진 기간 안에 필수 기능과 핵심 차별화 기능을 완성했습니다.",
+          en: "On the Douzone Bizon BAEUGO project, to deliver the core value within the limited development period, I divided the features into must-have, core differentiator and later tiers and adjusted their priorities.\n\nI also redesigned the DB schema to fit the MVP scope. I merged the course-version management and instructor certification file tables into existing tables and removed unnecessary history, cutting the tables from 37 or more to 28.\n\nAs a result, we finished both the must-have and the core differentiating features within the set period.",
+          ko: "더존비즈온 BAEUGO 프로젝트에서 제한된 개발 기간 내 핵심 가치를 구현하기 위해 기능을 필수·핵심 차별화·고도화 단계로 구분하고 우선순위를 조정했습니다.\n\nDB 스키마 역시 MVP 범위에 맞춰 재설계했습니다. 강좌 버전 관리와 강사 인증 파일 테이블을 기존 테이블에 통합하고 불필요한 이력을 제거해 테이블을 37개 이상에서 28개로 축소했습니다.\n\n그 결과, 정해진 기간 내 필수 기능과 핵심 차별화 기능을 모두 완성했습니다.",
         },
       },
       {
         visual: "board",
+        label: { en: "03 · Collaboration & execution", ko: "03 · 협업과 실행" },
         title: {
-          en: "Understanding the technical context and coordinating the team's execution",
-          ko: "기술적 맥락을 이해하고, 팀의 실행을 조율합니다",
+          en: "I understand the technical context and coordinate execution to fit the team's situation",
+          ko: "기술적 맥락을 이해하고, 팀의 상황에 맞춰 실행을 조율합니다",
         },
         body: {
-          en: "Across several team projects, I coordinated the direction of execution with schedules and technical constraints in mind.\n\n• PlanU: led the 6-person team's weekly meetings and the third QA round, adjusting priorities and issues, and launched the service in 10 months\n\n• Tripick: responded to the Kakao Maps app registration delay by preparing a WebView alternative; checking a core feature's progress late taught me the value of early checks\n\n• BAEUGO: laid out 3 solutions to the protected-video playback problem with their pros and cons and proposed them to the backend developer",
-          ko: "여러 팀 프로젝트에서 일정과 기술적 제약을 고려해 실행 방향을 조율했습니다.\n\n• PlanU: 6인 팀의 주간 회의와 3차 QA를 주도하며 우선순위와 이슈를 조정하고, 10개월 만에 서비스 출시\n\n• Tripick: 카카오맵 앱 등록 지연에 대응해 WebView 대안을 마련. 핵심 기능의 진행 상황을 늦게 확인한 경험을 통해 초기 점검의 중요성 체득\n\n• BAEUGO: 보호 영상 재생 문제에 대한 3가지 해결 방안을 장단점과 함께 정리해 백엔드 담당자에게 제안",
+          en: "I decide how to execute and solve problems with the team's technical skills, schedule and technical constraints in mind.\n\n• PlanU: managed the 6-person team's development priorities and 13 QA scenarios, and led the service launch through the third QA round.\n\n• Tripick: responded early to the Kakao Maps registration risk and built the map feature with a React web view and postMessage.\n\n• BAEUGO: compared the pros and cons of three solutions to the protected-video error and, working with the backend, resolved it with signed URLs.",
+          ko: "팀의 기술 역량과 일정, 기술적 제약을 고려해 실행 방식을 결정하고 문제를 해결합니다.\n\n• PlanU: 6인 팀의 개발 우선순위와 13개 QA 시나리오를 관리하며, 3차 QA를 거쳐 서비스 출시를 주도했습니다.\n\n• Tripick: 카카오맵 등록 리스크에 선제적으로 대응하고, React 웹뷰와 postMessage로 지도 기능을 구현했습니다.\n\n• BAEUGO: 보호 영상 오류에 대해 세 가지 해결 방안의 장단점을 비교하고, 백엔드와 협의해 서명 URL 방식으로 해결했습니다.",
         },
       },
     ],
@@ -317,8 +322,7 @@ export const ui = {
   pathSub: { en: "Experience & education", ko: "경력과 학력" },
   logo: { en: "Douzone\nBizon", ko: "더존\n비즈온" },
   keyResp: { en: "Key responsibilities", ko: "주요 업무 보기" },
-  viewStrengths: { en: "View strengths ↓", ko: "핵심 역량 보기 ↓" },
-  viewWork: { en: "View work ↓", ko: "프로젝트 보기 ↓" },
+  viewMore: { en: "Learn more ↓", ko: "자세히 보기 ↓" },
   resume: { en: "Résumé PDF", ko: "이력서 PDF" },
   details: { en: "View details", ko: "자세히 보기" },
   showFeatured: { en: "Featured", ko: "대표 프로젝트" },

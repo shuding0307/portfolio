@@ -54,7 +54,13 @@ export type Project = {
   /** Public GitHub repo, shown as a GitHub button on the project page when the view has no GitHub link. */
   repo?: string;
   /** Company logo in /public, shown next to the project name, or small beside the role text when `inline`. */
-  logo?: { src: string; alt: string; width: number; height: number; inline?: boolean };
+  logo?: {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+    inline?: boolean;
+  };
   /** One line on what the project is, shown above the result chips in the list. */
   tagline?: Text;
   /** When the project started, "YYYY-MM". Used to sort the full list newest first. Omit if unknown. */
@@ -71,7 +77,10 @@ const ROLE: Text = { en: "My role", ko: "내 역할" };
 export const projects: Project[] = [
   {
     id: "vsgg",
-    tagline: { en: "A League of Legends (LoL) fault-judging community service", ko: "리그 오브 레전드(LOL) 과실 판결 커뮤니티 서비스" },
+    tagline: {
+      en: "A League of Legends (LoL) fault-judging community service",
+      ko: "리그 오브 레전드(LOL) 과실 판결 커뮤니티 서비스",
+    },
     repo: "https://github.com/shuding0307/VSGG-FE",
     logo: { src: "/logos/vsgg.png", alt: "VSGG", width: 200, height: 200 },
     start: "2024-06",
@@ -90,7 +99,10 @@ export const projects: Project[] = [
     },
     outcome: {
       wins: [
-        { en: "95 PRs over 2+ years: voting, judgment period and record, claim votes, comment replies and mentions", ko: "2년 넘게 PR 95개: 투표, 판결 기간·전적, 주장 판결, 댓글 답글·멘션" },
+        {
+          en: "95 PRs over 2+ years: voting, judgment period and record, claim votes, comment replies and mentions",
+          ko: "2년 넘게 PR 95개: 투표, 판결 기간·전적, 주장 판결, 댓글 답글·멘션",
+        },
         { en: "Mobile Lighthouse 82 → 97", ko: "모바일 Lighthouse 82 → 97" },
         {
           en: "LCP 4.14s → 2.33s (−44%), first-load JS 206 kB → 116 kB (−44%)",
@@ -151,7 +163,7 @@ export const projects: Project[] = [
           {
             label: { en: "Key features", ko: "주요 구현 기능" },
             body: {
-              en: "• Voting system: the voting flow, result graphs and donut charts, a judgment-period setting and a judgment-record page\n• New feature: in 2026, a new \"claim\" voting type where users argue their own side\n• Community: comments, replies, deletion and mentions, with automatic scroll to the comment\n• Shared service features: a custom fetcher, Naver login with refresh-token handling, and search\n• Responsive UI: mobile screens adapted to two design redesigns",
+              en: '• Voting system: the voting flow, result graphs and donut charts, a judgment-period setting and a judgment-record page\n• New feature: in 2026, a new "claim" voting type where users argue their own side\n• Community: comments, replies, deletion and mentions, with automatic scroll to the comment\n• Shared service features: a custom fetcher, Naver login with refresh-token handling, and search\n• Responsive UI: mobile screens adapted to two design redesigns',
               ko: "• 투표 시스템: 투표 참여 흐름, 투표 결과 그래프·도넛 차트, 판결 기간 설정, 판결 전적 페이지 구현\n• 신규 기능 확장: 2026년 사용자들이 각자의 주장을 펼칠 수 있는 신규 투표 유형 '주장 판결' 추가\n• 커뮤니티 기능: 댓글·답글·삭제·멘션 기능 및 댓글 위치 자동 스크롤 구현\n• 서비스 공통 기능: 커스텀 Fetcher, 네이버 로그인 및 리프레시 토큰 처리, 검색 구현\n• 반응형 UI: 두 차례의 디자인 리뉴얼에 맞춰 모바일 화면 대응",
             },
           },
@@ -197,7 +209,7 @@ export const projects: Project[] = [
           {
             label: { en: "Key features", ko: "주요 구현 기능" },
             body: {
-              en: "• Voting system: the voting flow, result graphs and donut charts, a judgment-period setting and a judgment-record page\n• New feature: in 2026, a new \"claim\" voting type where users argue their own side\n• Community: comments, replies, deletion and mentions, with automatic scroll to the comment\n• Shared service features: a custom fetcher, Naver login with refresh-token handling, and search\n• Responsive UI: mobile screens adapted to two design redesigns",
+              en: '• Voting system: the voting flow, result graphs and donut charts, a judgment-period setting and a judgment-record page\n• New feature: in 2026, a new "claim" voting type where users argue their own side\n• Community: comments, replies, deletion and mentions, with automatic scroll to the comment\n• Shared service features: a custom fetcher, Naver login with refresh-token handling, and search\n• Responsive UI: mobile screens adapted to two design redesigns',
               ko: "• 투표 시스템: 투표 참여 흐름, 투표 결과 그래프·도넛 차트, 판결 기간 설정, 판결 전적 페이지 구현\n• 신규 기능 확장: 2026년 사용자들이 각자의 주장을 펼칠 수 있는 신규 투표 유형 '주장 판결' 추가\n• 커뮤니티 기능: 댓글·답글·삭제·멘션 기능 및 댓글 위치 자동 스크롤 구현\n• 서비스 공통 기능: 커스텀 Fetcher, 네이버 로그인 및 리프레시 토큰 처리, 검색 구현\n• 반응형 UI: 두 차례의 디자인 리뉴얼에 맞춰 모바일 화면 대응",
             },
           },
@@ -214,7 +226,10 @@ export const projects: Project[] = [
   },
   {
     id: "augu",
-    tagline: { en: "AI personal branding for beginner creators", ko: "초보 크리에이터를 위한 AI 퍼스널 브랜딩" },
+    tagline: {
+      en: "AI personal branding for beginner creators",
+      ko: "초보 크리에이터를 위한 AI 퍼스널 브랜딩",
+    },
     repo: "https://github.com/shuding0307/Augu-public",
     logo: { src: "/logos/augu.svg", alt: "Augu", width: 84, height: 88 },
     start: "2026-09",
@@ -376,8 +391,8 @@ export const projects: Project[] = [
               ko: "들어온 사용자들에게서 개인화가 부족하다는 피드백을 받았습니다.",
             },
             solution: {
-              en: "Recognised the tradeoff: without Insights, deep personalization is hard. Redesigned around the original plan: generate a brand guide, then check whether the account is run according to it.",
-              ko: "인사이트 없이는 깊은 개인화가 어렵다는 트레이드오프를 확인하고, 초기 기획이던 브랜드 가이드 생성과 가이드에 맞게 계정이 관리되고 있는지 점검하는 서비스로 다시 설계했습니다.",
+              en: "Found that public data alone limits how far the analysis can reflect a person's own experience and style, so I redesigned around the original plan: generate a brand guide, then check whether the account is run according to it.",
+              ko: "공개 데이터만으로는 개인의 경험과 성향을 반영한 분석에 한계가 있음을 확인하고, 초기 기획이던 브랜드 가이드 생성과 가이드에 맞게 계정이 관리되고 있는지 점검하는 서비스로 다시 설계했습니다.",
             },
             result: {
               en: "The redesigned version has few users so far and is on hold.",
@@ -406,7 +421,10 @@ export const projects: Project[] = [
   },
   {
     id: "planu",
-    tagline: { en: "Group plan and schedule coordination", ko: "단체 약속과 모임 일정 조율 서비스" },
+    tagline: {
+      en: "Group plan and schedule coordination",
+      ko: "단체 약속과 모임 일정 조율 서비스",
+    },
     repo: "https://github.com/Plan-You/PlanU-FE",
     logo: { src: "/logos/planu.png", alt: "PlanU", width: 192, height: 240 },
     start: "2024-11",
@@ -556,8 +574,8 @@ export const projects: Project[] = [
               ko: "2024년 9월 직접 기획하고 6명 팀을 꾸려 시작했지만, 강제력 없는 사이드 프로젝트라 작업이 점점 늘어졌습니다.",
             },
             solution: {
-              en: "Ran weekly meetings to check progress and next steps. Before launch, ran 3 rounds of QA over 13 user scenarios (sign-up, group schedules, live location, chat), split issues by frontend and backend owner, and checked them off at the next meeting. Passed server issues to the backend and deliberately deferred fixes the current structure couldn't support, to protect scope.",
-              ko: "매주 회의로 진행 상황과 다음 할 일을 점검했습니다. 출시 전에는 회원가입부터 그룹 일정, 실시간 위치 공유, 채팅까지 13개 사용자 시나리오로 QA를 3차례 진행하고, 이슈를 프론트·백엔드 담당자별로 나눠 다음 회의에서 완료 여부를 확인했습니다. 담당 밖 이슈는 백엔드로 넘기고, 지금 구조에서 고치기 어려운 건 보류로 결정해 범위를 지켰습니다.",
+              en: "Ran weekly meetings to check progress and next steps, and reordered development around the team's experience with real-time communication and how hard each feature was, building the easier core features first to get early momentum. Before launch, I defined 13 QA scenarios from the features I had planned and built (sign-up, group schedules, live location, chat), led 3 rounds of QA, split issues by frontend and backend owner, and checked them off at the next meeting. Passed server issues to the backend and deliberately deferred fixes the current structure couldn't support, to protect scope.",
+              ko: "매주 회의로 진행 상황과 다음 할 일을 점검하고, 팀의 실시간 통신 기술 숙련도와 기능별 구현 난이도를 고려해 상대적으로 구현이 쉬운 핵심 기능부터 개발하도록 우선순위를 조정해 초기 진척도를 확보했습니다. 출시 전에는 기획·개발한 주요 기능을 바탕으로 회원가입부터 그룹 일정, 실시간 위치 공유, 채팅까지 13개 QA 시나리오를 정의하고 3차 QA를 주도했으며, 이슈를 프론트·백엔드 담당자별로 나눠 다음 회의에서 완료 여부를 확인했습니다. 담당 밖 이슈는 백엔드로 넘기고, 지금 구조에서 고치기 어려운 건 보류로 결정해 범위를 지켰습니다.",
             },
             result: {
               en: "Finished the last core feature, real-time chat, after 10 months and deployed, with most small UI bugs fixed.",
@@ -618,7 +636,10 @@ export const projects: Project[] = [
   },
   {
     id: "fatepet",
-    tagline: { en: "Location-based pet funeral service platform", ko: "반려동물 장례 업체 위치 기반 플랫폼" },
+    tagline: {
+      en: "Location-based pet funeral service platform",
+      ko: "반려동물 장례 업체 위치 기반 플랫폼",
+    },
     repo: "https://github.com/shuding0307/fatepet-fe",
     logo: { src: "/logos/fatepet.svg", alt: "FatePet", width: 162, height: 61 },
     start: "2025-04",
@@ -664,7 +685,10 @@ export const projects: Project[] = [
         stack: "Next.js · TypeScript · React Query · Zustand · Tailwind CSS",
         cases: [
           {
-            title: { en: "A registration screen handling many services and images", ko: "많은 서비스와 이미지를 관리하는 업체 등록 화면" },
+            title: {
+              en: "A registration screen handling many services and images",
+              ko: "많은 서비스와 이미지를 관리하는 업체 등록 화면",
+            },
             problem: {
               en: "Besides basic information, businesses had to register up to 100 services and 10 photos and be able to edit whatever they needed later. In particular, it was important to manage the large amount of input data efficiently and deliver changes accurately.",
               ko: "업체는 기본 정보뿐 아니라 최대 100개의 서비스와 10장의 사진을 등록하고, 이후에도 필요한 항목을 수정할 수 있어야 했습니다. 특히 많은 입력 데이터를 효율적으로 관리하고 변경 사항을 정확하게 전달하는 것이 중요했습니다.",
@@ -685,7 +709,10 @@ export const projects: Project[] = [
   },
   {
     id: "baeugo",
-    tagline: { en: "Short-form learning platform for professionals", ko: "예비 직장인 · 직장인 대상 숏폼 학습 플랫폼" },
+    tagline: {
+      en: "Short-form learning platform for professionals",
+      ko: "예비 직장인 · 직장인 대상 숏폼 학습 플랫폼",
+    },
     logo: {
       src: "/logos/douzone.png",
       alt: "Douzone Bizon",
@@ -826,8 +853,8 @@ export const projects: Project[] = [
           {
             label: { en: "Frontend", ko: "프론트엔드 개발" },
             body: {
-              en: "• Set up the frontend environment, shared components and design tokens.\n• Built the screens for learners, instructors and operators, splitting the work by component.\n• Built a custom fetcher and used TanStack Query to connect backend APIs for login, sign-up, onboarding, short-form learning, quizzes, and course, section and video management.",
-              ko: "• 프론트엔드 개발 환경을 구축하고 공통 컴포넌트와 디자인 토큰을 설정했습니다.\n• 수강자, 강사, 운영자별 화면을 구현하고 컴포넌트 단위로 작업을 나눠 개발했습니다.\n• 커스텀 Fetcher를 만들고 TanStack Query로 로그인, 회원가입, 온보딩, 숏폼 학습, 퀴즈, 강좌·섹션·영상 관리 등 백엔드 API를 연동했습니다.",
+              en: "• Set up the frontend environment, shared components and design tokens.\n• Built the screens for learners, instructors and operators, splitting the work by component.\n• Used TanStack Query to connect backend APIs for login, sign-up, onboarding, short-form learning, quizzes, and course, section and video management.",
+              ko: "• 프론트엔드 개발 환경을 구축하고 공통 컴포넌트와 디자인 토큰을 설정했습니다.\n• 수강자, 강사, 운영자별 화면을 구현하고 컴포넌트 단위로 작업을 나눠 개발했습니다.\n• TanStack Query로 로그인, 회원가입, 온보딩, 숏폼 학습, 퀴즈, 강좌·섹션·영상 관리 등 백엔드 API를 연동했습니다.",
             },
           },
           {
@@ -852,7 +879,10 @@ export const projects: Project[] = [
         highlights: [
           { en: "DB tables **37+ → 28**", ko: "DB 테이블 **37개+ → 28개**" },
           { en: "MVP priorities adjusted", ko: "MVP 우선순위 조정" },
-          { en: "Proposed fixes for the lecture-video playback problem", ko: "강의 영상 재생 문제 해결안 제시" },
+          {
+            en: "Proposed fixes for the lecture-video playback problem",
+            ko: "강의 영상 재생 문제 해결안 제시",
+          },
         ],
         cases: [
           {
@@ -927,7 +957,10 @@ export const projects: Project[] = [
   },
   {
     id: "uni-pass",
-    tagline: { en: "Graduation requirement checker", ko: "졸업요건 확인 서비스" },
+    tagline: {
+      en: "Graduation requirement checker",
+      ko: "졸업요건 확인 서비스",
+    },
     repo: "https://github.com/shuding0307/uni-pass",
     start: "2026-03",
     name: "uni-pass",
@@ -944,7 +977,10 @@ export const projects: Project[] = [
     },
     outcome: {
       wins: [
-        { en: "A+: final project evaluation of A+", ko: "A+ 획득: 프로젝트 최종 평가 A+" },
+        {
+          en: "A+: final project evaluation of A+",
+          ko: "A+ 획득: 프로젝트 최종 평가 A+",
+        },
         {
           en: "Technical decision: applied separate calculation logic to the graduation-requirement judgment, where accuracy matters, to minimise the chance of AI getting it wrong",
           ko: "기술적 의사결정: 정확성이 중요한 졸업요건 판정에 별도의 계산 로직을 적용해 AI의 오판 가능성 최소화",
@@ -971,7 +1007,10 @@ export const projects: Project[] = [
         ],
         cases: [
           {
-            title: { en: "Leading a project with low participation", ko: "참여가 저조한 팀에서 프로젝트 리딩" },
+            title: {
+              en: "Leading a project with low participation",
+              ko: "참여가 저조한 팀에서 프로젝트 리딩",
+            },
             problem: {
               en: "Checking graduation requirements by hand was far too complicated once minors and double majors mixed. But early on, team participation was low and no team lead had been named, so the work was not moving smoothly.",
               ko: "부전공·복수전공이 섞이면 학생이 직접 졸업요건을 확인하기가 너무 복잡했습니다. 하지만 프로젝트 초기 팀원들의 참여가 저조했고, 팀장도 정해지지 않아 작업이 원활하게 진행되지 않았습니다.",
@@ -992,7 +1031,10 @@ export const projects: Project[] = [
   },
   {
     id: "tripick",
-    tagline: { en: "Travel app for shrinking regions", ko: "소멸위기지역 여행 유도 앱" },
+    tagline: {
+      en: "Travel app for shrinking regions",
+      ko: "소멸위기지역 여행 유도 앱",
+    },
     repo: "https://github.com/CapstoneDesignAI/TRIPICK-Paper",
     start: "2026-04",
     name: "Tripick",
@@ -1099,7 +1141,10 @@ export const projects: Project[] = [
             },
           },
           {
-            title: { en: "External API and deployment constraints", ko: "외부 API 연동과 배포 환경의 제약" },
+            title: {
+              en: "External API and deployment constraints",
+              ko: "외부 API 연동과 배포 환경의 제약",
+            },
             problem: {
               en: "The ODsay Server API authenticates by IP, so calling it from a Vercel serverless environment could run into authentication limits.",
               ko: "ODsay Server API는 IP 기반 인증 정책을 쓰고, Vercel 서버리스 환경에서 API를 호출하면 인증 제약이 생길 수 있었습니다.",
@@ -1114,7 +1159,10 @@ export const projects: Project[] = [
             },
           },
           {
-            title: { en: "Kakao login across app, browser and server", ko: "앱·브라우저·서버를 오가는 카카오 로그인" },
+            title: {
+              en: "Kakao login across app, browser and server",
+              ko: "앱·브라우저·서버를 오가는 카카오 로그인",
+            },
             problem: {
               en: "Kakao login (OAuth) runs in a browser, but the app is React Native and the tokens have to stay on the server, so the flow crosses three places.",
               ko: "카카오 로그인(OAuth)은 브라우저에서 진행되는데 앱은 React Native이고 토큰은 서버에서 다뤄야 해서, 흐름이 세 곳을 오갑니다.",
@@ -1198,8 +1246,8 @@ export const projects: Project[] = [
               ko: "카카오맵은 앱 등록과 승인을 받아야 하고, React Native에서 바로 렌더링되지도 않습니다. 일정을 막을 수 있는 문제였습니다.",
             },
             solution: {
-              en: "Started the app registration early. The app was rejected repeatedly, but starting early let us finish within the period. I worked around the rendering limit by building the map as a React web view connected to the app through postMessage.",
-              ko: "앱 등록을 일찍 시작했습니다. 앱이 계속 거절됐지만 일찍 시작한 덕분에 기간 안에 마칠 수 있었습니다. 렌더링 한계는 지도를 React 웹뷰로 만들어 postMessage로 앱과 연결하는 방식으로 우회했습니다.",
+              en: "Started the app registration early. The app was rejected repeatedly, but starting early let us finish within the period. For the rendering limit, instead of wiring a native SDK directly, I chose a React web view connected through postMessage, which let the team build on its React experience.",
+              ko: "앱 등록을 일찍 시작했습니다. 앱이 계속 거절됐지만 일찍 시작한 덕분에 기간 안에 마칠 수 있었습니다. 렌더링 한계는 네이티브 SDK를 직접 연동하는 대신, React 경험을 살릴 수 있도록 지도를 React 웹뷰로 만들어 postMessage로 앱과 연결하는 방식을 택했습니다.",
             },
             result: {
               en: "The map, routes and place search work inside the app without waiting on a native SDK.",
@@ -1207,7 +1255,10 @@ export const projects: Project[] = [
             },
           },
           {
-            title: { en: "External API and deployment constraints", ko: "외부 API 연동과 배포 환경의 제약" },
+            title: {
+              en: "External API and deployment constraints",
+              ko: "외부 API 연동과 배포 환경의 제약",
+            },
             problem: {
               en: "The ODsay Server API authenticates by IP, so calling it from a Vercel serverless environment could run into authentication limits.",
               ko: "ODsay Server API는 IP 기반 인증 정책을 쓰고, Vercel 서버리스 환경에서 API를 호출하면 인증 제약이 생길 수 있었습니다.",
@@ -1250,7 +1301,10 @@ export const projects: Project[] = [
   },
   {
     id: "ttokttok",
-    tagline: { en: "Voice-guided smartphone help for seniors", ko: "시니어 음성 명령 스마트폰 안내 앱" },
+    tagline: {
+      en: "Voice-guided smartphone help for seniors",
+      ko: "시니어 음성 명령 스마트폰 안내 앱",
+    },
     start: "2026-03",
     name: { en: "Ttokttok-i", ko: "똑똑이" },
     tone: "pink",

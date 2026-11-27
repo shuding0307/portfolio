@@ -383,6 +383,8 @@ body { margin: 0; background: #fff; word-break: keep-all; -webkit-font-smoothing
 .pf .hero .hero-cta { width: 100%; justify-content: center; padding: 20px 20px 28px; border-top: 1px solid rgba(255,255,255,.14); }
 .pf .hero h1 { color: #fff; font-size: clamp(26px, min(3.6cqi, 5.2svh), 44px); line-height: 1.3; letter-spacing: -.02em; animation: pf-rise .9s cubic-bezier(.2,.7,.2,1) both; }
 .pf .hero h1 .hl { background: linear-gradient(var(--m-pink), var(--m-pink)) left 88% / 0% .16em no-repeat; color: var(--m-hl); padding: 0; border-radius: 0; animation: pf-sweep .9s .7s cubic-bezier(.6,0,.2,1) forwards; }
+.pf .hero h1 .pk { color: var(--m-hl); }
+.pf .hero h1 .ul { background: linear-gradient(var(--m-pink), var(--m-pink)) left 88% / 0% .16em no-repeat; animation: pf-sweep .9s .7s cubic-bezier(.6,0,.2,1) forwards; }
 @keyframes pf-sweep { to { background-size: 100% .16em; } }
 .pf .hero p { color: rgba(255,255,255,.78); animation: pf-rise .9s .15s cubic-bezier(.2,.7,.2,1) both; }
 .pf .hero .cta { animation: pf-rise .9s .3s cubic-bezier(.2,.7,.2,1) both; }
@@ -392,7 +394,7 @@ body { margin: 0; background: #fff; word-break: keep-all; -webkit-font-smoothing
 .pf .hero .cta a:hover { background: #fff; border-color: #fff; color: var(--m-navy); }
 @media (prefers-reduced-motion: reduce) {
   .pf .hero .blob, .pf .hero-id, .pf .hero h1, .pf .hero p, .pf .hero .cta { animation: none; }
-  .pf .hero h1 .hl { animation: none; background-size: 100% .16em; }
+  .pf .hero h1 .hl, .pf .hero h1 .ul { animation: none; background-size: 100% .16em; }
 }
 .pf .cap:has(> .viz) p { font-size: 13.5px; line-height: 1.65; } .pf .cap:has(> .viz) { gap: 8px; }
 .pf #strengths > .wrap { padding-block: 36px; gap: 26px; }
@@ -459,3 +461,4 @@ body { margin: 0; background: #fff; word-break: keep-all; -webkit-font-smoothing
 
 /* developer version: small tech icons under the result lines */
 .pf .prow .tech { justify-content: flex-end; }
+.pf .cap-label { font: 700 12.5px var(--f-body), sans-serif; letter-spacing: .04em; color: var(--m-pink); margin-top: 4px; }
