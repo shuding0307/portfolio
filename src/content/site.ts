@@ -98,7 +98,7 @@ export const roles: Record<Role, RoleCopy> = {
         group: { en: "Performance", ko: "성능 측정" },
         items: ["Lighthouse", "Core Web Vitals", { en: "Code splitting", ko: "코드 스플리팅" }, "SSR · Hydration"],
       },
-      { group: { en: "Backend", ko: "백엔드" }, items: ["FastAPI", "REST APIs", "PostgreSQL", "Redis · RQ"] },
+      { group: { en: "Backend", ko: "백엔드" }, items: ["FastAPI", "REST APIs", "PostgreSQL"] },
       {
         group: { en: "Testing & Tools", ko: "테스트 · 도구" },
         items: ["Vitest", "pytest", "Storybook", "ESLint", "Git", "Docker", "Vercel"],
@@ -222,7 +222,6 @@ export const tagColors: Record<string, string> = {
   FastAPI: "#079e8a",
   "REST APIs": "#d9480f",
   PostgreSQL: "#336791",
-  "Redis · RQ": "#c92a2a",
   Vitest: "#6e9f18",
   pytest: "#0a7bbb",
   Storybook: "#e1477f",
