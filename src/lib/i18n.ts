@@ -16,3 +16,8 @@ export function t(text: Text, lang: Lang): string {
 export function pathFor(role: Role, lang: Lang): string {
   return lang === "en" ? `/${role}` : `/ko/${role}`;
 }
+
+/** Path for a project's own page within a version. */
+export function projectPath(role: Role, lang: Lang, id: string): string {
+  return `${pathFor(role, lang)}/projects/${id}`;
+}

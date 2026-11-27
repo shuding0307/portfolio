@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { plain } from "@/components/Rich";
-import { pathFor, ROLES } from "@/lib/i18n";
-import { projectOrder, projects, projectsFor } from "./projects";
+import { pathFor, projectPath, ROLES } from "@/lib/i18n";
+import { findProject, projectOrder, projects, projectsFor } from "./projects";
 import * as site from "./site";
 
 const HANGUL = /[ㄱ-ㆎ가-힣]/;
@@ -41,7 +41,7 @@ describe("content", () => {
   });
 
   it("leads the PM version with the Douzone scope work and the course project", () => {
-    expect(projectOrder.pm.slice(0, 2)).toEqual(["douzone", "graduation"]);
+    expect(projectOrder.pm.slice(0, 2)).toEqual(["baeugo", "graduation"]);
   });
 
   it("does not mention GA4 or React.memo anywhere", () => {
@@ -55,6 +55,19 @@ describe("content", () => {
       Object.values(p.views).flatMap((v) => v?.details.filter((d) => d.tbd).map(() => p.id) ?? []),
     );
     expect(tbd).toEqual(expect.arrayContaining(["ttokttok"]));
+  });
+});
+
+describe("project pages", () => {
+  it("finds every listed project and nothing else", () => {
+    for (const role of ROLES) for (const id of projectOrder[role]) expect(findProject(role, id)).not.toBeNull();
+    expect(findProject("frontend", "baeugo")).toBeNull();
+    expect(findProject("pm", "nope")).toBeNull();
+  });
+
+  it("builds project paths under each version", () => {
+    expect(projectPath("pm", "ko", "tripick")).toBe("/ko/pm/projects/tripick");
+    expect(projectPath("frontend", "en", "vsgg")).toBe("/frontend/projects/vsgg");
   });
 });
 

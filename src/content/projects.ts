@@ -405,7 +405,7 @@ export const projects: Project[] = [
     },
   },
   {
-    id: "douzone",
+    id: "baeugo",
     name: { en: "Douzone Bizon", ko: "더존비즈온" },
     tone: "navy",
     views: {
@@ -644,8 +644,15 @@ export const projects: Project[] = [
 /** Which projects each version shows, in order. */
 export const projectOrder: Record<Role, string[]> = {
   frontend: ["vsgg", "augu", "planu", "fatepet"],
-  pm: ["douzone", "graduation", "planu", "tripick", "augu", "ttokttok", "vsgg"],
+  pm: ["baeugo", "graduation", "planu", "tripick", "augu", "ttokttok", "vsgg"],
 };
+
+export function findProject(role: Role, id: string): { project: Project; view: ProjectView } | null {
+  if (!projectOrder[role].includes(id)) return null;
+  const project = projects.find((p) => p.id === id);
+  const view = project?.views[role];
+  return project && view ? { project, view } : null;
+}
 
 export function projectsFor(role: Role): { project: Project; view: ProjectView }[] {
   return projectOrder[role].map((id) => {
