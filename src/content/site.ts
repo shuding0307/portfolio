@@ -87,6 +87,15 @@ export const roles: Record<Role, RoleCopy> = {
         },
         tags: [{ en: "Product launch", ko: "서비스 출시" }, { en: "User feedback", ko: "사용자 피드백" }, "FastAPI"],
       },
+      {
+        big: { en: "Team", ko: "협업" },
+        title: { en: "Built with a team", ko: "팀과 함께 만듭니다" },
+        body: {
+          en: "Over 2 years of reviewed PRs on VSGG, a 6-person FatePet team with a planner and a designer, and team lead on PlanU. When another part breaks, I narrow down the cause before handing it over with fix options.",
+          ko: "VSGG에서 2년 넘게 PR 리뷰를 거쳐 개발했고, FatePet은 기획·디자인을 포함한 6인 팀, PlanU는 팀장이었습니다. 다른 파트에서 오류가 나면 원인을 좁히고 수정안과 함께 넘깁니다.",
+        },
+        tags: [{ en: "Code review", ko: "코드 리뷰" }, { en: "Team lead", ko: "팀장" }, "Git"],
+      },
     ],
     skillsSub: { en: "Tools I build with", ko: "주로 다루는 기술" },
     skills: [
@@ -110,12 +119,12 @@ export const roles: Record<Role, RoleCopy> = {
     roleLabel: { en: "Tech PM", ko: "기술 PM" },
     title: { en: "Suhyeon Lee · Technical PM", ko: "이수현 · 기술 PM" },
     headline: {
-      en: "I understand how products are built, define ==the real problem==, and see it through.",
-      ko: "개발을 이해하는 눈으로 ==진짜 문제==를 정의하고, 끝까지 매듭짓습니다.",
+      en: "I start from ==curiosity==, try it myself, and prove it with results.",
+      ko: "==호기심==에서 출발해, 직접 시도하고 결과로 증명합니다.",
     },
     intro: {
-      en: "While building and running real services as a frontend developer, I've always asked first: is this the real problem, and how will we prove it? I've checked problems with user surveys, cut scope to fit the timeline, and brought teams together to finish even without a formal title. Now I want to ask that question at the level of products and teams.",
-      ko: "프론트엔드 개발자로 실제 서비스를 만들고 운영하면서 늘 \"이게 진짜 문제인가, 어떻게 증명하지\"를 먼저 물었습니다. 설문으로 문제를 확인하고, 일정에 맞게 범위를 정하고, 공식 직책이 없어도 팀을 모아 끝까지 마무리해 왔습니다. 이제는 그 질문을 제품과 팀 단위로 던지고 싶습니다.",
+      en: "\"Why is this page slow?\" became a 44% faster load. Wondering why so many creators asked for growth advice became Augu. I follow a question, try it myself with a survey, a measurement or a launch, and let the results decide. Then I work with planners, designers and backend developers until it's done.",
+      ko: "\"이 페이지는 왜 느리지?\"라는 궁금증이 LCP 44% 개선이 됐고, 계정 성장 질문이 왜 이렇게 많은지 궁금했던 게 Augu가 됐습니다. 궁금한 게 생기면 설문, 측정, 출시로 직접 시도하고 결과로 판단합니다. 그리고 기획자, 디자이너, 백엔드 개발자와 맞춰 끝까지 매듭짓습니다.",
     },
     tiles: [
       {
@@ -131,16 +140,16 @@ export const roles: Record<Role, RoleCopy> = {
       { big: "394", label: { en: "Augu visitors in the first 4 weeks", ko: "Augu 출시 4주 만의 방문자 수" } },
     ],
     strengthsSub: {
-      en: "Find the real problem, scope it realistically, and close it out.",
-      ko: "진짜 문제를 찾고, 현실적인 범위를 정하고, 끝까지 매듭짓습니다.",
+      en: "Start from curiosity, scope it realistically, and close it out together.",
+      ko: "호기심에서 시작하고, 현실적인 범위를 정하고, 함께 끝까지 매듭짓습니다.",
     },
     strengths: [
       {
         big: "91",
-        title: { en: "Define the real problem", ko: "진짜 문제를 정의합니다" },
+        title: { en: "Start from curiosity, then check", ko: "호기심에서 시작해 확인합니다" },
         body: {
-          en: "I check before I build. A 91-person survey shaped Tripick, a gap in weekly schedulers shaped PlanU, and Augu started from a narrowed-down creator problem instead of \"Instagram is hard\".",
-          ko: "만들기 전에 먼저 확인합니다. Tripick은 91명 설문에서, PlanU는 주 단위 일정 서비스의 빈틈에서 출발했고, Augu는 \"인스타 운영이 어렵다\"가 아니라 좁혀진 크리에이터의 문제에서 시작했습니다.",
+          en: "Augu began with Reels full of growth-advice requests, Tripick with policy papers on shrinking regions. Then I check: 91 people surveyed for Tripick (81.3% named missing local information), and when Augu's first hypothesis proved only half right, I redesigned it.",
+          ko: "Augu는 계정 성장 조언을 구하는 릴스에서, Tripick은 지역 소멸 정책 문헌에서 시작했습니다. 그다음엔 확인합니다. Tripick은 91명 설문으로 정보 부족(81.3%)을 확인했고, Augu는 첫 가설이 절반만 맞자 다시 설계했습니다.",
         },
         tags: [
           { en: "User survey", ko: "사용자 설문" },
@@ -152,8 +161,8 @@ export const roles: Record<Role, RoleCopy> = {
         big: "MVP",
         title: { en: "Scope with technical judgment", ko: "기술을 이해하고 범위를 정합니다" },
         body: {
-          en: "Because I build too, I know what is hard. At Douzone Bizon I split an oversized plan into must-have, core and later tiers and cut the schema to match (37+ tables to 28), and I brought the backend three options with tradeoffs for protected video.",
-          ko: "직접 만들기 때문에 무엇이 어려운지 압니다. 더존비즈온에서는 일정에 비해 많은 기획을 필수, 핵심 차별화, 고도화 세 단계로 나누고 스키마도 그에 맞게 37개 이상에서 28개 테이블로 줄였으며, 보호된 영상 재생 문제는 세 가지 해결안을 장단점과 함께 백엔드에 제안했습니다.",
+          en: "Because I build too, I know what is hard. At Douzone Bizon I split an oversized plan into must-have, core and later tiers, cut the schema to match (37+ tables to 28), and we finished both the must-have and differentiating features by the deadline.",
+          ko: "직접 만들기 때문에 무엇이 어려운지 압니다. 더존비즈온에서는 일정에 비해 많은 기획을 필수, 핵심 차별화, 고도화 세 단계로 나누고 스키마도 37개 이상에서 28개 테이블로 줄여, 마감 안에 필수와 차별화 기능까지 완성했습니다.",
         },
         tags: [
           { en: "MVP scoping", ko: "MVP 범위 설정" },
@@ -163,12 +172,12 @@ export const roles: Record<Role, RoleCopy> = {
       },
       {
         big: "A+",
-        title: { en: "Bring people together and close it out", ko: "사람을 모아 끝까지 매듭짓습니다" },
+        title: { en: "Align across roles and close it out", ko: "다른 직군과 맞추고 끝까지 매듭짓습니다" },
         body: {
-          en: "In a 4-person course project with no team lead, I split the roles, ran our meetings, kept decisions and next steps in Notion, built features and gave the final presentation. We got an A+.",
-          ko: "팀장이 없던 4인 수업 프로젝트에서 역할을 나누고, 회의를 진행하고, 결정 사항과 할 일을 Notion에 정리하고, 개발과 최종 발표까지 맡았습니다. 결과는 A+였습니다.",
+          en: "7 of my 8 projects were team projects. I led a 4-person team with no named lead to an A+, ran a 6-person team through 3 QA rounds with issues split by frontend and backend owner, and brought the backend three options with tradeoffs for protected video.",
+          ko: "프로젝트 8개 중 7개가 팀 프로젝트였습니다. 팀장이 없던 4인 팀을 이끌어 A+를 받았고, 6인 팀을 3차 QA까지 이끌며 이슈를 프론트·백엔드 담당자별로 나눴고, 보호 영상 문제는 해결안 3가지를 장단점과 함께 백엔드에 제안했습니다.",
         },
-        tags: [{ en: "Facilitation", ko: "회의 진행" }, "Notion", { en: "Presentation", ko: "발표" }],
+        tags: [{ en: "Cross-functional", ko: "직군 간 협업" }, { en: "Facilitation", ko: "회의 진행" }, "QA"],
       },
     ],
     skillsSub: { en: "How I work and what I build with", ko: "일하는 방식과 기술" },
