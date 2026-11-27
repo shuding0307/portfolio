@@ -46,9 +46,10 @@ describe("content", () => {
     expect(featured.pm).toEqual(["augu", "baeugo", "tripick", "planu"]);
   });
 
-  it("features VSGG, Douzone, Tripick and PlanU in the developer version and keeps FatePet and Augu in the full list", () => {
+  it("features VSGG, Douzone, Tripick and PlanU in the developer version and keeps FatePet in the full list, without Augu", () => {
     expect(featured.frontend).toEqual(["vsgg", "baeugo", "tripick", "planu"]);
-    expect(projectOrder.frontend).toEqual(expect.arrayContaining(["fatepet", "augu"]));
+    expect(projectOrder.frontend).toContain("fatepet");
+    expect(projectOrder.frontend).not.toContain("augu");
   });
 
   it("does not mention GA4 or React.memo anywhere", () => {

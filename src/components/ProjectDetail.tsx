@@ -1,14 +1,34 @@
 import Link from "next/link";
-import { findProject, isPink, projectOrder, projects } from "@/content/projects";
+import {
+  findProject,
+  isPink,
+  projectOrder,
+  projects,
+} from "@/content/projects";
 import { ui } from "@/content/site";
-import { pathFor, projectPath, t, type Lang, type Role, type Text } from "@/lib/i18n";
+import {
+  pathFor,
+  projectPath,
+  t,
+  type Lang,
+  type Role,
+  type Text,
+} from "@/lib/i18n";
 import { When } from "./When";
 import { SiteFooter } from "./SiteFooter";
 import { SiteNav } from "./SiteNav";
 import { splitStack, TechIcons } from "./TechIcons";
 
 /** A project's own page: summary, every problem → solution case, context, and prev/next. */
-export function ProjectDetail({ role, lang, id }: { role: Role; lang: Lang; id: string }) {
+export function ProjectDetail({
+  role,
+  lang,
+  id,
+}: {
+  role: Role;
+  lang: Lang;
+  id: string;
+}) {
   const found = findProject(role, id);
   if (!found) throw new Error(`No ${role} project "${id}"`);
   const { project, view } = found;
@@ -20,13 +40,16 @@ export function ProjectDetail({ role, lang, id }: { role: Role; lang: Lang; id: 
   const neighbour = (offset: number) => {
     const otherId = order[index + offset];
     const other = otherId ? projects.find((p) => p.id === otherId) : undefined;
-    return other ? { href: projectPath(role, lang, other.id), name: tx(other.name) } : null;
+    return other
+      ? { href: projectPath(role, lang, other.id), name: tx(other.name) }
+      : null;
   };
   const prev = neighbour(-1);
   const next = neighbour(1);
 
   // Switching version keeps you on this project when the other version shows it too.
-  const roleHref = (r: Role) => (findProject(r, id) ? projectPath(r, lang, id) : pathFor(r, lang));
+  const roleHref = (r: Role) =>
+    findProject(r, id) ? projectPath(r, lang, id) : pathFor(r, lang);
 
   return (
     <div className="site">
@@ -49,29 +72,55 @@ export function ProjectDetail({ role, lang, id }: { role: Role; lang: Lang; id: 
                 ← {tx(ui.backToList)}
               </Link>
               <div className="head">
-                <h1 className={isPink(role, project) ? "pill" : "pill solo"}>{tx(project.name)}</h1>
-                {project.logo && (
+                <h1 className={isPink(role, project) ? "pill" : "pill solo"}>
+                  {tx(project.name)}
+                </h1>
+                {project.logo && !project.logo.inline && (
                   // eslint-disable-next-line @next/next/no-img-element -- small static logo
-                  <img className="co-logo" src={project.logo.src} alt={project.logo.alt} width={project.logo.width} height={project.logo.height} />
+                  <img
+                    className="co-logo"
+                    src={project.logo.src}
+                    alt={project.logo.alt}
+                    width={project.logo.width}
+                    height={project.logo.height}
+                  />
                 )}
-                <When text={tx(view.when)} />
+                <When
+                  text={tx(view.when)}
+                  logo={project.logo?.inline ? project.logo : undefined}
+                />
               </div>
               <p className="lead">{tx(view.summary)}</p>
               {view.stack && <TechIcons items={splitStack(view.stack)} />}
               {(view.links || project.live || project.repo) && (
                 <div className="plinks">
                   {project.live && (
-                    <a className="site-link" href={project.live} target="_blank" rel="noopener noreferrer">
+                    <a
+                      className="site-link"
+                      href={project.live}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
                       {tx(ui.live)}
                     </a>
                   )}
-                  {project.repo && !view.links?.some((l) => l.href.includes("github.com")) && (
-                    <a href={project.repo} target="_blank" rel="noopener noreferrer">
-                      GitHub ↗
-                    </a>
-                  )}
+                  {project.repo &&
+                    !view.links?.some((l) => l.href.includes("github.com")) && (
+                      <a
+                        href={project.repo}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        GitHub ↗
+                      </a>
+                    )}
                   {view.links?.map((link) => (
-                    <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer">
+                    <a
+                      key={link.href}
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
                       {tx(link.label)} ↗
                     </a>
                   ))}
@@ -141,16 +190,34 @@ export function ProjectDetail({ role, lang, id }: { role: Role; lang: Lang; id: 
                   </h2>
                   <div className="pdp-card deck">
                     <p className="deck-title">{tx(view.deck.title)}</p>
-                    <div className="slides">
-                      {view.deck.slides.map((slide) => (
-                        <a key={slide.src} href={slide.src} target="_blank" rel="noopener noreferrer">
-                          {/* eslint-disable-next-line @next/next/no-img-element -- static slide image */}
-                          <img src={slide.src} alt={tx(slide.alt)} width={1920} height={1080} loading="lazy" />
-                        </a>
-                      ))}
-                    </div>
+                    {view.deck.slides.length > 0 && (
+                      <div className="slides">
+                        {view.deck.slides.map((slide) => (
+                          <a
+                            key={slide.src}
+                            href={slide.src}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            {/* eslint-disable-next-line @next/next/no-img-element -- static slide image */}
+                            <img
+                              src={slide.src}
+                              alt={tx(slide.alt)}
+                              width={1920}
+                              height={1080}
+                              loading="lazy"
+                            />
+                          </a>
+                        ))}
+                      </div>
+                    )}
                     {view.deck.pdf && (
-                      <a className="live" href={view.deck.pdf} target="_blank" rel="noopener noreferrer">
+                      <a
+                        className="live"
+                        href={view.deck.pdf}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
                         {tx(ui.viewDeck)} ↗
                       </a>
                     )}
@@ -191,6 +258,22 @@ export function ProjectDetail({ role, lang, id }: { role: Role; lang: Lang; id: 
                       </dl>
                     </div>
                   )}
+                  {project.outcome.moreMisses?.map((m, i) => (
+                    <div className="pdp-card retro" key={i}>
+                      <dl className="pd-rows">
+                        <div className="ps">
+                          <dt>{tx(ui.miss)}</dt>
+                          <dd>{tx(m.what)}</dd>
+                        </div>
+                        {m.next && (
+                          <div className="ps">
+                            <dt>{tx(ui.nextTime)}</dt>
+                            <dd>{tx(m.next)}</dd>
+                          </div>
+                        )}
+                      </dl>
+                    </div>
+                  ))}
                 </section>
               )}
 
@@ -204,7 +287,9 @@ export function ProjectDetail({ role, lang, id }: { role: Role; lang: Lang; id: 
                       {view.details.map((d, i) => (
                         <div className="ps" key={i}>
                           <dt>{tx(d.label)}</dt>
-                          <dd className={d.tbd ? "tbd" : undefined}>{tx(d.body)}</dd>
+                          <dd className={d.tbd ? "tbd" : undefined}>
+                            {tx(d.body)}
+                          </dd>
                         </div>
                       ))}
                     </dl>

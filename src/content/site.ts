@@ -28,7 +28,6 @@ export type RoleCopy = {
   title: Text;
   kicker: Text;
   headline: Text;
-  intro: Text;
   strengthsSub?: Text;
   strengths: {
     title: Text;
@@ -48,11 +47,14 @@ const sharedSkills: RoleCopy["skills"] = [
       "TypeScript",
       "JavaScript",
       "React",
+      "React Native",
       "Next.js",
       { en: "TanStack Query", ko: "React Query" },
       "Zustand",
       "Tailwind CSS",
+      "SCSS",
       "Storybook",
+      "Vercel",
     ],
   },
   {
@@ -76,10 +78,6 @@ export const roles: Record<Role, RoleCopy> = {
     headline: {
       en: "A developer who thinks about the ==flow== beyond the screen.",
       ko: "화면 너머의 ==흐름==까지 고민하는 주니어 개발자입니다.",
-    },
-    intro: {
-      en: "I work with Next.js and TypeScript, and I measure before I change things. I raised a live community's mobile Lighthouse score from 82 to 97 and cut LCP by 44%, and launched an AI service solo that reached 394 visitors in under 4 weeks. I'm extending into the backend with FastAPI so I can build the full flow of a product.",
-      ko: "Next.js와 TypeScript로 개발하고, 바꾸기 전에 먼저 측정합니다. 라이브 커뮤니티의 모바일 Lighthouse 점수를 82에서 97로 올리고 LCP를 44% 줄였으며, 혼자 출시한 AI 서비스로 4주 만에 방문자 394명을 만들었습니다. FastAPI로 백엔드까지 넓혀 제품의 전체 흐름을 구현하고 있습니다.",
     },
     strengthsSub: {
       en: "Measure, improve, and understand the whole flow.",
@@ -140,10 +138,6 @@ export const roles: Record<Role, RoleCopy> = {
       en: "Starting from ==curiosity==, I define the problem and find the answer by building.",
       ko: "==호기심==에서 출발해, 문제를 정의하고 실행으로 답을 찾습니다.",
     },
-    intro: {
-      en: "I spot problems in small inconveniences and curiosity, then validate them with surveys and data. I build the hypothesis into a real service and work with people across roles to create the product's value.",
-      ko: "작은 불편함과 궁금증에서 문제를 발견하고, 설문과 데이터로 검증합니다. 가설을 실제 서비스로 구현하고, 다양한 직군과 협업하며 제품의 가치를 만들어갑니다.",
-    },
     strengths: [
       {
         visual: "augu",
@@ -174,8 +168,8 @@ export const roles: Record<Role, RoleCopy> = {
           ko: "기술적 맥락을 이해하고, 팀의 실행을 조율합니다",
         },
         body: {
-          en: "Across several team projects, I solved problems and coordinated execution with schedules and technical constraints in mind.\n\nPlanU: when the 6-person team fell behind, I reset the status of the work and its priorities in weekly meetings, and saw the project through 3 rounds of QA.\n\nTripick: to handle the platform approval risk of the Kakao Maps integration, I registered the app first and prepared a WebView-based alternative.\n\nBAEUGO: I laid out 3 solutions to the protected-video playback problem with their pros and cons and proposed them to the backend developer.",
-          ko: "여러 팀 프로젝트에서 일정과 기술적 제약을 고려해 문제를 해결하고 실행을 조율했습니다.\n\nPlanU: 6인 팀의 진행이 지연되자 주간 회의로 작업 현황과 우선순위를 재정비하고, 3차 QA까지 진행해 프로젝트를 마무리했습니다.\n\nTripick: 카카오맵 연동의 플랫폼 승인 리스크에 대응해 앱 등록을 선행하고, WebView 기반의 대안을 마련했습니다.\n\nBAEUGO: 보호 영상 재생 문제에 대한 3가지 해결 방안을 장단점과 함께 정리해 백엔드 담당자에게 제안했습니다.",
+          en: "Across several team projects, I solved problems and coordinated execution with schedules and technical constraints in mind.\n\nPlanU: when the 6-person team fell behind, I reset the status of the work and its priorities in weekly meetings, and saw the project through 3 rounds of QA.\n\nTripick: the Kakao Maps app registration kept being rejected, so I started it early to finish within the period, and prepared a WebView-based alternative.\n\nBAEUGO: I laid out 3 solutions to the protected-video playback problem with their pros and cons and proposed them to the backend developer.",
+          ko: "여러 팀 프로젝트에서 일정과 기술적 제약을 고려해 문제를 해결하고 실행을 조율했습니다.\n\nPlanU: 6인 팀의 진행이 지연되자 주간 회의로 작업 현황과 우선순위를 재정비하고, 3차 QA까지 진행해 프로젝트를 마무리했습니다.\n\nTripick: 카카오맵 앱 등록이 계속 거절되는 상황에서 등록을 일찍 시작해 기간 내에 마무리하고, WebView 기반의 대안을 마련했습니다.\n\nBAEUGO: 보호 영상 재생 문제에 대한 3가지 해결 방안을 장단점과 함께 정리해 백엔드 담당자에게 제안했습니다.",
         },
       },
     ],
@@ -253,8 +247,8 @@ export const path: {
       ko: "더존비즈온 · 인턴십",
     },
     sub: {
-      en: "Remote · BAEUGO, a short-form learning platform for working professionals",
-      ko: "원격 · 직장인 대상 숏폼 학습 플랫폼 BAEUGO(배우고)",
+      en: "Remote · BAEUGO, a short-form learning platform for aspiring and working professionals",
+      ko: "원격 · 예비 직장인 / 직장인 대상 숏폼 학습 플랫폼 BAEUGO(배우고)",
     },
     stack: ["GitHub", "Next.js", "TypeScript", "Tailwind CSS", "Zustand"],
     bullets: [

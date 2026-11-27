@@ -138,6 +138,7 @@ export function Portfolio({ role, lang }: { role: Role; lang: Lang }) {
                   id: project.id,
                   href: projectPath(role, lang, project.id),
                   name: tx(project.name),
+                  tagline: project.tagline ? tx(project.tagline) : undefined,
                   navy: !isPink(role, project),
                   when: tx(view.when),
                   chips: view.highlights.slice(0, 3).map(tx),

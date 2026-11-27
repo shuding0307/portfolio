@@ -9,6 +9,7 @@ export type ProjectRow = {
   id: string;
   href: string;
   name: string;
+  tagline?: string;
   navy: boolean;
   when: string;
   chips: string[];
@@ -62,6 +63,7 @@ export function ProjectList({
                 <span className={row.navy ? "pill solo" : "pill"}>{row.name}</span>
               </span>
               <span className="prow-body">
+                {row.tagline && <span className="prow-tag">{row.tagline}</span>}
                 <span className="nums">
                   {row.chips.map((chip, i) => (
                     <span key={i}>

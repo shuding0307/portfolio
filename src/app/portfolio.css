@@ -195,6 +195,8 @@ body { margin: 0; background: #fff; word-break: keep-all; -webkit-font-smoothing
 .pf .prow-body { display: grid; gap: 6px; min-width: 0; }
 .pf .when { display: grid; gap: 2px; text-align: right; color: var(--m-mut); }
 .pf .when-date { font-weight: 700; font-variant-numeric: tabular-nums; }
+.pf .when-rest { display: inline-flex; align-items: center; justify-content: flex-end; gap: 8px; }
+.pf .when-logo { height: 13px; width: auto; }
 .pf .prow .when { font-size: 13px; max-width: 260px; }
 .pf .prow .nums { gap: 2px 0; }
 .pf .prow .nums span { font-size: 13.5px; font-weight: 500; padding: 0; background: none; border-radius: 0; color: var(--m-ink); }
@@ -219,7 +221,7 @@ body { margin: 0; background: #fff; word-break: keep-all; -webkit-font-smoothing
 .pf-detail .head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 .pf-detail h1.pill, .pf-detail h1.pill.solo { margin: 0; font-size: clamp(26px, 3.8cqi, 38px); padding: 0; border-radius: 0; background: none; color: var(--m-ink); }
 .pf-detail .when { font-size: 14px; margin-left: auto; }
-.pf-detail .lead { margin: 0; font-size: 17px; line-height: 1.75; color: var(--m-ink); }
+.pf-detail .lead { margin: 0; white-space: pre-line; font-size: 17px; line-height: 1.75; color: var(--m-ink); }
 .pf-detail .plinks { align-items: center; }
 .pf-detail .plinks .live { padding: 7px 16px; }
 .pf-detail .pdp-body .wrap { padding-block: 40px 56px; display: grid; gap: 18px; max-width: 920px; }
@@ -230,7 +232,7 @@ body { margin: 0; background: #fff; word-break: keep-all; -webkit-font-smoothing
 .pf-detail .pd-rows { margin: 0; display: grid; gap: 10px; }
 .pf-detail .pd-rows .ps { display: grid; grid-template-columns: 96px 1fr; gap: 12px; background: var(--m-gray); border-radius: 10px; padding: 12px 16px; }
 .pf-detail .pd-rows dt { font-size: 12.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--m-navy); padding-top: 2px; }
-.pf-detail .pd-rows dd { margin: 0; font-size: 15px; line-height: 1.7; min-width: 0; }
+.pf-detail .pd-rows dd { margin: 0; white-space: pre-line; font-size: 15px; line-height: 1.7; min-width: 0; }
 .pf-detail .pd-rows dd.tbd { color: var(--m-mut); font-style: italic; }
 .pf-detail .pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 8px; }
 .pf-detail .pager a { display: grid; gap: 2px; text-decoration: none; color: var(--m-ink); background: #fff; border-radius: 14px; padding: 12px 18px; box-shadow: 0 4px 18px rgba(21,26,51,.06); font-weight: 700; }
@@ -429,7 +431,8 @@ body { margin: 0; background: #fff; word-break: keep-all; -webkit-font-smoothing
 @media (min-width: 761px) and (max-height: 860px) { .pf .prow-logo { width: 34px; height: 34px; } }
 .pf .prow { --pillw: 172px; }
 :lang(ko) .pf .prow { --pillw: 124px; }
-.pf .prow-name .pill { width: var(--pillw); box-sizing: border-box; text-align: center; overflow: hidden; text-overflow: ellipsis; }
+.pf .prow-name .pill, .pf .prow-name .pill.solo { width: var(--pillw); box-sizing: border-box; text-align: left; overflow: hidden; text-overflow: ellipsis; background: none; color: var(--m-pink); padding: 0; border-radius: 0; font-size: 17px; }
+.pf .prow-name .pill.solo { color: var(--m-ink); }
 @container (min-width: 761px) { .pf .prow { grid-template-columns: calc(50px + var(--pillw)) 1fr auto auto; gap: 4px 12px; } }
 /* project page: links sit in a right-hand column */
 @container (min-width: 761px) {
@@ -442,3 +445,9 @@ body { margin: 0; background: #fff; word-break: keep-all; -webkit-font-smoothing
 .pf-detail .plinks .site-link:hover { border-color: var(--m-navy); }
 .pf-detail .plinks .site-link:focus-visible { outline: 2px solid var(--m-pink); outline-offset: 2px; }
 .pf-detail .plinks a { background: #fff; }
+
+/* project list: one-line intro above the results, rows a little taller */
+.pf .prow-tag { font-size: 13px; color: var(--m-mut); }
+.pf .prow { padding-block: 18px; }
+.pf .prow-body { gap: 4px; }
+@media (min-width: 761px) and (max-height: 860px) { .pf .prow { padding-block: 12px; } }
