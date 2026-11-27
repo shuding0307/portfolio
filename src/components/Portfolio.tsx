@@ -2,7 +2,6 @@ import Link from "next/link";
 import { byStartDesc, featured, isPink, projectsFor } from "@/content/projects";
 import {
   awards,
-  eyebrow,
   path,
   profile,
   roles,
@@ -59,19 +58,12 @@ export function Portfolio({ role, lang }: { role: Role; lang: Lang }) {
 
         <header className="hero" id="top">
           <div className="wrap">
-            <div className="eyebrow">
-              {eyebrow.map((item, i) => (
-                <span className="seg" key={i}>
-                  {i === 0 && <span className="dot" aria-hidden="true" />}
-                  <span>{tx(item)}</span>
-                </span>
-              ))}
-            </div>
             <h1>
               <Rich text={tx(copy.headline)} />
             </h1>
             <p className="intro">{tx(copy.intro)}</p>
             <div className="cta">
+              <a href="#strengths">{tx(ui.viewStrengths)}</a>
               <a href="#work">{tx(ui.viewWork)}</a>
               {profile.resume && <a href={profile.resume}>{tx(ui.resume)}</a>}
               <a
@@ -81,28 +73,6 @@ export function Portfolio({ role, lang }: { role: Role; lang: Lang }) {
               >
                 GitHub
               </a>
-            </div>
-            <div className="bento">
-              {copy.tiles.map((tile, i) => (
-                <div
-                  key={i}
-                  className={["tile", tile.tone, tile.wide && "w2"]
-                    .filter(Boolean)
-                    .join(" ")}
-                >
-                  {tile.spark && (
-                    <div className="spark" aria-hidden="true">
-                      {tile.spark.map((h, j) => (
-                        <i key={j} style={{ height: `${h}%` }} />
-                      ))}
-                    </div>
-                  )}
-                  <div>
-                    <div className="big">{tx(tile.big)}</div>
-                    <div className="lbl">{tx(tile.label)}</div>
-                  </div>
-                </div>
-              ))}
             </div>
           </div>
         </header>
@@ -120,11 +90,7 @@ export function Portfolio({ role, lang }: { role: Role; lang: Lang }) {
                     <div className="cap-big">{tx(cap.big)}</div>
                     <h3>{tx(cap.title)}</h3>
                     <p>{tx(cap.body)}</p>
-                    <div className="cap-tags">
-                      {cap.tags.map((tag, j) => (
-                        <span key={j}>{tx(tag)}</span>
-                      ))}
-                    </div>
+                    {cap.projects && <div className="cap-proj">{tx(cap.projects)}</div>}
                   </article>
                 ))}
               </div>
@@ -164,7 +130,6 @@ export function Portfolio({ role, lang }: { role: Role; lang: Lang }) {
             <div className="wrap">
               <h2 className="sec-title">
                 <b>{tx(ui.work)}</b>
-                <small>{tx(copy.workSub)}</small>
               </h2>
               <ProjectList
                 labels={{ featured: tx(ui.showFeatured), all: tx(ui.showAll), group: tx(ui.filterLabel) }}

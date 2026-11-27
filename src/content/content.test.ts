@@ -40,8 +40,14 @@ describe("content", () => {
     }
   });
 
-  it("leads the PM version with the Douzone scope work and the course project", () => {
-    expect(projectOrder.pm.slice(0, 2)).toEqual(["baeugo", "uni-pass"]);
+  it("leads the PM version with Augu and the Douzone scope work, and features neither uni-pass nor 똑똑이", () => {
+    expect(projectOrder.pm.slice(0, 2)).toEqual(["augu", "baeugo"]);
+    expect(featured.pm).toEqual(["augu", "baeugo", "planu", "tripick"]);
+  });
+
+  it("features VSGG, Douzone, Tripick and PlanU in the developer version and keeps FatePet and Augu in the full list", () => {
+    expect(featured.frontend).toEqual(["vsgg", "baeugo", "tripick", "planu"]);
+    expect(projectOrder.frontend).toEqual(expect.arrayContaining(["fatepet", "augu"]));
   });
 
   it("does not mention GA4 or React.memo anywhere", () => {
@@ -51,17 +57,17 @@ describe("content", () => {
   });
 
   it("marks unknown results as to-be-added instead of inventing them", () => {
-    const tbd = projects.flatMap((p) =>
-      Object.values(p.views).flatMap((v) => v?.details.filter((d) => d.tbd).map(() => p.id) ?? []),
-    );
-    expect(tbd).toEqual(expect.arrayContaining(["ttokttok"]));
+    const tbd = projects.flatMap((p) => Object.values(p.views).flatMap((v) => v?.details.filter((d) => d.tbd) ?? []));
+    for (const d of tbd) {
+      expect(d.body).toMatchObject({ en: expect.stringMatching(/^To be added/), ko: expect.stringMatching(/^추가 예정/) });
+    }
   });
 });
 
 describe("project pages", () => {
   it("finds every listed project and nothing else", () => {
     for (const role of ROLES) for (const id of projectOrder[role]) expect(findProject(role, id)).not.toBeNull();
-    expect(findProject("frontend", "baeugo")).toBeNull();
+    expect(findProject("frontend", "uni-pass")).toBeNull();
     expect(findProject("pm", "nope")).toBeNull();
   });
 
@@ -71,7 +77,7 @@ describe("project pages", () => {
 
   it("sorts the full list newest first with unknown dates last", () => {
     const ids = byStartDesc(projectsFor("pm")).map((x) => x.project.id);
-    expect(ids).toEqual(["baeugo", "augu", "tripick", "uni-pass", "ttokttok", "planu", "vsgg"]);
+    expect(ids).toEqual(["augu", "baeugo", "tripick", "uni-pass", "ttokttok", "planu", "vsgg"]);
   });
 
   it("builds project paths under each version", () => {

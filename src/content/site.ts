@@ -14,25 +14,18 @@ export const profile = {
   resume: null as string | null,
 };
 
-export const eyebrow: Text[] = [
-  { en: "Open to Internship & Junior Opportunities", ko: "인턴·주니어 포지션 지원 중" },
-  { en: "South Korea & Europe", ko: "한국 · 유럽" },
-  { en: "Available from Feb 2027", ko: "2027년 2월부터 근무 가능" },
-];
-
-export type Tile = { big: Text; label: Text; tone?: "navy" | "pink"; wide?: boolean; spark?: number[] };
+/** Which mock UI sits at the top of a strength card. */
+export type StrengthVisualKind = "vitals" | "realtime" | "flow" | "survey" | "scope" | "board";
 
 export type RoleCopy = {
   roleLabel: Text;
   title: Text;
   headline: Text;
   intro: Text;
-  tiles: Tile[];
   strengthsSub: Text;
-  strengths: { big: Text; title: Text; body: Text; tags: Text[] }[];
+  strengths: { big: Text; title: Text; body: Text; projects?: Text; visual?: StrengthVisualKind }[];
   skillsSub: Text;
   skills: { group: Text; items: Text[] }[];
-  workSub: Text;
 };
 
 export const roles: Record<Role, RoleCopy> = {
@@ -40,61 +33,47 @@ export const roles: Record<Role, RoleCopy> = {
     roleLabel: { en: "Frontend", ko: "프론트엔드" },
     title: { en: "Suhyeon Lee · Frontend Developer", ko: "이수현 · 프론트엔드 개발자" },
     headline: {
-      en: "Frontend developer who measures, improves, and ==proves it with numbers.==",
-      ko: "측정하고, 개선하고, ==숫자로 증명==하는 프론트엔드 개발자.",
+      en: "A developer who measures and improves user experience, and understands ==the whole flow of a service== beyond the frontend.",
+      ko: "사용자 경험을 측정하고 개선하며, 프론트엔드를 넘어 ==서비스의 전체 흐름==을 이해하는 개발자.",
     },
     intro: {
       en: "I work with Next.js and TypeScript, and I measure before I change things. I raised a live community's mobile Lighthouse score from 82 to 97 and cut LCP by 44%, and launched an AI service solo that reached 394 visitors in under 4 weeks. I'm extending into the backend with FastAPI so I can build the full flow of a product.",
       ko: "Next.js와 TypeScript로 개발하고, 바꾸기 전에 먼저 측정합니다. 라이브 커뮤니티의 모바일 Lighthouse 점수를 82에서 97로 올리고 LCP를 44% 줄였으며, 혼자 출시한 AI 서비스로 4주 만에 방문자 394명을 만들었습니다. FastAPI로 백엔드까지 넓혀 제품의 전체 흐름을 구현하고 있습니다.",
     },
-    tiles: [
-      {
-        big: "82 → 97",
-        label: { en: "VSGG mobile Lighthouse score after SSR + hydration", ko: "SSR·hydration 적용 후 VSGG 모바일 Lighthouse 점수" },
-        tone: "navy",
-        wide: true,
-        spark: [62, 70, 78, 100],
-      },
-      { big: "−44%", label: { en: "LCP, 4.14s → 2.33s", ko: "LCP 4.14초 → 2.33초" }, tone: "pink" },
-      { big: "394", label: { en: "Augu visitors in the first 4 weeks", ko: "Augu 출시 4주 만의 방문자 수" } },
-    ],
-    strengthsSub: { en: "Measure, improve, and ship.", ko: "측정하고, 개선하고, 출시합니다." },
+    strengthsSub: {
+      en: "Measure, improve, and understand the whole flow.",
+      ko: "측정하고, 개선하고, 서비스의 전체 흐름을 이해합니다.",
+    },
     strengths: [
       {
+        visual: "vitals",
         big: "82 → 97",
-        title: { en: "Performance as user experience", ko: "성능으로 만드는 사용자 경험" },
+        title: { en: "Performance work I measure and improve", ko: "측정하고 개선하는 성능 최적화" },
         body: {
-          en: "On VSGG I treated slow loading as a UX problem: SSR with React Query hydration, code splitting and dependency cleanup took the mobile Lighthouse score from 82 to 97 and cut LCP by 44%.",
-          ko: "VSGG에서 느린 로딩을 사용자 경험 문제로 보고, React Query hydration을 활용한 SSR, 코드 스플리팅, 의존성 정리로 모바일 Lighthouse 점수를 82에서 97로 올리고 LCP를 44% 줄였습니다.",
+          en: "I measure the performance problems that affect user experience, then fix them. On VSGG, SSR with React Query hydration, code splitting and dependency cleanup raised the mobile Lighthouse score from 82 to 97 and cut LCP by 44%.",
+          ko: "사용자 경험에 영향을 주는 성능 문제를 측정하고 개선합니다. VSGG에서 SSR과 React Query hydration, 코드 스플리팅, 의존성 정리를 적용해 모바일 Lighthouse 점수를 82에서 97로 높이고 LCP를 44% 개선했습니다.",
         },
-        tags: ["Lighthouse", "LCP", { en: "Code splitting", ko: "코드 스플리팅" }],
+        projects: { en: "Featured: VSGG", ko: "대표 프로젝트: VSGG" },
       },
       {
-        big: { en: "Real-time", ko: "실시간" },
-        title: { en: "Real-time features and complex state", ko: "실시간 기능과 복잡한 상태" },
+        visual: "realtime",
+        big: { en: "Roles · Live", ko: "권한 · 실시간" },
+        title: { en: "Complex data flows and state", ko: "복잡한 데이터 흐름과 상태 관리" },
         body: {
-          en: "I build screens where state changes constantly: group chat over STOMP with live read receipts and unread counts, multi-step schedule forms, and registration flows with up to 100 services per business.",
-          ko: "상태가 계속 바뀌는 화면을 주로 만들어 왔습니다. STOMP 기반 그룹 채팅의 읽음 처리와 안 읽은 사람 수 실시간 갱신, 여러 단계의 일정 폼, 업체당 서비스 최대 100개를 다루는 등록 흐름을 구현했습니다.",
+          en: "I understand and build service flows with user roles, auth state and real-time data. At Douzone Bizon I implemented role-based access control and route guards, and on PlanU I built STOMP real-time chat with rendering per message type.",
+          ko: "사용자 역할, 인증 상태, 실시간 데이터처럼 복잡한 서비스 흐름을 이해하고 구현합니다. 더존비즈온에서 사용자 역할별 접근 제어와 라우트 가드를 구현하고, PlanU에서는 STOMP 기반 실시간 채팅과 메시지 타입별 렌더링을 구현했습니다.",
         },
-        tags: ["WebSocket · STOMP", "Zustand", { en: "Forms", ko: "폼 설계" }],
+        projects: { en: "Featured: Douzone Bizon, PlanU", ko: "대표 프로젝트: 더존비즈온, PlanU" },
       },
       {
-        big: "394",
-        title: { en: "From idea to a shipped product", ko: "아이디어에서 출시까지" },
+        visual: "flow",
+        big: { en: "Full flow", ko: "전체 흐름" },
+        title: { en: "Connecting frontend and backend", ko: "프론트엔드와 백엔드를 연결하는 시스템 이해" },
         body: {
-          en: "I take ideas all the way to users. I launched Augu solo and reached 394 visitors in under 4 weeks, then reworked it from user feedback. I'm extending into the backend with FastAPI to build the full flow of a product.",
-          ko: "아이디어를 실제 사용자에게 닿을 때까지 만듭니다. Augu를 혼자 출시해 4주 만에 방문자 394명을 만들고 사용자 피드백으로 다시 고쳤습니다. FastAPI로 백엔드까지 넓혀 제품의 전체 흐름을 구현하고 있습니다.",
+          en: "Beyond building screens, I consider APIs, data structures and how external services connect. At Douzone Bizon I took part in DB schema and API design, and on Tripick I connected React Native and Kakao Maps through a WebView and a postMessage bridge.",
+          ko: "화면 구현에 그치지 않고 API와 데이터 구조, 외부 서비스의 연동 방식까지 고려합니다. 더존비즈온에서 DB 스키마와 API 설계에 참여하고, Tripick에서는 React Native와 Kakao Maps를 WebView와 postMessage 브리지로 연결했습니다.",
         },
-        tags: [{ en: "Product launch", ko: "서비스 출시" }, { en: "User feedback", ko: "사용자 피드백" }, "FastAPI"],
-      },
-      {
-        big: { en: "Team", ko: "협업" },
-        title: { en: "Built with a team", ko: "팀과 함께 만듭니다" },
-        body: {
-          en: "Over 2 years of reviewed PRs on VSGG, a 6-person FatePet team with a planner and a designer, and team lead on PlanU. When another part breaks, I narrow down the cause before handing it over with fix options.",
-          ko: "VSGG에서 2년 넘게 PR 리뷰를 거쳐 개발했고, FatePet은 기획·디자인을 포함한 6인 팀, PlanU는 팀장이었습니다. 다른 파트에서 오류가 나면 원인을 좁히고 수정안과 함께 넘깁니다.",
-        },
-        tags: [{ en: "Code review", ko: "코드 리뷰" }, { en: "Team lead", ko: "팀장" }, "Git"],
+        projects: { en: "Featured: Douzone Bizon, Tripick", ko: "대표 프로젝트: 더존비즈온, Tripick" },
       },
     ],
     skillsSub: { en: "Tools I build with", ko: "주로 다루는 기술" },
@@ -113,71 +92,49 @@ export const roles: Record<Role, RoleCopy> = {
         items: ["Vitest", "pytest", "Storybook", "ESLint", "Git", "Docker", "Vercel"],
       },
     ],
-    workSub: { en: "Projects I've shipped", ko: "직접 만들고 운영한 프로젝트" },
   },
   pm: {
     roleLabel: { en: "Tech PM", ko: "기술 PM" },
     title: { en: "Suhyeon Lee · Technical PM", ko: "이수현 · 기술 PM" },
     headline: {
-      en: "I start from ==curiosity==, try it myself, and prove it with results.",
-      ko: "==호기심==에서 출발해, 직접 시도하고 결과로 증명합니다.",
+      en: "I find ==user problems==, try fixes myself, and prove them with results.",
+      ko: "==사용자 문제==를 발견하고, 직접 시도해 결과로 증명합니다.",
     },
     intro: {
-      en: "\"Why is this page slow?\" became a 44% faster load. Wondering why so many creators asked for growth advice became Augu. I follow a question, try it myself with a survey, a measurement or a launch, and let the results decide. Then I work with planners, designers and backend developers until it's done.",
-      ko: "\"이 페이지는 왜 느리지?\"라는 궁금증이 LCP 44% 개선이 됐고, 계정 성장 질문이 왜 이렇게 많은지 궁금했던 게 Augu가 됐습니다. 궁금한 게 생기면 설문, 측정, 출시로 직접 시도하고 결과로 판단합니다. 그리고 기획자, 디자이너, 백엔드 개발자와 맞춰 끝까지 매듭짓습니다.",
+      en: "I spot problems in small inconveniences and curiosity, then validate them with surveys and data. I build the hypothesis into a real service and work with people across roles to create the product's value.",
+      ko: "작은 불편함과 궁금증에서 문제를 발견하고, 설문과 데이터로 검증합니다. 가설을 실제 서비스로 구현하고, 다양한 직군과 협업하며 제품의 가치를 만들어갑니다.",
     },
-    tiles: [
-      {
-        big: "91",
-        label: {
-          en: "People surveyed to find out why travelers skip shrinking regions (Tripick)",
-          ko: "소멸 위기 지역을 찾지 않는 이유를 확인한 설문 응답자 수 (Tripick)",
-        },
-        tone: "navy",
-        wide: true,
-      },
-      { big: "A+", label: { en: "4-person course project I led without a formal title", ko: "팀장 없이 진행을 이끈 4인 팀 프로젝트" }, tone: "pink" },
-      { big: "394", label: { en: "Augu visitors in the first 4 weeks", ko: "Augu 출시 4주 만의 방문자 수" } },
-    ],
     strengthsSub: {
       en: "Start from curiosity, scope it realistically, and close it out together.",
       ko: "호기심에서 시작하고, 현실적인 범위를 정하고, 함께 끝까지 매듭짓습니다.",
     },
     strengths: [
       {
+        visual: "survey",
         big: "91",
         title: { en: "Start from curiosity, then check", ko: "호기심에서 시작해 확인합니다" },
         body: {
           en: "Augu began with Reels full of growth-advice requests, Tripick with policy papers on shrinking regions. Then I check: 91 people surveyed for Tripick (81.3% named missing local information), and when Augu's first hypothesis proved only half right, I redesigned it.",
           ko: "Augu는 계정 성장 조언을 구하는 릴스에서, Tripick은 지역 소멸 정책 문헌에서 시작했습니다. 그다음엔 확인합니다. Tripick은 91명 설문으로 정보 부족(81.3%)을 확인했고, Augu는 첫 가설이 절반만 맞자 다시 설계했습니다.",
         },
-        tags: [
-          { en: "User survey", ko: "사용자 설문" },
-          { en: "Problem framing", ko: "문제 정의" },
-          { en: "User feedback", ko: "사용자 피드백" },
-        ],
       },
       {
+        visual: "scope",
         big: "MVP",
         title: { en: "Scope with technical judgment", ko: "기술을 이해하고 범위를 정합니다" },
         body: {
           en: "Because I build too, I know what is hard. At Douzone Bizon I split an oversized plan into must-have, core and later tiers, cut the schema to match (37+ tables to 28), and we finished both the must-have and differentiating features by the deadline.",
           ko: "직접 만들기 때문에 무엇이 어려운지 압니다. 더존비즈온에서는 일정에 비해 많은 기획을 필수, 핵심 차별화, 고도화 세 단계로 나누고 스키마도 37개 이상에서 28개 테이블로 줄여, 마감 안에 필수와 차별화 기능까지 완성했습니다.",
         },
-        tags: [
-          { en: "MVP scoping", ko: "MVP 범위 설정" },
-          { en: "DB schema", ko: "DB 스키마" },
-          { en: "Tradeoffs", ko: "트레이드오프" },
-        ],
       },
       {
+        visual: "board",
         big: "A+",
         title: { en: "Align across roles and close it out", ko: "다른 직군과 맞추고 끝까지 매듭짓습니다" },
         body: {
           en: "7 of my 8 projects were team projects. I led a 4-person team with no named lead to an A+, ran a 6-person team through 3 QA rounds with issues split by frontend and backend owner, and brought the backend three options with tradeoffs for protected video.",
           ko: "프로젝트 8개 중 7개가 팀 프로젝트였습니다. 팀장이 없던 4인 팀을 이끌어 A+를 받았고, 6인 팀을 3차 QA까지 이끌며 이슈를 프론트·백엔드 담당자별로 나눴고, 보호 영상 문제는 해결안 3가지를 장단점과 함께 백엔드에 제안했습니다.",
         },
-        tags: [{ en: "Cross-functional", ko: "직군 간 협업" }, { en: "Facilitation", ko: "회의 진행" }, "QA"],
       },
     ],
     skillsSub: { en: "How I work and what I build with", ko: "일하는 방식과 기술" },
@@ -214,7 +171,6 @@ export const roles: Record<Role, RoleCopy> = {
         ],
       },
     ],
-    workSub: { en: "Problem, decision, result", ko: "문제, 판단, 결과" },
   },
 };
 
@@ -378,6 +334,7 @@ export const ui = {
   logo: { en: "Douzone\nBizon", ko: "더존\n비즈온" },
   logoSub: { en: "Intern · 2026", ko: "인턴 · 2026" },
   keyResp: { en: "Key responsibilities", ko: "주요 업무 보기" },
+  viewStrengths: { en: "View strengths ↓", ko: "핵심 역량 보기 ↓" },
   viewWork: { en: "View work ↓", ko: "프로젝트 보기 ↓" },
   resume: { en: "Résumé PDF", ko: "이력서 PDF" },
   details: { en: "View details", ko: "자세히 보기" },

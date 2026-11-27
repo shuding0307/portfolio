@@ -50,7 +50,6 @@ export function ProjectList({
             <Link className="prow" href={row.href}>
               <span className={row.navy ? "pill solo" : "pill"}>{row.name}</span>
               <span className="prow-body">
-                <span className="when">{row.when}</span>
                 <span className="nums">
                   {row.chips.map((chip, i) => (
                     <span key={i}>
@@ -59,6 +58,7 @@ export function ProjectList({
                   ))}
                 </span>
               </span>
+              <span className="when">{row.when}</span>
               <span className="prow-go" aria-hidden="true">
                 →
               </span>

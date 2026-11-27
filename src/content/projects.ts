@@ -314,6 +314,17 @@ export const projects: Project[] = [
               ko: "React 프론트엔드와 Java 백엔드를 분리한 구조로 개발해 배포까지 했고, 팀장으로 기획을 이끌면서 실시간 그룹 채팅을 완성했습니다.",
             },
           },
+          {
+            title: { en: "Tokens, requests and routes", ko: "토큰 재발급과 API 요청 정리" },
+            problem: {
+              en: "Expired access tokens interrupted requests, and a route-parameter error caused wrong API calls.",
+              ko: "만료된 액세스 토큰 때문에 요청이 끊기고, 라우트 파라미터 오류로 잘못된 API 호출이 발생했습니다.",
+            },
+            solution: {
+              en: "Implemented access-token reissue that retries the failed request, fixed the route-parameter error behind the wrong calls, and moved request data from query params to the request body.",
+              ko: "액세스 토큰을 재발급하고 실패한 요청을 다시 보내는 로직을 구현하고, 잘못된 호출의 원인이던 라우트 파라미터 오류를 고치고, 요청 데이터를 params에서 body로 옮겼습니다.",
+            },
+          },
         ],
         details: [
         ],
@@ -485,6 +496,67 @@ export const projects: Project[] = [
       ],
     },
     views: {
+      frontend: {
+        when: { en: "Sep – Nov 2026 · Web Engineer Intern", ko: "2026.09 – 2026.11 · 웹 엔지니어 인턴" },
+        summary: {
+          en: "BAEUGO, a short-form learning platform for working professionals. On the frontend I implemented role-based access control and route guards for 3 roles and integrated signed-URL video playback, and I took part in the DB schema and API design.",
+          ko: "(예비) 직장인 대상 숏폼 학습 플랫폼 BAEUGO(배우고). 프론트엔드에서 3가지 역할별 접근 제어와 라우트 가드를 구현하고 signed URL 영상 재생을 연동했으며, DB 스키마와 API 설계에 참여했습니다.",
+        },
+        highlights: [
+          { en: "Access control for **3 roles**", ko: "**3가지 역할** 접근 제어" },
+          { en: "Route guards", ko: "라우트 가드" },
+          { en: "**Signed URL** video playback", ko: "**signed URL** 영상 재생" },
+          { en: "Tables **37+ → 28**", ko: "테이블 **37개+ → 28개**" },
+        ],
+        cases: [
+          {
+            title: { en: "Different access for each role", ko: "역할마다 다른 접근 범위" },
+            problem: {
+              en: "Users in 3 roles needed to see different screens and features.",
+              ko: "3가지 역할의 사용자가 볼 수 있는 화면과 기능이 달라야 했습니다.",
+            },
+            solution: {
+              en: "Implemented role-based access control and route guards so each role only reaches its own screens.",
+              ko: "역할별 접근 제어와 라우트 가드를 구현해 각 역할이 자기 화면에만 들어갈 수 있게 했습니다.",
+            },
+            result: {
+              en: "Access is split across the 3 roles.",
+              ko: "3가지 역할별로 접근이 구분됩니다.",
+            },
+          },
+          {
+            title: { en: "Protected videos wouldn't play", ko: "재생되지 않는 보호 영상" },
+            problem: {
+              en: "Protected lecture videos failed with 401/403 errors.",
+              ko: "보호된 강의 영상이 401/403 오류로 재생되지 않았습니다.",
+            },
+            solution: {
+              en: "Found that video requests can't carry an auth header, then compared cookies, a token in the URL and signed URLs with the backend developer. Signed URLs are valid for only a few minutes and were the safest, and I did the frontend integration.",
+              ko: "영상 요청에는 인증 헤더를 붙일 수 없다는 원인을 찾고, 백엔드 담당자와 쿠키, 주소에 토큰 붙이기, signed URL을 비교했습니다. signed URL은 몇 분만 유효해 가장 안전했고, 프론트 연동은 제가 맡았습니다.",
+            },
+            result: {
+              en: "Protected videos play through signed URLs.",
+              ko: "signed URL 방식으로 보호 영상이 재생됩니다.",
+            },
+          },
+          {
+            title: { en: "A data model bigger than the scope", ko: "범위보다 커진 데이터 구조" },
+            problem: {
+              en: "The plan had more features than the timeline allowed, and the schema had grown with it.",
+              ko: "개발 기간에 비해 기획된 기능이 많았고, DB 스키마도 그만큼 커져 있었습니다.",
+            },
+            solution: {
+              en: "Took part in reviewing the schema against the trimmed scope: merged course_versions into courses with an EDITING status, folded the instructor certification table into the profile, and dropped created_at from two link tables.",
+              ko: "줄인 기능 범위에 맞춰 스키마 검토에 참여했습니다. course_versions를 courses로 합치고 수정 중에는 status를 EDITING으로 두게 했으며, 강사 인증 파일 테이블은 프로필로 합치고 연결 테이블 두 곳의 created_at을 뺐습니다.",
+            },
+            result: {
+              en: "Database cut from at least 37 tables to 28.",
+              ko: "DB 테이블 최소 37개 → 28개.",
+            },
+          },
+        ],
+        details: [],
+      },
       pm: {
         when: { en: "Sep – Nov 2026 · Web Engineer Intern", ko: "2026.09 – 2026.11 · 웹 엔지니어 인턴" },
         summary: {
@@ -621,6 +693,47 @@ export const projects: Project[] = [
       },
     },
     views: {
+      frontend: {
+        when: { en: "Apr – Jun 2026 · Capstone · Team lead, full-stack", ko: "2026.04 – 2026.06 · 캡스톤 · 팀장 · 풀스택" },
+        summary: {
+          en: "A travel app that leads people to regions facing population decline. Kakao Maps doesn't render directly in React Native, so I built the map as a React + Vite web app inside a WebView and connected it to the app with a postMessage bridge.",
+          ko: "소멸위기지역으로 여행을 유도하는 여행 앱. 카카오맵은 React Native에서 바로 렌더링되지 않아, 지도를 React + Vite 웹으로 만들어 WebView에 띄우고 postMessage 브리지로 앱과 연결했습니다.",
+        },
+        highlights: [
+          { en: "React Native + **WebView**", ko: "React Native + **WebView**" },
+          { en: "**postMessage** bridge", ko: "**postMessage** 브리지" },
+          { en: "Map in React + Vite", ko: "React + Vite 지도 웹" },
+          { en: "Team lead", ko: "팀장" },
+        ],
+        stack: "React Native · React · Vite · Kakao Maps · FastAPI",
+        links: [{ label: "GitHub", href: "https://github.com/CapstoneDesignAI/TRIPICK-Paper" }],
+        cases: [
+          {
+            title: { en: "Kakao Maps inside React Native", ko: "React Native 안의 카카오맵" },
+            problem: {
+              en: "Kakao Maps needs app registration and approval, and it doesn't render directly in React Native. Left late, either could have blocked the schedule.",
+              ko: "카카오맵은 앱 등록과 승인을 받아야 하고, React Native에서 바로 렌더링되지도 않습니다. 늦게 알았다면 일정을 막을 수 있는 문제였습니다.",
+            },
+            solution: {
+              en: "Registered the app early, then built the map as a React + Vite web app shown in a WebView and connected it to the app through a postMessage bridge.",
+              ko: "앱 등록을 일찍 진행하고, 지도를 React + Vite 웹으로 만들어 WebView에 띄운 뒤 postMessage 브리지로 앱과 연결했습니다.",
+            },
+            result: {
+              en: "The map, routes and place search work inside the app without waiting on a native SDK.",
+              ko: "네이티브 SDK를 기다리지 않고 앱 안에서 지도, 동선, 장소 검색이 동작합니다.",
+            },
+          },
+        ],
+        details: [
+          {
+            label: ROLE,
+            body: {
+              en: "Built features across the React Native front end and the FastAPI back end, and connected the Kakao Maps web view to the app over postMessage. As team lead I also ran the schedule and integrated everyone's work into the finished service.",
+              ko: "프론트 React Native와 백엔드 FastAPI에 걸쳐 기능을 개발하고, 카카오맵 웹뷰를 postMessage로 앱과 연결했습니다. 팀장으로 일정을 관리하고 팀원들의 작업을 통합해 서비스를 완성했습니다.",
+            },
+          },
+        ],
+      },
       pm: {
         when: { en: "Apr – Jun 2026 · Capstone · Team lead, planning, full-stack", ko: "2026.04 – 2026.06 · 캡스톤 · 팀장 · 기획 · 풀스택" },
         summary: {
@@ -719,7 +832,7 @@ export const projects: Project[] = [
     },
     views: {
       pm: {
-        when: { en: "Team project · Planning & UI/UX", ko: "팀 프로젝트 · 기획 · UI/UX" },
+        when: { en: "Mar 2026 – Present · Team project · Planning & UI/UX", ko: "2026.03 – 현재 · 팀 프로젝트 · 기획 · UI/UX" },
         summary: {
           en: "A voice-command app that guides older adults through their smartphone. We planned it as a team; my part was turning the plan into a user flow and UI/UX that people unfamiliar with phones can follow.",
           ko: "디지털이 낯선 시니어가 음성 명령으로 스마트폰 사용을 안내받는 앱. 기획은 팀원들과 함께 했고, 저는 이를 시니어도 따라갈 수 있는 사용 흐름과 UI/UX로 구체화했습니다.",
@@ -754,11 +867,6 @@ export const projects: Project[] = [
               ko: "\"정신없다\"를 노안, 대비 감도 저하, 색각이상, 손 떨림 같은 사용자 특성으로 쪼개고 각각 기준을 정했습니다. 대비 4.5:1 이상, 본문 16sp 이상, 주요 버튼 60dp. 색 후보 세 가지를 대비 수치로 비교해(블루 6.4:1, 딥 틸 5.1:1) 시그니처 블루 하나로 정리했습니다.",
             },
           },
-          {
-            label: { en: "Period", ko: "기간" },
-            tbd: true,
-            body: { en: "To be added.", ko: "추가 예정." },
-          },
         ],
       },
     },
@@ -767,8 +875,8 @@ export const projects: Project[] = [
 
 /** Which projects each version shows, in order. */
 export const projectOrder: Record<Role, string[]> = {
-  frontend: ["vsgg", "augu", "planu", "fatepet"],
-  pm: ["baeugo", "uni-pass", "planu", "tripick", "augu", "ttokttok", "vsgg"],
+  frontend: ["vsgg", "baeugo", "tripick", "planu", "fatepet", "augu"],
+  pm: ["augu", "baeugo", "planu", "tripick", "uni-pass", "ttokttok", "vsgg"],
 };
 
 /**
@@ -776,8 +884,8 @@ export const projectOrder: Record<Role, string[]> = {
  * Leave a version's list empty to show everything without a toggle.
  */
 export const featured: Record<Role, string[]> = {
-  frontend: [],
-  pm: ["baeugo", "uni-pass", "planu", "tripick"],
+  frontend: ["vsgg", "baeugo", "tripick", "planu"],
+  pm: ["augu", "baeugo", "planu", "tripick"],
 };
 
 /** Projects for the full list: newest start first, unknown dates last, ties keep the curated order. */
