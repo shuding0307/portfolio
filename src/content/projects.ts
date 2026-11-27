@@ -30,6 +30,8 @@ export type ProjectView = {
   stack?: string;
   /** Extra links shown under the card, e.g. repo or design files. */
   links?: { label: Text; href: string }[];
+  /** Slides from a presentation, with an optional link to the full deck. */
+  deck?: { title: Text; slides: { src: string; alt: Text }[]; pdf?: string };
   /** Problem → solution → result stories. A project can have several. */
   cases?: Case[];
   details: Detail[];
@@ -42,6 +44,8 @@ export type Project = {
   /** pink = team project, navy = solo or company */
   tone: "pink" | "navy";
   live?: string;
+  /** Public GitHub repo, shown as a GitHub button on the project page when the view has no GitHub link. */
+  repo?: string;
   /** Company logo in /public, shown next to the project name. */
   logo?: { src: string; alt: string; width: number; height: number };
   /** When the project started, "YYYY-MM". Used to sort the full list newest first. Omit if unknown. */
@@ -58,6 +62,8 @@ const ROLE: Text = { en: "My role", ko: "내 역할" };
 export const projects: Project[] = [
   {
     id: "vsgg",
+    repo: "https://github.com/shuding0307/VSGG-FE",
+    logo: { src: "/logos/vsgg.png", alt: "VSGG", width: 200, height: 200 },
     start: "2024-06",
     name: "VSGG",
     tone: "pink",
@@ -87,7 +93,7 @@ export const projects: Project[] = [
       frontend: {
         when: { en: "Jun 2024 – Oct 2026 · Frontend Engineer", ko: "2024.06 – 2026.10 · 프론트엔드" },
         summary: {
-          en: "LoL game-play clip voting community. Improved mobile performance through SSR with React Query hydration, code splitting and dependency cleanup, and maintained the live product for 2+ years through reviewed PRs.",
+          en: "LoL game-play clip voting community. Improved mobile performance through SSR with TanStack Query hydration, code splitting and dependency cleanup, and maintained the live product for 2+ years through reviewed PRs.",
           ko: "롤(LoL) 플레이 영상 판정 투표 커뮤니티. React Query hydration을 활용한 SSR, 코드 스플리팅, 의존성 정리로 모바일 성능을 개선했고, 리뷰를 거친 PR로 2년 넘게 라이브 서비스를 운영했습니다.",
         },
         highlights: [
@@ -105,7 +111,7 @@ export const projects: Project[] = [
               ko: "모바일 홈 화면 로딩이 느렸습니다. LCP 4.14초, First Load JS 206 kB였습니다.",
             },
             solution: {
-              en: "Prefetched data on the server with React Query hydration, split mobile and desktop code, and removed unused libraries.",
+              en: "Prefetched data on the server with TanStack Query hydration, split mobile and desktop code, and removed unused libraries.",
               ko: "React Query hydration으로 서버에서 데이터를 미리 불러오고, 모바일·데스크톱 코드를 나누고, 쓰지 않는 라이브러리를 정리했습니다.",
             },
             result: {
@@ -118,6 +124,7 @@ export const projects: Project[] = [
         ],
       },
       pm: {
+        stack: "Next.js · TypeScript · React Query · Zustand · Tailwind CSS",
         wide: true,
         when: { en: "Jun 2024 – Oct 2026 · Frontend", ko: "2024.06 – 2026.10 · 프론트엔드" },
         summary: {
@@ -133,7 +140,7 @@ export const projects: Project[] = [
               ko: "모바일 페이지가 느렸습니다. Lighthouse 82점, LCP 4.14초, 첫 로드 JS 206 kB였습니다.",
             },
             solution: {
-              en: "Applied SSR with React Query hydration, code splitting and dependency cleanup, and shipped through reviewed PRs.",
+              en: "Applied SSR with TanStack Query hydration, code splitting and dependency cleanup, and shipped through reviewed PRs.",
               ko: "React Query hydration을 활용한 SSR, 코드 스플리팅, 의존성 정리를 적용하고 PR 리뷰를 거쳐 반영했습니다.",
             },
             result: {
@@ -143,12 +150,21 @@ export const projects: Project[] = [
           },
         ],
         details: [
+          {
+            label: { en: "Tech notes", ko: "기술 메모" },
+            body: {
+              en: "SSR with React Query hydration, mobile/desktop code splitting and dependency cleanup took first-load JS from 206 kB to 116 kB. Built voting components, result graphs and new vote types through reviewed PRs.",
+              ko: "React Query hydration을 활용한 SSR, 모바일·데스크톱 코드 스플리팅, 의존성 정리로 첫 로드 JS를 206 kB에서 116 kB로 줄였습니다. 투표 컴포넌트, 결과 그래프, 새 투표 유형을 PR 리뷰를 거쳐 만들었습니다.",
+            },
+          },
         ],
       },
     },
   },
   {
     id: "augu",
+    repo: "https://github.com/shuding0307/Augu-public",
+    logo: { src: "/logos/augu.svg", alt: "Augu", width: 84, height: 88 },
     start: "2026-09",
     name: "Augu",
     tone: "navy",
@@ -159,24 +175,24 @@ export const projects: Project[] = [
         ko: "크리에이터 경제는 2023년 약 2,500억 달러에서 2027년 4,800억 달러로 커질 전망입니다(Goldman Sachs). 그런데 인스타그램 인사이트는 해석 없이 지표만 보여주고, SNS 관리 SaaS는 에이전시용 가격이고, 범용 AI 챗봇은 내 계정 데이터에 근거하지 않고, 컨설팅은 비싸고 게시 후까지 따라와 주지 않습니다.",
       },
       pain: {
-        en: "Beginner creators can't find their strengths and point of difference, and can't turn how a post performed into what to do next. Reels full of growth tips and consulting requests showed how many people wanted this.",
-        ko: "초보 크리에이터는 자신의 강점과 차별점을 찾기 어렵고, 콘텐츠 성과를 다음 전략으로 잇지 못합니다. 계정 성장 팁 릴스와 컨설팅 요청이 끊이지 않는 데서 이 수요를 확인했습니다.",
+        en: "Beginner creators can't find their strengths and point of difference, and can't turn how a post performed into what to do next. Reels full of growth tips and consulting requests showed how common this struggle is.",
+        ko: "초보 크리에이터는 자신의 강점과 차별점을 찾기 어렵고, 콘텐츠 성과를 다음 전략으로 잇지 못합니다. 계정 성장 팁 릴스와 컨설팅 요청이 끊이지 않는 데서 이런 고민이 흔하다는 걸 봤습니다.",
       },
     },
     outcome: {
       wins: [
         { en: "394 visitors in under 4 weeks after a solo launch", ko: "혼자 출시해 4주 안에 방문자 394명" },
         { en: "Excellence Award for the business plan, KNU AI·SW Startup Challenge Camp 2026", ko: "2026 강원대 AI·SW 창업도전캠프 사업계획서 발표 우수상" },
-        { en: "Prompts improved through 9 versions; redesigned MVP now recruiting testers", ko: "프롬프트 9차 개선, 다시 설계한 MVP로 테스터 모집 중" },
+        { en: "Pivoted to public-post analysis to get around data access limits, and saw early user interest", ko: "데이터 접근 제약을 공개 게시물 분석으로 우회해 초기 사용자 관심 확인" },
       ],
       miss: {
         what: {
-          en: "Recruiting creators to test the product was harder than building it.",
-          ko: "서비스를 테스트할 크리에이터를 모으는 일이 만드는 일보다 어려웠습니다.",
+          en: "Lowering the barrier brought users in, but weakened personalization, the core value. The redesigned version, built around brand guides, has few users so far and is on hold.",
+          ko: "진입 장벽을 낮추자 사용자는 늘었지만 핵심 가치였던 개인화가 약해졌습니다. 브랜드 가이드 중심으로 다시 설계한 버전은 아직 사용자가 적어 현재 보류 중입니다.",
         },
         next: {
-          en: "Plan from the start how to reach the people who need it and turn that into real use, not only how to build it.",
-          ko: "좋은 서비스를 만드는 것에서 끝내지 않고, 필요한 사용자에게 알리고 실제 사용으로 잇는 방법까지 처음부터 계획하겠습니다.",
+          en: "I'd split it from the start into a light try-it-out stage and a connect-your-account stage for deeper use, so checking interest and delivering personalization move together.",
+          ko: "처음부터 '가볍게 써 보는 단계'와 '계정을 연결해 깊게 쓰는 단계'를 나눠, 사용자 관심 확인과 개인화를 같이 가져가겠습니다.",
         },
       },
     },
@@ -217,10 +233,20 @@ export const projects: Project[] = [
         ],
       },
       pm: {
-        when: { en: "Sep 2026 – Present · Solo: research, planning, build", ko: "2026.09 – 현재 · 1인 조사·기획·개발" },
+        stack: "Next.js · TypeScript · OpenAI & Gemini APIs · Apify · Vercel",
+        deck: {
+          title: { en: "Business plan pitch · KNU AI·SW Startup Challenge Camp 2026", ko: "사업계획서 발표 · 2026 강원대 AI·SW 창업도전캠프" },
+          pdf: "/projects/augu/augu-pitch-deck.pdf",
+          slides: [
+            { src: "/projects/augu/persona.jpg", alt: { en: "Persona and problem: a food creator with 2,500 followers asking what makes her content stand out", ko: "페르소나와 문제상황: 팔로워 2500명 맛집 크리에이터의 세 가지 고민" } },
+            { src: "/projects/augu/features.jpg", alt: { en: "Augu's five features: account diagnosis, brand guide, Reels analysis, AI content planning, weekly analysis", ko: "AUGU의 5가지 주요 기능: 계정 진단, 브랜드 가이드, 릴스 분석, AI 콘텐츠 기획, 주간 분석" } },
+            { src: "/projects/augu/difference.jpg", alt: { en: "How Augu differs from existing tools: a growth strategy fitted to your account", ko: "AUGU의 차별점: 기존 서비스와 달리 내 계정에 맞는 성장 전략" } },
+          ],
+        },
+        when: { en: "Sep 2026 – Present (on hold) · Solo: research, planning, build", ko: "2026.09 – 현재 (보류 중) · 1인 조사·기획·개발" },
         summary: {
-          en: "Beginner creators struggle to find what sets them apart and to turn a post's results into their next move. I found the demand in the stream of growth-tips Reels and consulting requests, sized the market, mapped where existing tools stop, and launched solo. When the AI answers felt thin, I went back and redesigned the target, problem and features.",
-          ko: "초보 크리에이터는 자신의 강점과 차별점을 찾기 어렵고, 콘텐츠 성과를 다음 전략으로 잇기 어렵습니다. 계정 성장 팁 릴스와 컨설팅 요청이 꾸준히 이어지는 데서 수요를 발견하고, 시장 규모와 기존 도구의 한계를 조사한 뒤 혼자 출시했습니다. AI 응답이 허술하다고 느낀 뒤에는 타겟, 문제 정의, 기능을 다시 설계했습니다.",
+          en: "An AI personal-branding service for beginner creators. Without a business registration, Instagram data was only open to registered testers, so I pivoted to analysing public posts from a handle and saw early user interest with 394 visitors in 4 weeks. Users then said it wasn't personal enough, so I went back to the original plan of brand guides and checking an account against them. The redesigned version is on hold for now.",
+          ko: "초보 크리에이터를 위한 AI 퍼스널 브랜딩 서비스. 사업자 등록 없이는 인스타 데이터를 테스터로 등록된 계정만 쓸 수 있어, 아이디만 넣으면 공개 게시물로 분석하도록 방향을 바꿔 4주 만에 방문자 394명으로 초기 사용자 관심을 확인했습니다. 이후 개인화가 부족하다는 피드백을 받고, 초기 기획이던 브랜드 가이드와 가이드 기반 계정 점검으로 다시 설계했습니다. 재설계 버전은 현재 보류 중입니다.",
         },
         highlights: [
           { en: "**394** visitors / 4 wks", ko: "4주 방문자 **394**명" },
@@ -229,22 +255,44 @@ export const projects: Project[] = [
         ],
         cases: [
           {
-            title: { en: "A hypothesis that was only half right", ko: "절반만 맞은 가설" },
+            title: { en: "No Instagram data without a business registration", ko: "사업자 등록 없이는 쓸 수 없는 인스타 데이터" },
             problem: {
-              en: "I bet that analysis grounded in a creator's own account data would beat general AI. But the first answers were thin, and users said the results weren't personal enough.",
-              ko: "범용 AI와 달리 내 계정 데이터에 근거한 분석이면 초보 크리에이터가 쓸 이유가 생긴다고 봤습니다. 하지만 첫 AI 응답은 허술했고, 사용자들은 개인화가 부족하다고 했습니다.",
+              en: "Without a business registration, Instagram data was only available to accounts registered as testers, and that was too high a barrier for new users.",
+              ko: "사업자 등록이 없어 인스타그램 데이터는 테스터로 등록한 계정만 가져올 수 있었고, 이 방식은 새 사용자에게 진입 장벽이 너무 높았습니다.",
             },
             solution: {
-              en: "Went back to the problem definition and redesigned the target, problem and features. Iterated the prompts through 9 versions so the analysis reflects each user's captions and speaking style, which also improved output quality and cut API cost.",
-              ko: "기능을 더 붙이기보다 문제 정의로 돌아가 타겟, 문제, 기능을 다시 설계했습니다. 사용자의 캡션과 영상 말투를 반영하도록 프롬프트를 9차례 개선해 결과 품질을 높이고 API 비용도 줄였습니다.",
+              en: "Changed the plan so that entering a public account handle is enough: the service pulls public posts and analyses them without Instagram Insights.",
+              ko: "공개 계정 아이디만 넣으면 공개 게시물을 가져와 인스타 인사이트 없이 분석하도록 기획을 바꿨습니다.",
             },
             result: {
-              en: "The redesigned MVP is built and recruiting testers.",
-              ko: "다시 설계한 MVP를 완성해 테스터를 모집하고 있습니다.",
+              en: "394 visitors in 4 weeks: early user interest confirmed.",
+              ko: "4주 만에 방문자 394명으로 초기 사용자 관심을 확인했습니다.",
+            },
+          },
+          {
+            title: { en: "\"Not personal enough\"", ko: "\"개인화가 부족하다\"" },
+            problem: {
+              en: "The users who came in said the analysis wasn't personal enough.",
+              ko: "들어온 사용자들에게서 개인화가 부족하다는 피드백을 받았습니다.",
+            },
+            solution: {
+              en: "Recognised the tradeoff: without Insights, deep personalization is hard. Redesigned around the original plan: generate a brand guide, then check whether the account is run according to it.",
+              ko: "인사이트 없이는 깊은 개인화가 어렵다는 트레이드오프를 확인하고, 초기 기획이던 브랜드 가이드 생성과 가이드에 맞게 계정이 관리되고 있는지 점검하는 서비스로 다시 설계했습니다.",
+            },
+            result: {
+              en: "The redesigned version has few users so far and is on hold.",
+              ko: "재설계 버전은 아직 사용자가 적어 현재 보류 중입니다.",
             },
           },
         ],
         details: [
+          {
+            label: { en: "Tech notes", ko: "기술 메모" },
+            body: {
+              en: "Built with Next.js and TypeScript on the OpenAI and Gemini APIs, collecting public posts with Apify. Iterated the prompts through 9 versions to improve output quality and cut API cost.",
+              ko: "Next.js와 TypeScript로 만들고 OpenAI·Gemini API를 썼으며, 공개 게시물은 Apify로 수집했습니다. 프롬프트를 9차례 개선해 결과 품질을 높이고 API 비용을 줄였습니다.",
+            },
+          },
           {
             label: { en: "User flow", ko: "사용자 흐름" },
             body: {
@@ -258,6 +306,8 @@ export const projects: Project[] = [
   },
   {
     id: "planu",
+    repo: "https://github.com/Plan-You/PlanU-FE",
+    logo: { src: "/logos/planu.png", alt: "PlanU", width: 192, height: 240 },
     start: "2024-11",
     name: "PlanU",
     tone: "pink",
@@ -278,8 +328,8 @@ export const projects: Project[] = [
         { en: "Led a team of 6 to launch in 10 months, with 3 QA rounds over 13 scenarios", ko: "6인 팀을 이끌어 10개월 만에 출시, 13개 시나리오 3차 QA" },
       ],
       lesson: {
-        en: "Agreeing on API specs and data structures with the backend matters as much as the features, and building a product is a different problem from launching it to a market.",
-        ko: "기능이 맞물리는 서비스에서는 백엔드와 API 명세·데이터 구조를 맞추는 협업이 기능만큼 중요하고, 제품을 만드는 것과 시장에 내놓는 것은 다른 문제라는 걸 배웠습니다.",
+        en: "I moved from just building features to finding what users struggle with and designing the service structure and experience around it. Agreeing on API specs and data structures with the backend matters as much as the features, and building a product is a different problem from launching it to a market.",
+        ko: "기능을 구현하는 데서 나아가 사용자의 불편함을 발견하고, 이를 해결하기 위한 서비스 구조와 사용자 경험을 설계하는 과정을 경험했습니다. 기능이 맞물리는 서비스에서는 백엔드와 API 명세·데이터 구조를 맞추는 협업이 기능만큼 중요하고, 아이디어를 제품으로 만드는 것과 시장에 내놓는 것은 다른 문제라는 걸 배웠습니다.",
       },
     },
     views: {
@@ -289,7 +339,7 @@ export const projects: Project[] = [
           ko: "2024.11 – 2025.06 · 사이드 프로젝트 · 팀장 · 프론트엔드",
         },
         summary: {
-          en: "A group scheduling app that takes friends and teams from creating a group to meeting up: a monthly shared calendar, group chat and live location on the day. I led planning and built the frontend with React, TypeScript, React Query and Zustand, including real-time chat over STOMP and multi-step schedule forms.",
+          en: "A group scheduling app that takes friends and teams from creating a group to meeting up: a monthly shared calendar, group chat and live location on the day. I led planning and built the frontend with React, TypeScript, TanStack Query and Zustand, including real-time chat over STOMP and multi-step schedule forms.",
           ko: "모임 생성부터 약속 당일 만남까지 이어지는 그룹 일정 조율 앱. 월 단위 공유 캘린더, 모임 채팅, 약속 당일 위치 공유를 갖췄습니다. 기획을 리드하고 React, TypeScript, React Query, Zustand로 프론트엔드를 개발했으며, STOMP 실시간 채팅과 여러 단계의 일정 폼을 구현했습니다.",
         },
         highlights: [
@@ -308,7 +358,7 @@ export const projects: Project[] = [
               ko: "단체 채팅방에서 각자 일정을 공유하면 메시지가 쌓일수록 비교하기 어렵고, 여러 사람의 일정을 한눈에 보기 어려웠습니다.",
             },
             solution: {
-              en: "Built group chat over STOMP and SockJS with date-grouped messages, read receipts, live unread counts and image sending, plus multi-step schedule forms with Zustand. Server data goes through React Query, and components are styled with SCSS Modules.",
+              en: "Built group chat over STOMP and SockJS with date-grouped messages, read receipts, live unread counts and image sending, plus multi-step schedule forms with Zustand. Server data goes through TanStack Query, and components are styled with SCSS Modules.",
               ko: "STOMP·SockJS로 날짜별 메시지 묶음, 읽음 처리, 실시간 안 읽은 사람 수, 이미지 전송을 갖춘 그룹 채팅을 만들고, Zustand로 여러 단계의 일정 폼을 구현했습니다. 서버 데이터는 React Query로 관리하고, 컴포넌트는 SCSS Module로 스타일링했습니다.",
             },
             result: {
@@ -327,11 +377,41 @@ export const projects: Project[] = [
               ko: "액세스 토큰을 재발급하고 실패한 요청을 다시 보내는 로직을 구현하고, 잘못된 호출의 원인이던 라우트 파라미터 오류를 고치고, 요청 데이터를 params에서 body로 옮겼습니다.",
             },
           },
+          {
+            title: { en: "Rendering bugs in chat and schedules", ko: "채팅·일정 화면의 렌더링 버그" },
+            problem: {
+              en: "The creator's name was added again and again in the member box, and entering a chat room showed empty speech bubbles.",
+              ko: "일정의 참석자 박스에 생성자 이름이 중복으로 쌓이고, 채팅방에 들어가면 빈 말풍선이 보였습니다.",
+            },
+            solution: {
+              en: "The member box's effect re-ran on every member-list change, so I made it run once on mount and hid the attendee box for personal schedules. For chat, I rendered by message type: text and images as bubbles, join and leave events as a short notice, and nothing for the other types.",
+              ko: "참석자 박스의 effect가 멤버 목록이 바뀔 때마다 다시 실행되던 게 원인이라 처음 한 번만 실행되게 바꾸고, 개인 일정에서는 참석자 박스를 숨겼습니다. 채팅은 메시지 타입별로 렌더링을 나눠 텍스트·이미지는 말풍선, 입장·퇴장은 \"OO님이 입장/퇴장했습니다\" 안내 문구로 보여주고, 나머지 타입은 그리지 않게 했습니다.",
+            },
+            result: {
+              en: "No more duplicated names or empty bubbles.",
+              ko: "이름 중복과 빈 말풍선이 사라졌습니다.",
+            },
+          },
         ],
         details: [
+          {
+            label: ROLE,
+            body: {
+              en: "Built the frontend with React and TypeScript: server data and API integration with React Query, global state with Zustand, components styled with SCSS Modules, and collaboration through GitHub. As team lead I also defined the features from the user's side and designed the user flow and wireframes.",
+              ko: "React와 TypeScript로 프론트엔드를 개발했습니다. React Query로 서버 데이터와 API 연동을, Zustand로 전역 상태를 관리하고, SCSS Module로 컴포넌트를 스타일링했으며, GitHub로 협업했습니다. 팀장으로서 사용자 관점의 기능 정의와 사용자 흐름·와이어프레임 설계도 맡았습니다.",
+            },
+          },
+          {
+            label: { en: "Architecture", ko: "구조" },
+            body: {
+              en: "Separate frontend (React, TypeScript, React Query, Zustand) and Java backend, built and deployed. Agreeing on API specs and data structures with the backend was as much of the work as the features.",
+              ko: "프론트엔드(React, TypeScript, React Query, Zustand)와 Java 백엔드를 분리한 구조로 개발해 배포했습니다. 기능이 맞물리는 만큼 백엔드와 API 명세·데이터 구조를 맞추는 일이 기능 구현만큼 중요했습니다.",
+            },
+          },
         ],
       },
       pm: {
+        stack: "React · TypeScript · React Query · Zustand · STOMP · SCSS Modules",
         when: {
           en: "Nov 2024 – Jun 2025 · Side project · Lead of 6 · Planning, frontend",
           ko: "2024.11 – 2025.06 · 사이드 프로젝트 · 6인 팀 리드 · 기획 · 프론트엔드",
@@ -391,6 +471,13 @@ export const projects: Project[] = [
         ],
         details: [
           {
+            label: { en: "Tech notes", ko: "기술 메모" },
+            body: {
+              en: "Real-time group chat over STOMP and SockJS with date-grouped messages, read receipts, live unread counts and image sending, plus multi-step schedule forms with Zustand.",
+              ko: "STOMP·SockJS로 날짜별 메시지 묶음, 읽음 처리, 실시간 안 읽은 사람 수, 이미지 전송을 갖춘 그룹 채팅을 만들고, Zustand로 여러 단계의 일정 폼을 구현했습니다.",
+            },
+          },
+          {
             label: { en: "Features", ko: "주요 기능" },
             body: {
               en: "Shared calendar to see everyone's availability by month · Groups for plans or team projects, with invites · Group chat to discuss details · Live location sharing on the day.",
@@ -407,8 +494,8 @@ export const projects: Project[] = [
           {
             label: ROLE,
             body: {
-              en: "Defined the features from the user\'s side, designed the user flow, wireframes and flowchart, wrote the requirements, and split the work across the team.",
-              ko: "사용자 관점에서 기능을 정의하고, 사용자 흐름·와이어프레임·플로우차트와 요구사항을 만들고, 팀에 업무를 나눴습니다.",
+              en: "Defined the features from the user\'s side, designed the user flow, wireframes and flowchart, wrote the requirements, and split the work across the team. Built the frontend with React and TypeScript: server data and API integration with React Query, global state with Zustand, components styled with SCSS Modules, and collaboration through GitHub.",
+              ko: "사용자 관점에서 기능을 정의하고, 사용자 흐름·와이어프레임·플로우차트와 요구사항을 만들고, 팀에 업무를 나눴습니다. 개발에서는 React와 TypeScript로 프론트엔드를 만들고, React Query로 서버 데이터와 API 연동을, Zustand로 전역 상태를 관리했으며, SCSS Module로 컴포넌트를 스타일링하고 GitHub로 협업했습니다.",
             },
           },
         ],
@@ -417,6 +504,8 @@ export const projects: Project[] = [
   },
   {
     id: "fatepet",
+    repo: "https://github.com/shuding0307/fatepet-fe",
+    logo: { src: "/logos/fatepet.svg", alt: "FatePet", width: 162, height: 61 },
     start: "2025-04",
     name: "FatePet",
     tone: "pink",
@@ -479,7 +568,7 @@ export const projects: Project[] = [
     id: "baeugo",
     logo: { src: "/logos/douzone.png", alt: "Douzone Bizon", width: 143, height: 21 },
     start: "2026-09",
-    name: { en: "Douzone Bizon", ko: "더존비즈온" },
+    name: "BAEUGO",
     tone: "navy",
     background: {
       business: {
@@ -558,9 +647,11 @@ export const projects: Project[] = [
             },
           },
         ],
-        details: [],
+        details: [
+        ],
       },
       pm: {
+        stack: "Next.js · TypeScript · Tailwind CSS · Zustand",
         when: { en: "Sep – Nov 2026 · Web Engineer Intern", ko: "2026.09 – 2026.11 · 웹 엔지니어 인턴" },
         summary: {
           en: "BAEUGO, a short-form learning platform for working professionals. The plan had far more features than the timeline allowed, so I split them into three tiers and cut the database to match. With a clear split of roles and AI-assisted development, we finished both the must-have and the differentiating features by the deadline.",
@@ -604,12 +695,21 @@ export const projects: Project[] = [
             },
           },
         ],
-        details: [],
+        details: [
+          {
+            label: { en: "Tech notes", ko: "기술 메모" },
+            body: {
+              en: "Built role-based access control and route guards for 3 user roles, and the signed-URL integration for protected video playback.",
+              ko: "세 가지 사용자 역할의 접근 제어와 라우트 가드를 구현하고, 보호된 영상 재생에 signed URL을 연동했습니다.",
+            },
+          },
+        ],
       },
     },
   },
   {
     id: "uni-pass",
+    repo: "https://github.com/shuding0307/uni-pass",
     start: "2026-03",
     name: "uni-pass",
     tone: "pink",
@@ -665,6 +765,7 @@ export const projects: Project[] = [
   },
   {
     id: "tripick",
+    repo: "https://github.com/CapstoneDesignAI/TRIPICK-Paper",
     start: "2026-04",
     name: "Tripick",
     tone: "navy",
@@ -738,6 +839,7 @@ export const projects: Project[] = [
         ],
       },
       pm: {
+        stack: "React Native · React · Vite · Kakao Maps · FastAPI",
         when: { en: "Apr – Jun 2026 · Capstone · Team lead, planning, full-stack", ko: "2026.04 – 2026.06 · 캡스톤 · 팀장 · 기획 · 풀스택" },
         summary: {
           en: "A travel app that leads people to regions facing population decline. Tourism can bring visitors and spending to these regions, but little-known places lack travel information and transport guidance. A survey of 91 travelers in their 20s and 30s confirmed it: 81.3% named a lack of local information as a main pain point.",
@@ -794,6 +896,13 @@ export const projects: Project[] = [
           },
         ],
         details: [
+          {
+            label: { en: "Tech notes", ko: "기술 메모" },
+            body: {
+              en: "Built Kakao Maps as a React + Vite web view with lazy SDK loading, bridged to React Native through postMessage, and wrote FastAPI APIs for Kakao OAuth, places and bookmarks, tested with pytest.",
+              ko: "카카오맵을 React + Vite 웹뷰로 만들어 SDK를 지연 로딩하고 postMessage로 React Native와 연결했으며, 카카오 OAuth·장소·북마크 FastAPI API를 만들고 pytest로 검증했습니다.",
+            },
+          },
           {
             label: { en: "Features", ko: "핵심 기능" },
             body: {

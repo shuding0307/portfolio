@@ -8,7 +8,7 @@ import type { Lang } from "@/lib/i18n";
 export function StrengthVisual({ kind, lang }: { kind: StrengthVisualKind; lang: Lang }) {
   const ko = lang === "ko";
   return (
-    <div className={`viz viz-${kind}`} aria-hidden="true">
+    <div className={`viz viz-${kind === "augu" ? "flow" : kind}`} aria-hidden="true">
       {kind === "vitals" && (
         <>
           <div className="viz-card gauge">
@@ -83,22 +83,21 @@ export function StrengthVisual({ kind, lang }: { kind: StrengthVisualKind; lang:
         </div>
       )}
 
-      {kind === "survey" && (
-        <div className="viz-card survey">
-          <span className="cap-sm">{ko ? "Tripick 설문 · 91명" : "Tripick survey · 91 people"}</span>
-          <div className="hbar">
-            <span>{ko ? "지역 정보 부족" : "Lack of local info"}</span>
-            <span className="track">
-              <i style={{ width: "81.3%" }} />
+      {kind === "augu" && (
+        <div className="viz-card flow aligned">
+          <div className="lane">
+            <span className="node">{ko ? "공개 계정 분석" : "Public-account analysis"}</span>
+            <span className="link">
+              <small>{ko ? "394명 · 4주" : "394 users · 4 wks"}</small>→
             </span>
-            <b>81.3%</b>
+            <span className="node">{ko ? "사용자 피드백" : "User feedback"}</span>
           </div>
-          <div className="hbar navy">
-            <span>{ko ? "서비스에 긍정" : "Positive on service"}</span>
-            <span className="track">
-              <i style={{ width: "78%" }} />
+          <div className="lane">
+            <span className="node">{ko ? "개인화 부족" : "Not personal enough"}</span>
+            <span className="link">
+              <small>{ko ? "재설계" : "Redesign"}</small>→
             </span>
-            <b>78%</b>
+            <span className="node pink">{ko ? "브랜드 가이드 · 점검" : "Brand guide · check"}</span>
           </div>
         </div>
       )}
@@ -108,7 +107,7 @@ export function StrengthVisual({ kind, lang }: { kind: StrengthVisualKind; lang:
           <div className="viz-stack tiers">
             <span className="tier on">✓ {ko ? "필수" : "Must-have"}</span>
             <span className="tier on pink">✓ {ko ? "핵심 차별화" : "Differentiator"}</span>
-            <span className="tier later">{ko ? "고도화 · 기획서에만" : "Later · plan only"}</span>
+            <span className="tier later">{ko ? "고도화" : "Later"}</span>
           </div>
           <div className="viz-card tables">
             <span className="cap-sm">DB tables</span>
@@ -133,7 +132,6 @@ export function StrengthVisual({ kind, lang }: { kind: StrengthVisualKind; lang:
             <em>3</em>
             {ko ? "해결안 → 백엔드" : "options → backend"}
           </span>
-          <span className="stamp">A+</span>
         </div>
       )}
     </div>

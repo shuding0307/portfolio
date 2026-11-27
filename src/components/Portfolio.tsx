@@ -4,7 +4,6 @@ import {
   path,
   profile,
   roles,
-  tagColors,
   teaching,
   ui,
 } from "@/content/site";
@@ -19,14 +18,13 @@ import {
 import { ProjectList } from "./ProjectList";
 import { Rich } from "./Rich";
 import { StrengthVisual } from "./StrengthVisual";
-import { TechIcons } from "./TechIcons";
+import { TechIcons, TechLogo } from "./TechIcons";
 import { SectionDots } from "./SectionDots";
 import { SiteFooter } from "./SiteFooter";
 import { SiteNav } from "./SiteNav";
 
-function tagColor(item: Text): string {
-  const key = typeof item === "string" ? item : item.en;
-  return tagColors[key] ?? "#1d2756";
+function logoKey(item: Text): string {
+  return typeof item === "string" ? item : item.en;
 }
 
 export function Portfolio({ role, lang }: { role: Role; lang: Lang }) {
@@ -81,15 +79,20 @@ export function Portfolio({ role, lang }: { role: Role; lang: Lang }) {
             <div className="wrap">
               <h2 className="sec-title">
                 <b>{tx(ui.strengths)}</b>
-                <small>{tx(copy.strengthsSub)}</small>
+                {copy.strengthsSub && <small>{tx(copy.strengthsSub)}</small>}
               </h2>
               <div className="caps">
                 {copy.strengths.map((cap, i) => (
                   <article className="cap" key={i}>
                     {cap.visual && <StrengthVisual kind={cap.visual} lang={lang} />}
-                    <div className="cap-big">{tx(cap.big)}</div>
                     <h3>{tx(cap.title)}</h3>
-                    <p>{tx(cap.body)}</p>
+                    <div className="cap-body">
+                      {tx(cap.body)
+                        .split("\n\n")
+                        .map((para, j) => (
+                          <p key={j}>{para}</p>
+                        ))}
+                    </div>
                     {cap.projects && <div className="cap-proj">{tx(cap.projects)}</div>}
                   </article>
                 ))}
@@ -110,11 +113,8 @@ export function Portfolio({ role, lang }: { role: Role; lang: Lang }) {
                       <dt>{tx(row.group)}</dt>
                       <dd>
                         {row.items.map((item, j) => (
-                          <span
-                            className="t"
-                            key={j}
-                            style={{ background: tagColor(item) }}
-                          >
+                          <span className="skill" key={j}>
+                            <TechLogo name={logoKey(item)} />
                             {tx(item)}
                           </span>
                         ))}
@@ -142,6 +142,7 @@ export function Portfolio({ role, lang }: { role: Role; lang: Lang }) {
                   when: tx(view.when),
                   chips: view.highlights.slice(0, 3).map(tx),
                   featured: featured[role].includes(project.id),
+                  logo: project.logo ? { src: project.logo.src, alt: project.logo.alt } : undefined,
                 }))}
               />
             </div>

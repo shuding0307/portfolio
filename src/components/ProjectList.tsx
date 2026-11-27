@@ -13,6 +13,7 @@ export type ProjectRow = {
   when: string;
   chips: string[];
   featured: boolean;
+  logo?: { src: string; alt: string };
 };
 
 /** Home project list. When some rows are featured, shows only those first, with a toggle for all. */
@@ -49,7 +50,17 @@ export function ProjectList({
         {visible.map((row) => (
           <li key={row.id}>
             <Link className="prow" href={row.href}>
-              <span className={row.navy ? "pill solo" : "pill"}>{row.name}</span>
+              <span className="prow-name">
+                <span className="prow-logo" aria-hidden="true">
+                  {row.logo ? (
+                    // eslint-disable-next-line @next/next/no-img-element -- small static logo
+                    <img src={row.logo.src} alt="" />
+                  ) : (
+                    <span className="prow-initial">{row.name.slice(0, 1)}</span>
+                  )}
+                </span>
+                <span className={row.navy ? "pill solo" : "pill"}>{row.name}</span>
+              </span>
               <span className="prow-body">
                 <span className="nums">
                   {row.chips.map((chip, i) => (

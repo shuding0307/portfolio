@@ -11,12 +11,10 @@ export function SiteFooter({ lang }: { lang: Lang }) {
           <Rich text={t(ui.footer, lang)} />
         </h2>
         <p className="foot-sub">{t(ui.footerSub, lang)}</p>
-        <p>
-          <a className="mail" href={`mailto:${profile.email}`}>
-            {profile.email}
-          </a>
-        </p>
         <div className="links">
+          <a className="ico" href={`mailto:${profile.email}`} aria-label="Email" title="Email">
+            <SocialIcon kind="mail" />
+          </a>
           <a className="ico" href={profile.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
             <SocialIcon kind="github" />
           </a>

@@ -2,7 +2,6 @@ import Link from "next/link";
 import { findProject, isPink, projectOrder, projects } from "@/content/projects";
 import { ui } from "@/content/site";
 import { pathFor, projectPath, t, type Lang, type Role, type Text } from "@/lib/i18n";
-import { Rich } from "./Rich";
 import { When } from "./When";
 import { SiteFooter } from "./SiteFooter";
 import { SiteNav } from "./SiteNav";
@@ -58,19 +57,17 @@ export function ProjectDetail({ role, lang, id }: { role: Role; lang: Lang; id: 
                 <When text={tx(view.when)} />
               </div>
               <p className="lead">{tx(view.summary)}</p>
-              <div className="nums">
-                {view.highlights.map((h, i) => (
-                  <span key={i}>
-                    <Rich text={tx(h)} />
-                  </span>
-                ))}
-              </div>
               {view.stack && <TechIcons items={splitStack(view.stack)} />}
-              {(view.links || project.live) && (
+              {(view.links || project.live || project.repo) && (
                 <div className="plinks">
                   {project.live && (
-                    <a className="live" href={project.live} target="_blank" rel="noopener noreferrer">
+                    <a className="site-link" href={project.live} target="_blank" rel="noopener noreferrer">
                       {tx(ui.live)}
+                    </a>
+                  )}
+                  {project.repo && !view.links?.some((l) => l.href.includes("github.com")) && (
+                    <a href={project.repo} target="_blank" rel="noopener noreferrer">
+                      GitHub ↗
                     </a>
                   )}
                   {view.links?.map((link) => (
@@ -134,6 +131,30 @@ export function ProjectDetail({ role, lang, id }: { role: Role; lang: Lang; id: 
                       </dl>
                     </article>
                   ))}
+                </section>
+              )}
+
+              {view.deck && (
+                <section className="pdp-block" aria-labelledby="deck">
+                  <h2 className="pdp-h" id="deck">
+                    {tx(ui.deck)}
+                  </h2>
+                  <div className="pdp-card deck">
+                    <p className="deck-title">{tx(view.deck.title)}</p>
+                    <div className="slides">
+                      {view.deck.slides.map((slide) => (
+                        <a key={slide.src} href={slide.src} target="_blank" rel="noopener noreferrer">
+                          {/* eslint-disable-next-line @next/next/no-img-element -- static slide image */}
+                          <img src={slide.src} alt={tx(slide.alt)} width={1920} height={1080} loading="lazy" />
+                        </a>
+                      ))}
+                    </div>
+                    {view.deck.pdf && (
+                      <a className="live" href={view.deck.pdf} target="_blank" rel="noopener noreferrer">
+                        {tx(ui.viewDeck)} ↗
+                      </a>
+                    )}
+                  </div>
                 </section>
               )}
 
