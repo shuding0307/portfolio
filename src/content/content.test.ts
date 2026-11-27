@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { plain } from "@/components/Rich";
 import { pathFor, projectPath, ROLES } from "@/lib/i18n";
-import { featured, findProject, projectOrder, projects, projectsFor } from "./projects";
+import { byStartDesc, featured, findProject, projectOrder, projects, projectsFor } from "./projects";
 import * as site from "./site";
 
 const HANGUL = /[ㄱ-ㆎ가-힣]/;
@@ -41,7 +41,7 @@ describe("content", () => {
   });
 
   it("leads the PM version with the Douzone scope work and the course project", () => {
-    expect(projectOrder.pm.slice(0, 2)).toEqual(["baeugo", "graduation"]);
+    expect(projectOrder.pm.slice(0, 2)).toEqual(["baeugo", "uni-pass"]);
   });
 
   it("does not mention GA4 or React.memo anywhere", () => {
@@ -67,6 +67,11 @@ describe("project pages", () => {
 
   it("only features projects the version actually lists", () => {
     for (const role of ROLES) for (const id of featured[role]) expect(projectOrder[role]).toContain(id);
+  });
+
+  it("sorts the full list newest first with unknown dates last", () => {
+    const ids = byStartDesc(projectsFor("pm")).map((x) => x.project.id);
+    expect(ids).toEqual(["baeugo", "augu", "tripick", "uni-pass", "planu", "vsgg", "ttokttok"]);
   });
 
   it("builds project paths under each version", () => {

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { featured, projectsFor } from "@/content/projects";
+import { byStartDesc, featured, isPink, projectsFor } from "@/content/projects";
 import {
   awards,
   eyebrow,
@@ -168,11 +168,12 @@ export function Portfolio({ role, lang }: { role: Role; lang: Lang }) {
               </h2>
               <ProjectList
                 labels={{ featured: tx(ui.showFeatured), all: tx(ui.showAll), group: tx(ui.filterLabel) }}
+                allOrder={byStartDesc(work).map(({ project }) => project.id)}
                 rows={work.map(({ project, view }) => ({
                   id: project.id,
                   href: projectPath(role, lang, project.id),
                   name: tx(project.name),
-                  navy: project.tone === "navy",
+                  navy: !isPink(role, project),
                   when: tx(view.when),
                   chips: view.highlights.slice(0, 3).map(tx),
                   featured: featured[role].includes(project.id),

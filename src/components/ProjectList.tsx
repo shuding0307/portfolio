@@ -17,14 +17,19 @@ export type ProjectRow = {
 /** Home project list. When some rows are featured, shows only those first, with a toggle for all. */
 export function ProjectList({
   rows,
+  allOrder,
   labels,
 }: {
   rows: ProjectRow[];
+  /** Ids in the order the full list should use (newest first). */
+  allOrder: string[];
   labels: { featured: string; all: string; group: string };
 }) {
   const hasFeatured = rows.some((r) => r.featured) && rows.some((r) => !r.featured);
   const [showAll, setShowAll] = useState(!hasFeatured);
-  const visible = showAll ? rows : rows.filter((r) => r.featured);
+  const visible = showAll
+    ? allOrder.map((id) => rows.find((r) => r.id === id)).filter((r): r is ProjectRow => Boolean(r))
+    : rows.filter((r) => r.featured);
   const featuredCount = rows.filter((r) => r.featured).length;
 
   return (

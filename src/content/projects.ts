@@ -42,6 +42,8 @@ export type Project = {
   /** pink = team project, navy = solo or company */
   tone: "pink" | "navy";
   live?: string;
+  /** When the project started, "YYYY-MM". Used to sort the full list newest first. Omit if unknown. */
+  start?: string;
   /** Business context and the user's pain point. Shared by both versions. */
   background?: Background;
   /** Overall result: wins, and any miss with a retrospective. Shared by both versions. */
@@ -54,6 +56,7 @@ const ROLE: Text = { en: "My role", ko: "내 역할" };
 export const projects: Project[] = [
   {
     id: "vsgg",
+    start: "2024-06",
     name: "VSGG",
     tone: "pink",
     live: "https://vsgg.co.kr/",
@@ -144,6 +147,7 @@ export const projects: Project[] = [
   },
   {
     id: "augu",
+    start: "2026-09",
     name: "Augu",
     tone: "navy",
     live: "https://www.augu.site/",
@@ -252,6 +256,7 @@ export const projects: Project[] = [
   },
   {
     id: "planu",
+    start: "2024-11",
     name: "PlanU",
     tone: "pink",
     background: {
@@ -399,6 +404,7 @@ export const projects: Project[] = [
   },
   {
     id: "fatepet",
+    start: "2025-04",
     name: "FatePet",
     tone: "pink",
     background: {
@@ -458,6 +464,7 @@ export const projects: Project[] = [
   },
   {
     id: "baeugo",
+    start: "2026-09",
     name: { en: "Douzone Bizon", ko: "더존비즈온" },
     tone: "navy",
     background: {
@@ -527,8 +534,9 @@ export const projects: Project[] = [
     },
   },
   {
-    id: "graduation",
-    name: { en: "Graduation Checker", ko: "졸업요건 확인 서비스" },
+    id: "uni-pass",
+    start: "2026-03",
+    name: "uni-pass",
     tone: "pink",
     background: {
       business: {
@@ -582,6 +590,7 @@ export const projects: Project[] = [
   },
   {
     id: "tripick",
+    start: "2026-04",
     name: "Tripick",
     tone: "navy",
     background: {
@@ -758,7 +767,7 @@ export const projects: Project[] = [
 /** Which projects each version shows, in order. */
 export const projectOrder: Record<Role, string[]> = {
   frontend: ["vsgg", "augu", "planu", "fatepet"],
-  pm: ["baeugo", "graduation", "planu", "tripick", "augu", "ttokttok", "vsgg"],
+  pm: ["baeugo", "uni-pass", "planu", "tripick", "augu", "ttokttok", "vsgg"],
 };
 
 /**
@@ -767,8 +776,26 @@ export const projectOrder: Record<Role, string[]> = {
  */
 export const featured: Record<Role, string[]> = {
   frontend: [],
-  pm: ["baeugo", "graduation", "planu", "tripick"],
+  pm: ["baeugo", "uni-pass", "planu", "tripick"],
 };
+
+/** Projects for the full list: newest start first, unknown dates last, ties keep the curated order. */
+export function byStartDesc<T extends { project: Project }>(items: T[]): T[] {
+  return items
+    .map((item, i) => ({ item, i }))
+    .sort((a, b) => {
+      const x = a.item.project.start ?? "";
+      const y = b.item.project.start ?? "";
+      if (x !== y) return x < y ? 1 : -1;
+      return a.i - b.i;
+    })
+    .map(({ item }) => item);
+}
+
+/** Pill colour: in a version with featured projects, featured ones are pink and the rest navy. */
+export function isPink(role: Role, project: Project): boolean {
+  return featured[role].length > 0 ? featured[role].includes(project.id) : project.tone === "pink";
+}
 
 export function findProject(role: Role, id: string): { project: Project; view: ProjectView } | null {
   if (!projectOrder[role].includes(id)) return null;

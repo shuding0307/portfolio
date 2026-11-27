@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { findProject, projectOrder, projects } from "@/content/projects";
+import { findProject, isPink, projectOrder, projects } from "@/content/projects";
 import { ui } from "@/content/site";
 import { pathFor, projectPath, t, type Lang, type Role, type Text } from "@/lib/i18n";
 import { Rich } from "./Rich";
@@ -48,7 +48,7 @@ export function ProjectDetail({ role, lang, id }: { role: Role; lang: Lang; id: 
                 ← {tx(ui.backToList)}
               </Link>
               <div className="head">
-                <h1 className={project.tone === "navy" ? "pill solo" : "pill"}>{tx(project.name)}</h1>
+                <h1 className={isPink(role, project) ? "pill" : "pill solo"}>{tx(project.name)}</h1>
                 <span className="when">{tx(view.when)}</span>
               </div>
               <p className="lead">{tx(view.summary)}</p>
