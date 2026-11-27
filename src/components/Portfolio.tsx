@@ -1,7 +1,24 @@
 import Link from "next/link";
 import { projectsFor } from "@/content/projects";
-import { awards, eyebrow, path, profile, roles, tagColors, teaching, ui } from "@/content/site";
-import { LANGS, ROLES, pathFor, t, type Lang, type Role, type Text } from "@/lib/i18n";
+import {
+  awards,
+  eyebrow,
+  path,
+  profile,
+  roles,
+  tagColors,
+  teaching,
+  ui,
+} from "@/content/site";
+import {
+  LANGS,
+  ROLES,
+  pathFor,
+  t,
+  type Lang,
+  type Role,
+  type Text,
+} from "@/lib/i18n";
 import { Rich } from "./Rich";
 import { SectionDots } from "./SectionDots";
 
@@ -14,12 +31,22 @@ export function Portfolio({ role, lang }: { role: Role; lang: Lang }) {
   const copy = roles[role];
   const tx = (text: Text) => t(text, lang);
   const work = projectsFor(role);
-  const dotIds = ["top", "strengths", "skills", "work", "awards", "path", "contact"] as const;
+  const dotIds = [
+    "top",
+    "strengths",
+    "skills",
+    "work",
+    "awards",
+    "path",
+    "contact",
+  ] as const;
 
   return (
     <div className="site">
       <div className="pf">
-        <a className="skip" href="#main">{tx(ui.skip)}</a>
+        <a className="skip" href="#main">
+          {tx(ui.skip)}
+        </a>
         <nav className="nav">
           <div className="wrap">
             <b>
@@ -27,15 +54,21 @@ export function Portfolio({ role, lang }: { role: Role; lang: Lang }) {
               <i>.</i>
             </b>
             <ul>
-              {(["work", "skills", "awards", "path", "contact"] as const).map((id) => (
-                <li key={id}>
-                  <a href={`#${id}`}>{tx(ui.nav[id])}</a>
-                </li>
-              ))}
+              {(["work", "skills", "awards", "path", "contact"] as const).map(
+                (id) => (
+                  <li key={id}>
+                    <a href={`#${id}`}>{tx(ui.nav[id])}</a>
+                  </li>
+                ),
+              )}
             </ul>
             <div className="role" role="group" aria-label={tx(ui.versionLabel)}>
               {ROLES.map((r) => (
-                <Link key={r} href={pathFor(r, lang)} aria-current={r === role ? "page" : undefined}>
+                <Link
+                  key={r}
+                  href={pathFor(r, lang)}
+                  aria-current={r === role ? "page" : undefined}
+                >
                   {tx(roles[r].roleLabel)}
                 </Link>
               ))}
@@ -43,7 +76,12 @@ export function Portfolio({ role, lang }: { role: Role; lang: Lang }) {
             <div className="lang" role="group" aria-label={tx(ui.langLabel)}>
               {LANGS.map((l) => (
                 // Plain <a>: each language has its own root layout, so switching is a full page load anyway.
-                <a key={l} href={pathFor(role, l)} hrefLang={l} aria-current={l === lang ? "page" : undefined}>
+                <a
+                  key={l}
+                  href={pathFor(role, l)}
+                  hrefLang={l}
+                  aria-current={l === lang ? "page" : undefined}
+                >
                   {l.toUpperCase()}
                 </a>
               ))}
@@ -68,13 +106,22 @@ export function Portfolio({ role, lang }: { role: Role; lang: Lang }) {
             <div className="cta">
               <a href="#work">{tx(ui.viewWork)}</a>
               {profile.resume && <a href={profile.resume}>{tx(ui.resume)}</a>}
-              <a href={profile.github} target="_blank" rel="noopener noreferrer">
+              <a
+                href={profile.github}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 GitHub
               </a>
             </div>
             <div className="bento">
               {copy.tiles.map((tile, i) => (
-                <div key={i} className={["tile", tile.tone, tile.wide && "w2"].filter(Boolean).join(" ")}>
+                <div
+                  key={i}
+                  className={["tile", tile.tone, tile.wide && "w2"]
+                    .filter(Boolean)
+                    .join(" ")}
+                >
                   {tile.spark && (
                     <div className="spark" aria-hidden="true">
                       {tile.spark.map((h, j) => (
@@ -129,7 +176,11 @@ export function Portfolio({ role, lang }: { role: Role; lang: Lang }) {
                       <dt>{tx(row.group)}</dt>
                       <dd>
                         {row.items.map((item, j) => (
-                          <span className="t" key={j} style={{ background: tagColor(item) }}>
+                          <span
+                            className="t"
+                            key={j}
+                            style={{ background: tagColor(item) }}
+                          >
                             {tx(item)}
                           </span>
                         ))}
@@ -149,9 +200,18 @@ export function Portfolio({ role, lang }: { role: Role; lang: Lang }) {
               </h2>
               <div className="pgrid">
                 {work.map(({ project, view }) => (
-                  <article className={view.wide ? "proj wide" : "proj"} key={project.id}>
+                  <article
+                    className={view.wide ? "proj wide" : "proj"}
+                    key={project.id}
+                  >
                     <div className="head">
-                      <h3 className={project.tone === "navy" ? "pill solo" : "pill"}>{tx(project.name)}</h3>
+                      <h3
+                        className={
+                          project.tone === "navy" ? "pill solo" : "pill"
+                        }
+                      >
+                        {tx(project.name)}
+                      </h3>
                       <span className="when">{tx(view.when)}</span>
                     </div>
                     <p>{tx(view.summary)}</p>
@@ -167,26 +227,66 @@ export function Portfolio({ role, lang }: { role: Role; lang: Lang }) {
                       <summary>
                         <span>{tx(ui.details)}</span>
                       </summary>
-                      <dl>
-                        {view.details.map((d, i) => (
-                          <div className="ps" key={i}>
-                            <dt>{tx(d.label)}</dt>
-                            <dd className={d.tbd ? "tbd" : undefined}>{tx(d.body)}</dd>
-                          </div>
-                        ))}
-                      </dl>
+                      {view.cases?.map((c, i) => (
+                        <div className="case" key={`case-${i}`}>
+                          <h4>
+                            <span className="case-n">{i + 1}</span>
+                            {tx(c.title)}
+                          </h4>
+                          <dl>
+                            <div className="ps">
+                              <dt>{tx(ui.problem)}</dt>
+                              <dd>{tx(c.problem)}</dd>
+                            </div>
+                            <div className="ps">
+                              <dt>
+                                {tx(role === "pm" ? ui.did : ui.solution)}
+                              </dt>
+                              <dd>{tx(c.solution)}</dd>
+                            </div>
+                            {c.result && (
+                              <div className="ps">
+                                <dt>{tx(ui.result)}</dt>
+                                <dd>{tx(c.result)}</dd>
+                              </div>
+                            )}
+                          </dl>
+                        </div>
+                      ))}
+                      {view.details.length > 0 && (
+                        <dl>
+                          {view.details.map((d, i) => (
+                            <div className="ps" key={i}>
+                              <dt>{tx(d.label)}</dt>
+                              <dd className={d.tbd ? "tbd" : undefined}>
+                                {tx(d.body)}
+                              </dd>
+                            </div>
+                          ))}
+                        </dl>
+                      )}
                     </details>
                     {view.links && (
                       <div className="plinks">
                         {view.links.map((link) => (
-                          <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer">
+                          <a
+                            key={link.href}
+                            href={link.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
                             {tx(link.label)} ↗
                           </a>
                         ))}
                       </div>
                     )}
                     {project.live && (
-                      <a className="live" href={project.live} target="_blank" rel="noopener noreferrer">
+                      <a
+                        className="live"
+                        href={project.live}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
                         {tx(ui.live)}
                       </a>
                     )}
@@ -287,10 +387,18 @@ export function Portfolio({ role, lang }: { role: Role; lang: Lang }) {
               </a>
             </p>
             <div className="links">
-              <a href={profile.github} target="_blank" rel="noopener noreferrer">
+              <a
+                href={profile.github}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 GitHub
               </a>
-              <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">
+              <a
+                href={profile.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 LinkedIn
               </a>
               {profile.resume && <a href={profile.resume}>{tx(ui.resume)}</a>}
@@ -298,7 +406,10 @@ export function Portfolio({ role, lang }: { role: Role; lang: Lang }) {
           </div>
         </footer>
       </div>
-      <SectionDots label={tx(ui.sectionsLabel)} dots={dotIds.map((id) => ({ id, label: tx(ui.dots[id]) }))} />
+      <SectionDots
+        label={tx(ui.sectionsLabel)}
+        dots={dotIds.map((id) => ({ id, label: tx(ui.dots[id]) }))}
+      />
     </div>
   );
 }

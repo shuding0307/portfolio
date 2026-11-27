@@ -10,6 +10,8 @@ import type { Role, Text } from "@/lib/i18n";
 
 export type Detail = { label: Text; body: Text; tbd?: boolean };
 
+export type Case = { title: Text; problem: Text; solution: Text; result?: Text };
+
 export type ProjectView = {
   when: Text;
   summary: Text;
@@ -17,6 +19,8 @@ export type ProjectView = {
   stack?: string;
   /** Extra links shown under the card, e.g. repo or design files. */
   links?: { label: Text; href: string }[];
+  /** Problem → solution → result stories. A project can have several. */
+  cases?: Case[];
   details: Detail[];
   wide?: boolean;
 };
@@ -264,8 +268,8 @@ export const projects: Project[] = [
       },
       pm: {
         when: {
-          en: "Nov 2024 – Jun 2025 · Side project · Planning, team lead, frontend",
-          ko: "2024.11 – 2025.06 · 사이드 프로젝트 · 기획 · 팀장 · 프론트엔드",
+          en: "Nov 2024 – Jun 2025 · Side project · Lead of 6 · Planning, frontend",
+          ko: "2024.11 – 2025.06 · 사이드 프로젝트 · 6인 팀 리드 · 기획 · 프론트엔드",
         },
         summary: {
           en: "Sharing availability one by one in a group chat gets harder to compare as messages pile up, for one-off plans and for recurring team meetings alike. Starting from weekly scheduling tools, I widened the view to a whole month and planned one flow from creating a group to meeting up on the day.",
@@ -275,7 +279,7 @@ export const projects: Project[] = [
           { en: "Problem definition", ko: "문제 정의" },
           { en: "User flow & wireframes", ko: "사용자 흐름·와이어프레임" },
           { en: "Tradeoff proposals", ko: "트레이드오프 제안" },
-          { en: "Team lead", ko: "팀장" },
+          { en: "**3** QA rounds · **13** scenarios", ko: "QA **3**차 · 시나리오 **13**개" },
         ],
         links: [
           { label: "GitHub", href: "https://github.com/Plan-You/PlanU-FE" },
@@ -288,14 +292,39 @@ export const projects: Project[] = [
             href: "https://www.figma.com/board/R6UVJ9RXqBV2Ak84GVTpBS/planU-Flowchart?node-id=0-1",
           },
         ],
-        details: [
+        cases: [
           {
-            label: PROBLEM,
-            body: {
-              en: "Gathering and comparing everyone's availability is tedious. In a group chat, schedules shared one by one get buried as messages pile up, and the same waste repeats for team projects and regular meetups.",
-              ko: "여러 사람의 가능한 시간을 모으고 비교하는 과정이 번거로웠습니다. 단체 채팅방에서는 각자 공유한 일정이 메시지에 묻히고, 팀 프로젝트나 정기 모임처럼 반복되는 조율에서도 같은 비효율이 생겼습니다.",
+            title: { en: "A side project losing momentum", ko: "늘어지던 사이드 프로젝트" },
+            problem: {
+              en: "I planned the project and formed a team of 6 in September 2024, but with no outside deadline the work kept slipping.",
+              ko: "2024년 9월 직접 기획하고 6명 팀을 꾸려 시작했지만, 강제력 없는 사이드 프로젝트라 작업이 점점 늘어졌습니다.",
+            },
+            solution: {
+              en: "Ran weekly meetings to check progress and next steps. Before launch, ran 3 rounds of QA over 13 user scenarios (sign-up, group schedules, live location, chat), split issues by frontend and backend owner, and checked them off at the next meeting. Passed server issues to the backend and deliberately deferred fixes the current structure couldn't support, to protect scope.",
+              ko: "매주 회의로 진행 상황과 다음 할 일을 점검했습니다. 출시 전에는 회원가입부터 그룹 일정, 실시간 위치 공유, 채팅까지 13개 사용자 시나리오로 QA를 3차례 진행하고, 이슈를 프론트·백엔드 담당자별로 나눠 다음 회의에서 완료 여부를 확인했습니다. 담당 밖 이슈는 백엔드로 넘기고, 지금 구조에서 고치기 어려운 건 보류로 결정해 범위를 지켰습니다.",
+            },
+            result: {
+              en: "Finished the last core feature, real-time chat, after 10 months and deployed, with most small UI bugs fixed.",
+              ko: "10개월 만에 마지막 핵심 기능인 실시간 채팅까지 완성해 배포했고, 사소한 UI 오류도 대부분 고쳤습니다.",
             },
           },
+          {
+            title: { en: "Decisions that split the team", ko: "갈리는 기술 결정" },
+            problem: {
+              en: "Security and performance pulled in different directions on login state, chat connections and layout width.",
+              ko: "로그인 상태, 채팅 연결, 화면 폭에서 보안과 성능, 편의가 부딪혔습니다.",
+            },
+            solution: {
+              en: "Took each decision to the team as current state, proposal and reason: a localStorage token now with a planned move to HttpOnly cookies, opening the chat socket only when entering a chat room, and widening the layout from a fixed 390px to 390–430px.",
+              ko: "각 결정을 현재 상태, 제안, 이유로 묶어 팀에 올렸습니다. 로그인 상태는 우선 로컬스토리지 토큰으로 가고 이후 HttpOnly 쿠키로 옮기는 단계적 계획을 세웠고, 채팅 소켓은 채팅방에 들어갈 때만 연결하고, 화면 폭은 390px 고정에서 390~430px로 넓혔습니다.",
+            },
+            result: {
+              en: "Agreed quickly and kept building, instead of reopening the same debates.",
+              ko: "같은 논쟁을 반복하지 않고 빠르게 합의해 개발을 이어갔습니다.",
+            },
+          },
+        ],
+        details: [
           {
             label: { en: "Features", ko: "주요 기능" },
             body: {
@@ -313,8 +342,8 @@ export const projects: Project[] = [
           {
             label: DID,
             body: {
-              en: "Defined the features from the user's side, designed the user flow and wireframes, and split the work. Took decisions to the team with the current state, a proposal and a reason: a localStorage token now with a planned move to HttpOnly cookies, opening the chat socket only when entering a chat room, and widening the layout from a fixed 390px to 390–430px.",
-              ko: "사용자 관점에서 기능을 정의하고, 사용자 흐름과 화면 와이어프레임을 설계하고, 업무를 나눴습니다. 갈리는 결정은 현재 상태, 제안, 이유를 묶어 팀에 올렸습니다. 로그인 상태는 우선 로컬스토리지 토큰으로 가고 이후 HttpOnly 쿠키로 옮기는 단계적 계획을 세웠고, 채팅 소켓은 채팅방에 들어갈 때만 연결하고, 화면 폭은 390px 고정에서 390~430px로 넓혔습니다.",
+              en: "Defined the features from the user\'s side, designed the user flow, wireframes and flowchart, wrote the requirements, and split the work across the team.",
+              ko: "사용자 관점에서 기능을 정의하고, 사용자 흐름·와이어프레임·플로우차트와 요구사항을 만들고, 팀에 업무를 나눴습니다.",
             },
           },
           {
@@ -383,66 +412,48 @@ export const projects: Project[] = [
       pm: {
         when: { en: "Sep – Nov 2026 · Web Engineer Intern", ko: "2026.09 – 2026.11 · 웹 엔지니어 인턴" },
         summary: {
-          en: "BAEUGO, a short-form learning platform for working professionals. The plan had far more features than the timeline allowed, so I split them into three tiers (must-have, core differentiator, later) and cut the database schema to match, from at least 37 tables to 28.",
-          ko: "(예비) 직장인 대상 숏폼 학습 플랫폼 BAEUGO(배우고). 개발 기간에 비해 기획된 기능이 너무 많아서 필수, 핵심 차별화, 고도화 세 단계로 나누고, DB 스키마도 그 범위에 맞춰 최소 37개에서 28개 테이블로 줄였습니다.",
+          en: "BAEUGO, a short-form learning platform for working professionals. The plan had far more features than the timeline allowed, so I split them into three tiers and cut the database to match. With a clear split of roles and AI-assisted development, we finished both the must-have and the differentiating features by the deadline.",
+          ko: "(예비) 직장인 대상 숏폼 학습 플랫폼 BAEUGO(배우고). 개발 기간에 비해 기획된 기능이 너무 많아서 세 단계로 나누고 DB도 그 범위에 맞춰 줄였습니다. 역할을 잘 나누고 AI를 활용해 마감 안에 필수 기능과 차별화 기능까지 완성했습니다.",
         },
         highlights: [
-          { en: "**3**-tier MVP scope", ko: "MVP **3**단계 범위" },
           { en: "Tables **37+ → 28**", ko: "테이블 **37개+ → 28개**" },
+          { en: "Must-have + differentiator **on time**", ko: "마감 안 **필수·차별화 완성**" },
           { en: "Signed-URL proposal", ko: "signed URL 제안" },
           { en: "RBAC for 3 roles", ko: "3가지 역할 권한" },
         ],
-        details: [
+        cases: [
           {
-            label: PROBLEM,
-            body: {
+            title: { en: "Too many features for the timeline", ko: "일정보다 많은 기능" },
+            problem: {
               en: "The planned feature set was too large for the development period.",
               ko: "개발 기간에 비해 기획된 기능이 너무 많았습니다.",
             },
-          },
-          {
-            label: { en: "Must-have", ko: "필수" },
-            body: {
-              en: "What the mentor required: mock login, instructor content upload, short-form playback, view counts and likes.",
-              ko: "멘토가 요구한 기능: 목업 로그인, 강사 콘텐츠 등록, 숏폼 재생, 조회수, 좋아요.",
+            solution: {
+              en: "Split features into must-have (what the mentor required), core differentiator (video → quiz → grading → saved mistakes → re-quiz, with instructors entering quizzes by hand instead of AI generation) and later (kept in the plan only). Reviewed the schema against that scope: merged course_versions into courses with an EDITING status, folded the instructor certification table into the profile, and dropped created_at from two link tables. Then split the work clearly and used AI-assisted development to move fast.",
+              ko: "기능을 필수(멘토 요구), 핵심 차별화(영상 → 퀴즈 → 채점·해설 → 오답 저장 → 재출제, 퀴즈는 AI 생성 대신 강사가 직접 입력), 고도화(기획서에만)로 나눴습니다. 스키마도 이 범위에 맞춰 course_versions를 courses로 합치고 수정 중에는 status를 EDITING으로 두게 했으며, 강사 인증 파일 테이블은 프로필로 합치고 연결 테이블 두 곳의 created_at을 뺐습니다. 이후 역할을 분명히 나누고 AI를 활용해 빠르게 개발했습니다.",
+            },
+            result: {
+              en: "Database cut from at least 37 tables to 28, and both the must-have and differentiating features finished by the deadline.",
+              ko: "DB 테이블 최소 37개 → 28개, 마감 안에 필수와 차별화 기능까지 완성.",
             },
           },
           {
-            label: { en: "Core", ko: "핵심 차별화" },
-            body: {
-              en: "What makes the service ours: video → quiz → grading and explanation → saved mistakes → re-quiz. Instructors enter quizzes by hand for now instead of AI generation, which keeps the core value and cuts the build cost.",
-              ko: "우리 서비스만의 기능: 영상 → 퀴즈 → 채점·해설 → 오답 저장 → 재출제. 퀴즈는 AI로 생성하는 대신 우선 강사가 직접 입력하게 해서, 핵심 가치는 지키면서 구현 부담을 줄였습니다.",
+            title: { en: "Protected videos wouldn't play", ko: "재생되지 않는 보호 영상" },
+            problem: {
+              en: "Protected lecture videos failed with 401/403 errors.",
+              ko: "보호된 강의 영상이 401/403 오류로 재생되지 않았습니다.",
             },
-          },
-          {
-            label: { en: "Later", ko: "고도화" },
-            body: {
-              en: "Kept in the plan only: AI script extraction and quiz generation, daily learning goals, notes and highlights, payments, analytics.",
-              ko: "기획서에만 남긴 기능: AI 대본 추출·퀴즈 생성, 하루 학습 목표, 메모·하이라이트, 결제, 통계.",
+            solution: {
+              en: "Found that video requests can't carry an auth header, then took three options to the backend developer with their tradeoffs: cookies (natural, but login logic and CORS must change), a token in the URL (simple, but it ends up in logs) and signed URLs (one more API, but valid for only a few minutes). Recommended signed URLs.",
+              ko: "영상 요청에는 인증 헤더를 붙일 수 없다는 원인을 찾고, 백엔드 담당자에게 세 가지 방법을 장단점과 함께 제안했습니다. 쿠키는 자연스럽지만 로그인 로직과 CORS를 고쳐야 하고, 주소에 토큰을 붙이면 간단하지만 로그에 남고, signed URL은 API가 하나 더 필요하지만 몇 분만 유효해 가장 안전합니다. signed URL을 추천했습니다.",
             },
-          },
-          {
-            label: { en: "Schema", ko: "스키마" },
-            body: {
-              en: "Course versioning wasn't needed yet, so course_versions was merged into courses and a course being edited is marked with status EDITING. The separate instructor certification file table went into the instructor profile, and created_at was dropped from the learner_topic_interests and instructor_topics link tables.",
-              ko: "강좌 버전 관리는 초기에 꼭 필요하지 않다고 보고 course_versions를 courses로 합쳐, 수정 중인 강좌는 status를 EDITING으로 두는 방식으로 바꿨습니다. 따로 있던 강사 인증 파일 테이블은 강사 프로필로 합쳤고, learner_topic_interests와 instructor_topics 연결 테이블에서는 created_at을 뺐습니다.",
-            },
-          },
-          {
-            label: { en: "Video", ko: "영상 재생" },
-            body: {
-              en: "Protected videos failed with 401/403 because video requests can't carry an auth header. I took three options to the backend developer with their tradeoffs: cookies (natural, but login logic and CORS must change), a token in the URL (simple, but it ends up in logs) and signed URLs (one more API, but valid for only a few minutes). I recommended signed URLs and finished the frontend integration.",
-              ko: "보호된 강의 영상이 401/403으로 재생되지 않았는데, 영상 요청에는 인증 헤더를 붙일 수 없다는 게 원인이었습니다. 백엔드 담당자에게 세 가지 방법을 장단점과 함께 정리해 제안했습니다. 쿠키는 자연스럽지만 로그인 로직과 CORS를 고쳐야 하고, 주소에 토큰을 붙이면 간단하지만 로그에 남고, signed URL은 API가 하나 더 필요하지만 몇 분만 유효해 가장 안전합니다. signed URL을 추천했고 프론트 연동까지 마무리했습니다.",
-            },
-          },
-          {
-            label: RESULT,
-            body: {
-              en: "The schema went from at least 37 tables to 28, and protected videos play through signed URLs.",
-              ko: "DB 테이블이 최소 37개에서 28개로 줄었고, 보호된 영상은 signed URL로 재생됩니다.",
+            result: {
+              en: "Protected videos play through signed URLs, with the frontend integration done by me.",
+              ko: "signed URL 방식으로 프론트 연동까지 마무리해 보호 영상이 재생됩니다.",
             },
           },
         ],
+        details: [],
       },
     },
   },
@@ -501,7 +512,7 @@ export const projects: Project[] = [
         highlights: [
           { en: "**91** surveyed", ko: "설문 **91**명" },
           { en: "**81.3%** lack local info", ko: "**81.3%** 정보 부족" },
-          { en: "**71** of 91 positive", ko: "91명 중 **71**명 긍정" },
+          { en: "**71** of 91 (78%) positive", ko: "91명 중 **71**명(78%) 긍정" },
           { en: "Team lead", ko: "팀장" },
         ],
         links: [
@@ -516,14 +527,39 @@ export const projects: Project[] = [
           },
           { label: { en: "Slides", ko: "발표 자료" }, href: "https://www.figma.com/deck/lZzMTm0qcuY3izUE2sTlrO" },
         ],
-        details: [
+        cases: [
           {
-            label: PROBLEM,
-            body: {
-              en: "Little-known regions lack travel and transport information, and existing travel services focus on famous spots, so travelers can't find hidden places that fit their taste or plan a route to them.",
-              ko: "잘 알려지지 않은 지역은 관광 정보와 이동 정보가 부족하고, 기존 여행 서비스는 유명 관광지 중심이라 취향에 맞는 숨은 명소를 찾고 동선을 짜기 어렵습니다.",
+            title: { en: "Why don't people visit?", ko: "왜 가지 않을까" },
+            problem: {
+              en: "Policy on shrinking regions focuses on residents, but visitors who stay and spend (the \"living population\") matter too. We needed to know why travelers skip these regions.",
+              ko: "지역 소멸 정책은 정주인구에 집중되지만, 와서 머물고 소비하는 생활인구도 중요합니다. 여행자가 이 지역을 찾지 않는 이유부터 확인해야 했습니다.",
+            },
+            solution: {
+              en: "Surveyed 91 travelers in their 20s and 30s instead of guessing, and turned the demand they named (food, hidden spots, transport, taste-based picks) into one flow: taste-based recommendations → AI route → public transport → missions and stamps.",
+              ko: "추측 대신 20~30대 여행자 91명에게 설문하고, 응답에서 나온 수요(맛집, 숨은 명소, 교통, 취향 추천)를 취향 기반 추천 → AI 동선 생성 → 대중교통 안내 → 미션·스탬프로 이어지는 하나의 흐름으로 설계했습니다.",
+            },
+            result: {
+              en: "81.3% named a lack of local information as a main pain point, confirming the hypothesis, and 71 of 91 (78%) reacted positively to the service concept.",
+              ko: "81.3%가 지역 정보 부족을 주요 불편으로 꼽아 가설을 확인했고, 91명 중 71명(78%)이 서비스 콘셉트에 긍정적으로 반응했습니다.",
             },
           },
+          {
+            title: { en: "A schedule risk in the map", ko: "지도에 숨은 일정 리스크" },
+            problem: {
+              en: "Kakao Maps needs app registration and approval, and it doesn't render directly in React Native. Left late, either could have blocked the schedule.",
+              ko: "카카오맵은 앱 등록과 승인을 받아야 하고, React Native에서 바로 렌더링되지도 않습니다. 늦게 알았다면 일정을 막을 수 있는 문제였습니다.",
+            },
+            solution: {
+              en: "Registered the app early, which surfaced the risk at the start of the project, and worked around the rendering limit by building the map as a React web view connected to the app through postMessage.",
+              ko: "앱 등록을 일찍 진행하면서 이 리스크를 초기에 발견했고, 지도를 React 웹뷰로 만들어 postMessage로 앱과 연결하는 방식으로 우회했습니다.",
+            },
+            result: {
+              en: "The map, routes and place search work inside the app without waiting on a native SDK.",
+              ko: "네이티브 SDK를 기다리지 않고 앱 안에서 지도, 동선, 장소 검색이 동작합니다.",
+            },
+          },
+        ],
+        details: [
           {
             label: { en: "Why", ko: "근거" },
             body: {
@@ -543,13 +579,6 @@ export const projects: Project[] = [
             body: {
               en: "As team lead I ran the schedule, coordinated the team and drove key decisions. Co-planned the problem and core features, defined the user flow and main screens, built features (React Native front end, FastAPI back end; Kakao Maps as a React web view over postMessage), and integrated everyone's work through to the finished service.",
               ko: "팀장으로 일정을 관리하고 팀원 간 업무를 조율하며 주요 결정을 이끌었습니다. 문제 정의와 핵심 기능을 함께 기획하고, 사용자 흐름과 주요 화면을 설계하고, 기능을 개발했습니다(프론트 React Native, 백엔드 FastAPI, 카카오맵은 React 웹뷰와 postMessage로 연결). 팀원들의 작업을 통합해 서비스 완성까지 이끌었습니다.",
-            },
-          },
-          {
-            label: RESULT,
-            body: {
-              en: "Built TRIPICK's core features as one connected service, and 71 of the 91 survey respondents reacted positively to it. I learned that getting people to discover and use a service matters as much as building good features.",
-              ko: "취향 추천, 동선, 교통, 미션을 하나로 연결한 TRIPICK의 핵심 기능을 구현했고, 설문 응답자 91명 중 71명이 서비스에 긍정적으로 반응했습니다. 좋은 기능을 만드는 것만큼 사용자가 서비스를 발견하고 쓰게 만드는 과정이 중요하다는 걸 배웠습니다.",
             },
           },
         ],

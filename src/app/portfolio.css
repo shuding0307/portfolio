@@ -165,3 +165,8 @@ body { margin: 0; background: #fff; word-break: keep-all; -webkit-font-smoothing
 .pf .plinks a { font-size: 13px; font-weight: 600; color: var(--m-navy); text-decoration: none; border: 1.5px solid var(--m-line); border-radius: 999px; padding: 5px 12px; transition: border-color .15s, color .15s; }
 .pf .plinks a:hover { border-color: var(--m-pink); color: var(--m-pink); }
 .pf .plinks a:focus-visible { outline: 2px solid var(--m-pink); outline-offset: 2px; }
+.pf .case { margin-top: 14px; }
+.pf .case + .case { padding-top: 14px; border-top: 1px dashed var(--m-line); }
+.pf .case h4 { margin: 0; display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; color: var(--m-ink); }
+.pf .case-n { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--m-pink); color: #fff; font: 700 12px var(--f-display), sans-serif; flex: none; }
+.pf .case dl { margin-top: 10px; }
