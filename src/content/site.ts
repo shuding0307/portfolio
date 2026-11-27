@@ -195,14 +195,6 @@ export const awards: { year: string; title: Text; detail: Text }[] = [
       ko: "정부 창업 지원 프로그램 · 똑똑이, 1·2기 모두 1차 통과",
     },
   },
-  {
-    year: "2024",
-    title: { en: "Best Team Award", ko: "최우수팀상" },
-    detail: {
-      en: "SWYP · Shortudy, top team in the program",
-      ko: "SWYP · Shortudy, 프로그램 최우수팀",
-    },
-  },
 ];
 
 export const teaching: { title: Text; where: Text; body: Text }[] = [

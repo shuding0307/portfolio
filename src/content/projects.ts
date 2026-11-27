@@ -484,20 +484,6 @@ export const projects: Project[] = [
           },
           {
             title: {
-              en: "Tokens, requests and routes",
-              ko: "토큰 재발급과 API 요청 정리",
-            },
-            problem: {
-              en: "Expired access tokens interrupted requests, and a route-parameter error caused wrong API calls.",
-              ko: "만료된 액세스 토큰 때문에 요청이 끊기고, 라우트 파라미터 오류로 잘못된 API 호출이 발생했습니다.",
-            },
-            solution: {
-              en: "Implemented access-token reissue that retries the failed request, fixed the route-parameter error behind the wrong calls, and moved request data from query params to the request body.",
-              ko: "액세스 토큰을 재발급하고 실패한 요청을 다시 보내는 로직을 구현하고, 잘못된 호출의 원인이던 라우트 파라미터 오류를 고치고, 요청 데이터를 params에서 body로 옮겼습니다.",
-            },
-          },
-          {
-            title: {
               en: "Rendering bugs in chat and schedules",
               ko: "채팅·일정 화면의 렌더링 버그",
             },
