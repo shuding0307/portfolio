@@ -212,3 +212,6 @@ body { margin: 0; background: #fff; word-break: keep-all; -webkit-font-smoothing
 @media (min-width: 761px) and (max-height: 860px) {
   @container (min-width: 761px) { .pf .pgrid { grid-auto-columns: calc((100% - 22px) / 2.2); } }
 }
+/* hero headline and intro span the full content width */
+.pf .hero h1 { max-width: none; }
+.pf .hero p { max-width: none; }
