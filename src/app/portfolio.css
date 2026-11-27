@@ -198,6 +198,7 @@ body { margin: 0; background: #fff; word-break: keep-all; -webkit-font-smoothing
 .pf .when-rest { display: inline-flex; align-items: center; justify-content: flex-end; gap: 8px; }
 .pf .when-logo { height: 13px; width: auto; }
 .pf .prow .when { font-size: 13px; max-width: 260px; }
+.pf .prow-meta { display: grid; justify-items: end; gap: 8px; }
 .pf .prow .nums { flex-direction: column; flex-wrap: nowrap; gap: 2px; }
 .pf .prow .nums span { font-size: 13.5px; font-weight: 500; padding: 0; background: none; border-radius: 0; color: var(--m-ink); }
 .pf .prow .nums span b { color: inherit; font-weight: 800; }
@@ -206,7 +207,8 @@ body { margin: 0; background: #fff; word-break: keep-all; -webkit-font-smoothing
 @container (max-width: 760px) {
   .pf .prow { grid-template-columns: 1fr auto; gap: 10px 14px; padding: 16px; }
   .pf .prow .pill { grid-column: 1; justify-self: start; text-align: left; }
-  .pf .prow .when { grid-column: 1 / -1; grid-row: 2; justify-self: end; max-width: none; }
+  .pf .prow-meta { grid-column: 1 / -1; grid-row: 2; justify-self: end; }
+  .pf .prow .when { max-width: none; }
   .pf .prow-body { grid-column: 1 / -1; grid-row: 3; }
   .pf .prow-go { grid-column: 2; grid-row: 1; }
 }
@@ -454,3 +456,6 @@ body { margin: 0; background: #fff; word-break: keep-all; -webkit-font-smoothing
 .pf-detail .ln { display: block; }
 .pf-detail .ln.gap { height: .7em; }
 .pf-detail .ln.src-note { font-size: 12.5px; line-height: 1.6; color: var(--m-mut); opacity: .85; }
+
+/* developer version: small tech icons under the result lines */
+.pf .prow .tech { justify-content: flex-end; }

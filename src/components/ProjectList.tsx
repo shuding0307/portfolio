@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { Rich } from "./Rich";
 import { When } from "./When";
 
@@ -15,6 +15,7 @@ export type ProjectRow = {
   chips: string[];
   featured: boolean;
   logo?: { src: string; alt: string };
+  icons?: ReactNode;
 };
 
 /** Home project list. When some rows are featured, shows only those first, with a toggle for all. */
@@ -72,7 +73,10 @@ export function ProjectList({
                   ))}
                 </span>
               </span>
-              <When text={row.when} />
+              <span className="prow-meta">
+                <When text={row.when} />
+                {row.icons}
+              </span>
               <span className="prow-go" aria-hidden="true">
                 →
               </span>

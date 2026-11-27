@@ -142,6 +142,13 @@ export const projects: Project[] = [
         ],
         details: [
           {
+            label: { en: "Next improvements", ko: "개선 계획" },
+            body: {
+              en: "Not done yet; what I would refactor next. Keep one source of truth for vote state and derive the counts from it. Fix a stale closure in the voting flow. Make comment posting an optimistic update that rolls back on failure, with a lock against double submits. Add a utility, with tests, that builds the comment tree from a flat list in O(n) using a Map.",
+              ko: "아직 하지 않은, 다음에 할 리팩토링입니다. 투표 상태를 하나의 원천으로 줄이고 개수는 거기서 계산하기, 투표 흐름의 stale closure 수정, 댓글 작성을 실패 시 롤백하는 낙관적 업데이트로 바꾸고 중복 제출 잠금 추가, 평면 댓글 목록을 Map으로 O(n)에 트리로 만드는 유틸과 테스트 작성.",
+            },
+          },
+          {
             label: { en: "Key features", ko: "주요 구현 기능" },
             body: {
               en: "• Voting system: the voting flow, result graphs and donut charts, a judgment-period setting and a judgment-record page\n• New feature: in 2026, a new \"claim\" voting type where users argue their own side\n• Community: comments, replies, deletion and mentions, with automatic scroll to the comment\n• Shared service features: a custom fetcher, Naver login with refresh-token handling, and search\n• Responsive UI: mobile screens adapted to two design redesigns",
@@ -227,8 +234,8 @@ export const projects: Project[] = [
     outcome: {
       wins: [
         {
-          en: "Launched the service as a solo planner and developer and reached 394 active users in 4 weeks",
-          ko: "1인 기획·개발로 서비스 출시, 4주간 활성 사용자 394명 확보",
+          en: "Launched the service as a solo planner and developer and reached 394 visitors in 4 weeks",
+          ko: "1인 기획·개발로 서비스 출시, 4주간 방문자 394명 확보",
         },
         {
           en: "Excellence Award for the business plan presentation at the 2026 Kangwon National University AI·SW Startup Challenge Camp",
@@ -265,7 +272,7 @@ export const projects: Project[] = [
           ko: "인스타그램 브랜딩을 위한 AI 분석 서비스. 혼자 출시해 프롬프트를 9차례 개선하며 결과 품질을 높이고 API 비용을 줄였고, 개인화가 부족하다는 사용자 피드백을 받아 분석 방식을 고쳤습니다.",
         },
         highlights: [
-          { en: "**394** active users in < 4 wks", ko: "4주 내 활성 사용자 **394**명" },
+          { en: "**394** visitors in < 4 wks", ko: "4주 내 방문자 **394**명" },
           { en: "**9** prompt versions", ko: "프롬프트 **9**차 개선" },
           { en: "Excellence Award", ko: "우수상" },
         ],
@@ -285,8 +292,8 @@ export const projects: Project[] = [
               ko: '프롬프트를 9차례 개선했고, "개인화가 부족하다"는 피드백을 받은 뒤 사용자의 캡션과 영상 말투를 반영하도록 바꿨습니다.',
             },
             result: {
-              en: "394 active users in under 4 weeks and an Excellence Award at the KNU AI·SW Startup Challenge Camp.",
-              ko: "4주 만에 활성 사용자 394명, 강원대 AI·SW 창업 챌린지 캠프 우수상.",
+              en: "394 visitors in under 4 weeks and an Excellence Award at the KNU AI·SW Startup Challenge Camp.",
+              ko: "4주 만에 방문자 394명, 강원대 AI·SW 창업 챌린지 캠프 우수상.",
             },
           },
         ],
@@ -329,13 +336,13 @@ export const projects: Project[] = [
           ko: "2026.09 – 현재 (보류 중) · 개인 프로젝트",
         },
         summary: {
-          en: "An AI personal-branding service for beginner creators.\nWithout a business registration, Instagram data was only open to registered testers, so I pivoted to analysing public posts from a handle and saw early user interest with 394 active users in 4 weeks. Users then said it wasn't personal enough, so I went back to the original plan of brand guides and checking an account against them. The redesigned version is on hold for now.",
-          ko: "초보 크리에이터를 위한 AI 퍼스널 브랜딩 서비스.\n사업자 등록 없이는 인스타 데이터를 테스터로 등록된 계정만 쓸 수 있어, 아이디만 넣으면 공개 게시물로 분석하도록 방향을 바꿔 4주 만에 활성 사용자 394명으로 초기 사용자 관심을 확인했습니다. 이후 개인화가 부족하다는 피드백을 받고, 초기 기획이던 브랜드 가이드와 가이드 기반 계정 점검으로 다시 설계했습니다. 재설계 버전은 현재 보류 중입니다.",
+          en: "An AI personal-branding service for beginner creators.\nWithout a business registration, Instagram data was only open to registered testers, so I pivoted to analysing public posts from a handle and saw early user interest with 394 visitors in 4 weeks. Users then said it wasn't personal enough, so I went back to the original plan of brand guides and checking an account against them. The redesigned version is on hold for now.",
+          ko: "초보 크리에이터를 위한 AI 퍼스널 브랜딩 서비스.\n사업자 등록 없이는 인스타 데이터를 테스터로 등록된 계정만 쓸 수 있어, 아이디만 넣으면 공개 게시물로 분석하도록 방향을 바꿔 4주 만에 방문자 394명으로 초기 사용자 관심을 확인했습니다. 이후 개인화가 부족하다는 피드백을 받고, 초기 기획이던 브랜드 가이드와 가이드 기반 계정 점검으로 다시 설계했습니다. 재설계 버전은 현재 보류 중입니다.",
         },
         highlights: [
           {
-            en: "**394** active users in 4 wks",
-            ko: "4주 활성 사용자 **394**명",
+            en: "**394** visitors in 4 wks",
+            ko: "4주 방문자 **394**명",
           },
           {
             en: "Product direction improved from user feedback",
@@ -358,8 +365,8 @@ export const projects: Project[] = [
               ko: "공개 계정 아이디만 넣으면 공개 게시물을 가져와 인스타 인사이트 없이 분석하도록 기획을 바꿨습니다.",
             },
             result: {
-              en: "394 active users in 4 weeks: early user interest confirmed.",
-              ko: "4주 만에 활성 사용자 394명으로 초기 사용자 관심을 확인했습니다.",
+              en: "394 visitors in 4 weeks: early user interest confirmed.",
+              ko: "4주 만에 방문자 394명으로 초기 사용자 관심을 확인했습니다.",
             },
           },
           {
@@ -765,6 +772,7 @@ export const projects: Project[] = [
           },
           { en: "Tables **37+ → 28**", ko: "테이블 **37개+ → 28개**" },
         ],
+        stack: "Next.js · TypeScript · React Query · Zustand · Tailwind CSS",
         cases: [
           {
             title: {

@@ -18,7 +18,7 @@ import {
 import { ProjectList } from "./ProjectList";
 import { Rich } from "./Rich";
 import { StrengthVisual } from "./StrengthVisual";
-import { TechIcons, TechLogo } from "./TechIcons";
+import { splitStack, TechIcons, TechLogo } from "./TechIcons";
 import { SectionDots } from "./SectionDots";
 import { SiteFooter } from "./SiteFooter";
 import { SiteNav } from "./SiteNav";
@@ -34,8 +34,8 @@ export function Portfolio({ role, lang }: { role: Role; lang: Lang }) {
   const dotIds = [
     "top",
     "strengths",
-    "skills",
     "work",
+    "skills",
     "awards",
     "path",
     "contact",
@@ -100,6 +100,34 @@ export function Portfolio({ role, lang }: { role: Role; lang: Lang }) {
             </div>
           </section>
 
+
+          <section className="band-gray" id="work">
+            <div className="wrap">
+              <h2 className="sec-title">
+                <b>{tx(ui.work)}</b>
+              </h2>
+              <ProjectList
+                labels={{ featured: tx(ui.showFeatured), all: tx(ui.showAll), group: tx(ui.filterLabel) }}
+                allOrder={byStartDesc(work).map(({ project }) => project.id)}
+                rows={work.map(({ project, view }) => ({
+                  id: project.id,
+                  href: projectPath(role, lang, project.id),
+                  name: tx(project.name),
+                  tagline: project.tagline ? tx(project.tagline) : undefined,
+                  icons:
+                    role === "frontend" && view.stack ? (
+                      <TechIcons items={splitStack(view.stack).slice(0, 5)} size="sm" />
+                    ) : undefined,
+                  navy: !isPink(role, project),
+                  when: tx(view.when),
+                  chips: view.highlights.slice(0, 3).map(tx),
+                  featured: featured[role].includes(project.id),
+                  logo: project.logo ? { src: project.logo.src, alt: project.logo.alt } : undefined,
+                }))}
+              />
+            </div>
+          </section>
+
           <section className="band-blush" id="skills">
             <div className="wrap">
               <h2 className="sec-title">
@@ -123,29 +151,6 @@ export function Portfolio({ role, lang }: { role: Role; lang: Lang }) {
                   ))}
                 </dl>
               </div>
-            </div>
-          </section>
-
-          <section className="band-gray" id="work">
-            <div className="wrap">
-              <h2 className="sec-title">
-                <b>{tx(ui.work)}</b>
-              </h2>
-              <ProjectList
-                labels={{ featured: tx(ui.showFeatured), all: tx(ui.showAll), group: tx(ui.filterLabel) }}
-                allOrder={byStartDesc(work).map(({ project }) => project.id)}
-                rows={work.map(({ project, view }) => ({
-                  id: project.id,
-                  href: projectPath(role, lang, project.id),
-                  name: tx(project.name),
-                  tagline: project.tagline ? tx(project.tagline) : undefined,
-                  navy: !isPink(role, project),
-                  when: tx(view.when),
-                  chips: view.highlights.slice(0, 3).map(tx),
-                  featured: featured[role].includes(project.id),
-                  logo: project.logo ? { src: project.logo.src, alt: project.logo.alt } : undefined,
-                }))}
-              />
             </div>
           </section>
 

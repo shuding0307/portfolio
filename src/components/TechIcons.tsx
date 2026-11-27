@@ -47,7 +47,6 @@ const ICONS: Record<string, Pick<SimpleIcon, "path" | "hex">> = {
   GPT,
   GitHub: siGithub,
   React: siReact,
-  "React Native": siReact,
   TypeScript: siTypescript,
   JavaScript: siJavascript,
   "Next.js": siNextdotjs,
@@ -78,6 +77,7 @@ const ICONS: Record<string, Pick<SimpleIcon, "path" | "hex">> = {
 };
 
 const LETTERED: Record<string, { label: string; bg: string; fg: string }> = {
+  "React Native": { label: "RN", bg: "#20232a", fg: "#61dafb" },
   Zustand: { label: "Zu", bg: "#5b4636", fg: "#fff" },
   STOMP: { label: "ST", bg: "#6b4fd8", fg: "#fff" },
   SockJS: { label: "SJ", bg: "#111", fg: "#fff" },
