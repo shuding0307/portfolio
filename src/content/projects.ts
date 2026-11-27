@@ -227,8 +227,8 @@ export const projects: Project[] = [
     outcome: {
       wins: [
         {
-          en: "Launched the service as a solo planner and developer and reached 394 visitors in 4 weeks",
-          ko: "1인 기획·개발로 서비스 출시, 4주간 방문자 394명 확보",
+          en: "Launched the service as a solo planner and developer and reached 394 active users in 4 weeks",
+          ko: "1인 기획·개발로 서비스 출시, 4주간 활성 사용자 394명 확보",
         },
         {
           en: "Excellence Award for the business plan presentation at the 2026 Kangwon National University AI·SW Startup Challenge Camp",
@@ -265,7 +265,7 @@ export const projects: Project[] = [
           ko: "인스타그램 브랜딩을 위한 AI 분석 서비스. 혼자 출시해 프롬프트를 9차례 개선하며 결과 품질을 높이고 API 비용을 줄였고, 개인화가 부족하다는 사용자 피드백을 받아 분석 방식을 고쳤습니다.",
         },
         highlights: [
-          { en: "**394** visitors in < 4 wks", ko: "4주 내 방문자 **394**명" },
+          { en: "**394** active users in < 4 wks", ko: "4주 내 활성 사용자 **394**명" },
           { en: "**9** prompt versions", ko: "프롬프트 **9**차 개선" },
           { en: "Excellence Award", ko: "우수상" },
         ],
@@ -285,8 +285,8 @@ export const projects: Project[] = [
               ko: '프롬프트를 9차례 개선했고, "개인화가 부족하다"는 피드백을 받은 뒤 사용자의 캡션과 영상 말투를 반영하도록 바꿨습니다.',
             },
             result: {
-              en: "394 visitors in under 4 weeks and an Excellence Award at the KNU AI·SW Startup Challenge Camp.",
-              ko: "4주 만에 방문자 394명, 강원대 AI·SW 창업 챌린지 캠프 우수상.",
+              en: "394 active users in under 4 weeks and an Excellence Award at the KNU AI·SW Startup Challenge Camp.",
+              ko: "4주 만에 활성 사용자 394명, 강원대 AI·SW 창업 챌린지 캠프 우수상.",
             },
           },
         ],
@@ -329,8 +329,8 @@ export const projects: Project[] = [
           ko: "2026.09 – 현재 (보류 중) · 개인 프로젝트",
         },
         summary: {
-          en: "An AI personal-branding service for beginner creators.\nWithout a business registration, Instagram data was only open to registered testers, so I pivoted to analysing public posts from a handle and saw early user interest with 394 visitors in 4 weeks. Users then said it wasn't personal enough, so I went back to the original plan of brand guides and checking an account against them. The redesigned version is on hold for now.",
-          ko: "초보 크리에이터를 위한 AI 퍼스널 브랜딩 서비스.\n사업자 등록 없이는 인스타 데이터를 테스터로 등록된 계정만 쓸 수 있어, 아이디만 넣으면 공개 게시물로 분석하도록 방향을 바꿔 4주 만에 방문자 394명으로 초기 사용자 관심을 확인했습니다. 이후 개인화가 부족하다는 피드백을 받고, 초기 기획이던 브랜드 가이드와 가이드 기반 계정 점검으로 다시 설계했습니다. 재설계 버전은 현재 보류 중입니다.",
+          en: "An AI personal-branding service for beginner creators.\nWithout a business registration, Instagram data was only open to registered testers, so I pivoted to analysing public posts from a handle and saw early user interest with 394 active users in 4 weeks. Users then said it wasn't personal enough, so I went back to the original plan of brand guides and checking an account against them. The redesigned version is on hold for now.",
+          ko: "초보 크리에이터를 위한 AI 퍼스널 브랜딩 서비스.\n사업자 등록 없이는 인스타 데이터를 테스터로 등록된 계정만 쓸 수 있어, 아이디만 넣으면 공개 게시물로 분석하도록 방향을 바꿔 4주 만에 활성 사용자 394명으로 초기 사용자 관심을 확인했습니다. 이후 개인화가 부족하다는 피드백을 받고, 초기 기획이던 브랜드 가이드와 가이드 기반 계정 점검으로 다시 설계했습니다. 재설계 버전은 현재 보류 중입니다.",
         },
         highlights: [
           {
@@ -358,8 +358,8 @@ export const projects: Project[] = [
               ko: "공개 계정 아이디만 넣으면 공개 게시물을 가져와 인스타 인사이트 없이 분석하도록 기획을 바꿨습니다.",
             },
             result: {
-              en: "394 visitors in 4 weeks: early user interest confirmed.",
-              ko: "4주 만에 방문자 394명으로 초기 사용자 관심을 확인했습니다.",
+              en: "394 active users in 4 weeks: early user interest confirmed.",
+              ko: "4주 만에 활성 사용자 394명으로 초기 사용자 관심을 확인했습니다.",
             },
           },
           {
@@ -1045,12 +1045,12 @@ export const projects: Project[] = [
       moreMisses: [
         {
           what: {
-            en: "In the early planning stage I did not analyse the market and competing services enough, so I could not clearly define the core value that sets us apart from existing travel services. The professor's feedback taught me that it is more important to find unsolved user problems in the market first than to propose features.",
-            ko: "초기 기획 단계에서 시장과 경쟁 서비스를 충분히 분석하지 못해, 기존 여행 서비스와 차별화되는 핵심 가치를 명확하게 정의하지 못했습니다. 교수님의 피드백을 통해 기능을 제안하는 것보다 먼저 시장에서 해결되지 않은 사용자 문제를 발견하는 것이 중요하다는 점을 배웠습니다.",
+            en: "We first planned recommendations that adapt to weather, location and time during a trip, but the value over existing travel services wasn't clear enough. After professor feedback we pivoted to the lack of travel information in shrinking regions, yet the new plan still didn't establish a strong enough point of difference.",
+            ko: "초기에는 여행 중 날씨, 위치, 시간 등의 맥락을 반영한 추천 서비스를 기획했지만, 기존 여행 서비스와 비교했을 때 차별화되는 사용자 가치가 충분히 명확하지 않았습니다. 교수님의 피드백을 계기로 소멸지역의 여행 정보 부족 문제에 집중하는 방향으로 피보팅했지만, 변경된 기획 역시 핵심적인 차별점을 충분히 확립하지 못했다는 아쉬움이 남았습니다.",
           },
           next: {
-            en: "Since then I start by defining the user problem rather than thinking up features: I compare with existing services to find problems that remain unsolved, form a hypothesis, and only then decide the features. I applied this process in Augu, taking it from problem definition through service planning to launch, and it won an Excellence Award at the startup camp.",
-            ko: "이후에는 기능부터 구상하기보다 사용자 문제를 정의하고, 기존 서비스와 비교해 해결되지 않은 문제를 찾은 뒤 가설을 세우고 기능을 결정하는 방식으로 접근하고 있습니다. 이후 진행한 Augu에서는 이러한 과정을 적용해 문제 정의부터 서비스 기획과 출시까지 진행했으며, 창업캠프 우수상을 수상했습니다.",
+            en: "I learned that adding features or changing direction alone doesn't make a good product. Since then I spend more time defining the user problem, comparing existing services to find what they leave unsolved, and setting the product's core value. On Augu I ran that whole process myself, from finding the problem and analysing competing tools to setting a hypothesis, launching an MVP and acting on feedback, and the business plan won an Excellence Award at the startup camp.",
+            ko: "이 경험을 통해 단순히 기능을 추가하거나 서비스 방향을 바꾸는 것만으로는 좋은 제품이 만들어지지 않는다는 점을 배웠습니다. 이후 사용자 문제를 구체적으로 정의하고, 기존 서비스와 비교해 해결되지 않은 문제를 찾은 뒤 제품의 핵심 가치를 설정하는 과정에 더 많은 시간을 투자했습니다. 이러한 고민과 학습을 바탕으로 이후 진행한 Augu에서는 사용자 문제 발견부터 경쟁 도구 분석, 가설 설정, MVP 출시와 피드백 반영까지 직접 진행했고, 창업캠프 사업계획서 발표에서 우수상을 받았습니다.",
           },
         },
       ],

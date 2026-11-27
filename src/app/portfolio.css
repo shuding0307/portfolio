@@ -449,3 +449,8 @@ body { margin: 0; background: #fff; word-break: keep-all; -webkit-font-smoothing
 .pf .prow { padding-block: 18px; }
 .pf .prow-body { gap: 4px; }
 @media (min-width: 761px) and (max-height: 860px) { .pf .prow { padding-block: 12px; } }
+
+/* project background: line-per-block text, with small muted source notes */
+.pf-detail .ln { display: block; }
+.pf-detail .ln.gap { height: .7em; }
+.pf-detail .ln.src-note { font-size: 12.5px; line-height: 1.6; color: var(--m-mut); opacity: .85; }

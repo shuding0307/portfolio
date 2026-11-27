@@ -19,6 +19,23 @@ import { SiteFooter } from "./SiteFooter";
 import { SiteNav } from "./SiteNav";
 import { splitStack, TechIcons } from "./TechIcons";
 
+/** Text with line breaks kept; lines that start with a source label are shown small and muted. */
+function Lines({ text }: { text: string }) {
+  return (
+    <>
+      {text.split("\n").map((line, i) =>
+        line === "" ? (
+          <span className="ln gap" key={i} />
+        ) : (
+          <span className={/^(출처|Sources?)[\s:(]/.test(line) ? "ln src-note" : "ln"} key={i}>
+            {line}
+          </span>
+        ),
+      )}
+    </>
+  );
+}
+
 /** A project's own page: summary, every problem → solution case, context, and prev/next. */
 export function ProjectDetail({
   role,
@@ -140,11 +157,11 @@ export function ProjectDetail({
                     <dl className="pd-rows">
                       <div className="ps">
                         <dt>{tx(ui.business)}</dt>
-                        <dd>{tx(project.background.business)}</dd>
+                        <dd><Lines text={tx(project.background.business)} /></dd>
                       </div>
                       <div className="ps">
                         <dt>{tx(ui.pain)}</dt>
-                        <dd>{tx(project.background.pain)}</dd>
+                        <dd><Lines text={tx(project.background.pain)} /></dd>
                       </div>
                     </dl>
                   </div>
