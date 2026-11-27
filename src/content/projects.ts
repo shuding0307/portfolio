@@ -267,8 +267,8 @@ export const projects: Project[] = [
     views: {
       frontend: {
         when: {
-          en: "Dec 2024 – Jun 2025 · Side project · Team Lead & Frontend",
-          ko: "2024.12 – 2025.06 · 사이드 프로젝트 · 팀장 · 프론트엔드",
+          en: "Nov 2024 – Jun 2025 · Side project · Team Lead & Frontend",
+          ko: "2024.11 – 2025.06 · 사이드 프로젝트 · 팀장 · 프론트엔드",
         },
         summary: {
           en: "A group scheduling app that takes friends and teams from creating a group to meeting up: a monthly shared calendar, group chat and live location on the day. I led planning and built the frontend with React, TypeScript, React Query and Zustand, including real-time chat over STOMP and multi-step schedule forms.",
@@ -308,8 +308,8 @@ export const projects: Project[] = [
       },
       pm: {
         when: {
-          en: "Dec 2024 – Jun 2025 · Side project · Planning, team lead, frontend",
-          ko: "2024.12 – 2025.06 · 사이드 프로젝트 · 기획 · 팀장 · 프론트엔드",
+          en: "Nov 2024 – Jun 2025 · Side project · Planning, team lead, frontend",
+          ko: "2024.11 – 2025.06 · 사이드 프로젝트 · 기획 · 팀장 · 프론트엔드",
         },
         summary: {
           en: "Sharing availability one by one in a group chat gets harder to compare as messages pile up, for one-off plans and for recurring team meetings alike. Starting from weekly scheduling tools, I widened the view to a whole month and planned one flow from creating a group to meeting up on the day.",
@@ -538,7 +538,7 @@ export const projects: Project[] = [
     tone: "navy",
     views: {
       pm: {
-        when: { en: "Mar – Jul 2026 · Capstone · Team lead, planning, full-stack", ko: "2026.03 – 2026.07 · 캡스톤 · 팀장 · 기획 · 풀스택" },
+        when: { en: "Apr – Jun 2026 · Capstone · Team lead, planning, full-stack", ko: "2026.04 – 2026.06 · 캡스톤 · 팀장 · 기획 · 풀스택" },
         summary: {
           en: "A travel app that leads people to regions facing population decline. Tourism can bring visitors and spending to these regions, but little-known places lack travel information and transport guidance. A survey of 91 travelers in their 20s and 30s confirmed it: 81.3% named a lack of local information as a main pain point.",
           ko: "소멸위기지역으로 여행을 유도하는 여행 앱. 관광은 지역에 방문객과 소비를 불러올 수 있지만, 잘 알려지지 않은 지역은 관광 정보와 교통 안내가 부족합니다. 20~30대 여행 경험자 91명 설문에서 81.3%가 지역 관광 정보 부족을 주요 불편으로 꼽아 이를 확인했습니다.",
