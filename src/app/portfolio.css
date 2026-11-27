@@ -126,7 +126,7 @@
 
 .pf .role { display: inline-flex; border: 1px solid var(--m-line); border-radius: 999px; padding: 2px; background: var(--m-gray); flex: none; }
 .pf .role a { font: 600 13px var(--f-body), sans-serif; border: 0; background: transparent; color: var(--m-mut); padding: 5px 12px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
-.pf .role a[aria-current="page"] { background: var(--m-pink); color: #fff; }
+.pf .role a[aria-current="page"] { background: #fff; color: var(--m-navy); box-shadow: 0 1px 3px rgba(21,26,51,.14); }
 .pf .role a:focus-visible, .pf .lang a:focus-visible { outline: 2px solid var(--m-pink); outline-offset: 2px; }
 .pf .pd dd.tbd { color: var(--m-mut); font-style: italic; }
 @container (max-width: 760px) { .pf .nav .wrap { gap: 10px; } .pf .role { margin-left: auto; } .pf .role a { padding: 5px 9px; font-size: 12px; } }
