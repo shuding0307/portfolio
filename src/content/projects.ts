@@ -427,7 +427,7 @@ export const projects: Project[] = [
     },
     repo: "https://github.com/Plan-You/PlanU-FE",
     logo: { src: "/logos/planu.png", alt: "PlanU", width: 192, height: 240 },
-    start: "2024-11",
+    start: "2024-09",
     name: "PlanU",
     tone: "pink",
     background: {
@@ -540,8 +540,8 @@ export const projects: Project[] = [
         stack:
           "React · TypeScript · React Query · Zustand · STOMP · SCSS Modules",
         when: {
-          en: "Nov 2024 – Jun 2025 · Team project · Planning, frontend",
-          ko: "2024.11 – 2025.06 · 팀 프로젝트 · 기획 · 프론트엔드",
+          en: "Sep 2024 – Jun 2025 · Team project · Planning, frontend",
+          ko: "2024.09 – 2025.06 · 팀 프로젝트 · 기획 · 프론트엔드",
         },
         summary: {
           en: "A schedule-sharing service that makes it easy to coordinate group plans and meeting schedules.\nIn a group chat, shared availability piles up in messages and gets hard to compare, and the same problem hits recurring coordination such as team projects and regular meetings. Starting from weekly scheduling services, I widened the view to a whole month and planned one flow from creating a group to meeting up on the day.",
