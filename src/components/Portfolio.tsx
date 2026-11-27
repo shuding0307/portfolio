@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { projectsFor } from "@/content/projects";
+import { featured, projectsFor } from "@/content/projects";
 import {
   awards,
   eyebrow,
@@ -18,6 +18,7 @@ import {
   type Role,
   type Text,
 } from "@/lib/i18n";
+import { ProjectList } from "./ProjectList";
 import { Rich } from "./Rich";
 import { SectionDots } from "./SectionDots";
 import { SiteFooter } from "./SiteFooter";
@@ -165,30 +166,18 @@ export function Portfolio({ role, lang }: { role: Role; lang: Lang }) {
                 <b>{tx(ui.work)}</b>
                 <small>{tx(copy.workSub)}</small>
               </h2>
-              <ul className="plist">
-                {work.map(({ project, view }) => (
-                  <li key={project.id}>
-                    <Link className="prow" href={projectPath(role, lang, project.id)}>
-                      <span className={project.tone === "navy" ? "pill solo" : "pill"}>
-                        {tx(project.name)}
-                      </span>
-                      <span className="prow-body">
-                        <span className="when">{tx(view.when)}</span>
-                        <span className="nums">
-                          {view.highlights.slice(0, 3).map((h, i) => (
-                            <span key={i}>
-                              <Rich text={tx(h)} />
-                            </span>
-                          ))}
-                        </span>
-                      </span>
-                      <span className="prow-go" aria-hidden="true">
-                        →
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+              <ProjectList
+                labels={{ featured: tx(ui.showFeatured), all: tx(ui.showAll), group: tx(ui.filterLabel) }}
+                rows={work.map(({ project, view }) => ({
+                  id: project.id,
+                  href: projectPath(role, lang, project.id),
+                  name: tx(project.name),
+                  navy: project.tone === "navy",
+                  when: tx(view.when),
+                  chips: view.highlights.slice(0, 3).map(tx),
+                  featured: featured[role].includes(project.id),
+                }))}
+              />
             </div>
           </section>
 

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { plain } from "@/components/Rich";
 import { pathFor, projectPath, ROLES } from "@/lib/i18n";
-import { findProject, projectOrder, projects, projectsFor } from "./projects";
+import { featured, findProject, projectOrder, projects, projectsFor } from "./projects";
 import * as site from "./site";
 
 const HANGUL = /[ㄱ-ㆎ가-힣]/;
@@ -63,6 +63,10 @@ describe("project pages", () => {
     for (const role of ROLES) for (const id of projectOrder[role]) expect(findProject(role, id)).not.toBeNull();
     expect(findProject("frontend", "baeugo")).toBeNull();
     expect(findProject("pm", "nope")).toBeNull();
+  });
+
+  it("only features projects the version actually lists", () => {
+    for (const role of ROLES) for (const id of featured[role]) expect(projectOrder[role]).toContain(id);
   });
 
   it("builds project paths under each version", () => {

@@ -761,6 +761,15 @@ export const projectOrder: Record<Role, string[]> = {
   pm: ["baeugo", "graduation", "planu", "tripick", "augu", "ttokttok", "vsgg"],
 };
 
+/**
+ * Featured projects per version. The home list shows only these by default, with a toggle for the rest.
+ * Leave a version's list empty to show everything without a toggle.
+ */
+export const featured: Record<Role, string[]> = {
+  frontend: [],
+  pm: ["baeugo", "graduation", "planu", "tripick"],
+};
+
 export function findProject(role: Role, id: string): { project: Project; view: ProjectView } | null {
   if (!projectOrder[role].includes(id)) return null;
   const project = projects.find((p) => p.id === id);
