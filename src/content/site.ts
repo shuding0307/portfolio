@@ -372,6 +372,8 @@ export const ui = {
   viewWork: { en: "View work ↓", ko: "프로젝트 보기 ↓" },
   resume: { en: "Résumé PDF", ko: "이력서 PDF" },
   details: { en: "View details", ko: "자세히 보기" },
+  prev: { en: "Previous projects", ko: "이전 프로젝트" },
+  next: { en: "Next projects", ko: "다음 프로젝트" },
   problem: { en: "Problem", ko: "문제" },
   solution: { en: "Solution", ko: "해결" },
   did: { en: "What I did", ko: "한 일" },

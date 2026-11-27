@@ -21,6 +21,7 @@ import {
 } from "@/lib/i18n";
 import { Rich } from "./Rich";
 import { SectionDots } from "./SectionDots";
+import { CardTrack } from "./CardTrack";
 
 function tagColor(item: Text): string {
   const key = typeof item === "string" ? item : item.en;
@@ -198,7 +199,7 @@ export function Portfolio({ role, lang }: { role: Role; lang: Lang }) {
                 <b>{tx(ui.work)}</b>
                 <small>{tx(copy.workSub)}</small>
               </h2>
-              <div className="pgrid">
+              <CardTrack label={tx(ui.work)} prevLabel={tx(ui.prev)} nextLabel={tx(ui.next)}>
                 {work.map(({ project, view }) => (
                   <article
                     className={view.wide ? "proj wide" : "proj"}
@@ -292,7 +293,7 @@ export function Portfolio({ role, lang }: { role: Role; lang: Lang }) {
                     )}
                   </article>
                 ))}
-              </div>
+              </CardTrack>
             </div>
           </section>
 
