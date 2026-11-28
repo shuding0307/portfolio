@@ -17,6 +17,7 @@ import {
 } from "@/lib/i18n";
 import { ProjectList } from "./ProjectList";
 import { Rich } from "./Rich";
+import { StrengthCard } from "./StrengthCard";
 import { StrengthVisual } from "./StrengthVisual";
 import { splitStack, TechIcons, TechLogo } from "./TechIcons";
 import { SectionDots } from "./SectionDots";
@@ -84,19 +85,17 @@ export function Portfolio({ role, lang }: { role: Role; lang: Lang }) {
               </h2>
               <div className="caps">
                 {copy.strengths.map((cap, i) => (
-                  <article className="cap" key={i}>
-                    {cap.visual && <StrengthVisual kind={cap.visual} lang={lang} />}
-                    {cap.label && <div className="cap-label">{tx(cap.label)}</div>}
-                    <h3>{tx(cap.title)}</h3>
-                    <div className="cap-body">
-                      {tx(cap.body)
-                        .split("\n\n")
-                        .map((para, j) => (
-                          <p key={j}>{para}</p>
-                        ))}
-                    </div>
-                    {cap.projects && <div className="cap-proj">{tx(cap.projects)}</div>}
-                  </article>
+                  <StrengthCard
+                    key={i}
+                    visual={cap.visual ? <StrengthVisual kind={cap.visual} lang={lang} /> : undefined}
+                    label={cap.label ? tx(cap.label) : undefined}
+                    title={tx(cap.title)}
+                    summary={cap.summary ? tx(cap.summary) : undefined}
+                    body={tx(cap.body)}
+                    projects={cap.projects ? tx(cap.projects) : undefined}
+                    moreLabel={tx(ui.moreDetails)}
+                    closeLabel={tx(ui.closeDialog)}
+                  />
                 ))}
               </div>
             </div>

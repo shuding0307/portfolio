@@ -33,6 +33,8 @@ export type RoleCopy = {
     /** Small numbered label above the title, e.g. "01 · 제품 관점". */
     label?: Text;
     title: Text;
+    /** One or two lines shown on the card; the full text opens in a modal. */
+    summary?: Text;
     body: Text;
     projects?: Text;
     visual?: StrengthVisualKind;
@@ -92,6 +94,10 @@ export const roles: Record<Role, RoleCopy> = {
           en: "Performance work I measure and improve",
           ko: "측정하고 개선하는 성능 최적화",
         },
+        summary: {
+          en: "VSGG mobile Lighthouse 82 → 97 and LCP cut by 44%",
+          ko: "VSGG 모바일 Lighthouse 82 → 97, LCP 44% 단축",
+        },
         body: {
           en: "I measure the performance problems that affect user experience, then fix them. On VSGG, SSR with TanStack Query hydration, code splitting and dependency cleanup raised the mobile Lighthouse score from 82 to 97 and cut LCP by 44%.",
           ko: "사용자 경험에 영향을 주는 성능 문제를 측정하고 개선합니다. VSGG에서 SSR과 TanStack Query hydration, 코드 스플리팅, 의존성 정리를 적용해 모바일 Lighthouse 점수를 82에서 97로 높이고 LCP를 44% 개선했습니다.",
@@ -103,6 +109,10 @@ export const roles: Record<Role, RoleCopy> = {
         title: {
           en: "Complex data flows and state",
           ko: "복잡한 데이터 흐름과 상태 관리",
+        },
+        summary: {
+          en: "Role-based access control and route guards at Douzone Bizon; STOMP real-time chat on PlanU",
+          ko: "더존비즈온의 역할별 접근 제어·라우트 가드, PlanU의 STOMP 실시간 채팅",
         },
         body: {
           en: "I understand and build service flows with user roles, auth state and real-time data. At Douzone Bizon I implemented role-based access control and route guards, and on PlanU I built STOMP real-time chat with rendering per message type.",
@@ -118,6 +128,10 @@ export const roles: Record<Role, RoleCopy> = {
         title: {
           en: "Connecting frontend and backend",
           ko: "프론트엔드와 백엔드를 연결하는 시스템 이해",
+        },
+        summary: {
+          en: "Part in DB schema and API design at Douzone Bizon; React Native and Kakao Maps via WebView on Tripick",
+          ko: "더존비즈온의 DB 스키마·API 설계 참여, Tripick의 React Native·카카오맵 WebView 연동",
         },
         body: {
           en: "Beyond building screens, I consider APIs, data structures and how external services connect. At Douzone Bizon I took part in DB schema and API design, and on Tripick I connected React Native and Kakao Maps through a WebView and a postMessage bridge.",
@@ -148,6 +162,10 @@ export const roles: Record<Role, RoleCopy> = {
           en: "I test hypotheses against user reactions and improve the product direction",
           ko: "사용자 반응을 바탕으로 가설을 검증하고, 제품 방향을 개선합니다",
         },
+        summary: {
+          en: "Tested a hypothesis with a survey on Tripick, and redesigned Augu's direction from user feedback",
+          ko: "Tripick 설문으로 가설을 검증하고, Augu는 사용자 피드백으로 방향을 재설계",
+        },
         body: {
           en: "On Tripick, I pivoted from context-based recommendations to the problem of missing travel information in shrinking regions. In a survey, 81.3% of 91 people named a lack of travel information as a difficulty, which supported the problem hypothesis, but I did not go as far as concretising a differentiation strategy against existing services.\n\nOn Augu, I ran interviews and a survey with real creators to understand their problems and the tools they needed, and compared four existing tools to shape the direction for differentiation. The public-account analysis was used by 85 people in 2 days; after closing it, the landing page drew 394 visitors over the next 4 weeks, showing early user interest. I then used user feedback to redesign the service around personalised brand guides.",
           ko: "Tripick에서는 맥락 기반 추천에서 소멸지역의 여행 정보 부족 문제로 피보팅했습니다. 91명 중 81.3%가 여행 정보 부족을 어려움으로 꼽아 문제 가설을 뒷받침했지만, 기존 서비스와의 차별화 전략까지 구체화하지는 못했습니다.\n\nAugu에서는 실제 크리에이터들과 인터뷰·설문조사를 진행해 문제와 필요한 도구를 파악하고, 기존 도구 4종을 비교하며 서비스의 차별화 방향을 구체화했습니다. 공개 계정 기반 분석 기능은 2일간 85명이 사용했고, 기능을 닫은 뒤 4주간 랜딩페이지 방문자 394명으로 초기 사용자 관심을 확인했습니다. 이후 사용자 피드백을 반영해 개인화된 브랜드 가이드 중심으로 서비스를 재설계했습니다.",
@@ -160,6 +178,10 @@ export const roles: Record<Role, RoleCopy> = {
           en: "I design the MVP around technical feasibility and development priorities",
           ko: "기술적 실현 가능성과 개발 우선순위를 고려해 MVP를 설계합니다",
         },
+        summary: {
+          en: "Split features into 3 tiers and cut the DB from 37+ to 28 tables to finish the core on time",
+          ko: "기능을 3단계로 나누고 DB를 37개 이상에서 28개로 줄여 기간 내 핵심 기능 완성",
+        },
         body: {
           en: "On the Douzone Bizon BAEUGO project, to deliver the core value within the limited development period, I divided the features into must-have, core differentiator and later tiers and adjusted their priorities.\n\nI also redesigned the DB schema to fit the MVP scope. I merged the course-version management and instructor certification file tables into existing tables and removed unnecessary history, cutting the tables from 37 or more to 28.\n\nAs a result, we finished both the must-have and the core differentiating features within the set period.",
           ko: "더존비즈온 BAEUGO 프로젝트에서 제한된 개발 기간 내 핵심 가치를 구현하기 위해 기능을 필수·핵심 차별화·고도화 단계로 구분하고 우선순위를 조정했습니다.\n\nDB 스키마 역시 MVP 범위에 맞춰 재설계했습니다. 강좌 버전 관리와 강사 인증 파일 테이블을 기존 테이블에 통합하고 불필요한 이력을 제거해 테이블을 37개 이상에서 28개로 축소했습니다.\n\n그 결과, 정해진 기간 내 필수 기능과 핵심 차별화 기능을 모두 완성했습니다.",
@@ -171,6 +193,10 @@ export const roles: Record<Role, RoleCopy> = {
         title: {
           en: "I understand the technical context and coordinate execution to fit the team's situation",
           ko: "기술적 맥락을 이해하고, 팀의 상황에 맞춰 실행을 조율합니다",
+        },
+        summary: {
+          en: "Coordinated priorities and QA on PlanU, handled map constraints on Tripick, proposed the auth method on BAEUGO",
+          ko: "PlanU 우선순위·QA 조율, Tripick 지도 제약 대응, BAEUGO 인증 방식 제안",
         },
         body: {
           en: "I decide how to execute and solve problems with the team's technical skills, schedule and technical constraints in mind.\n\n• PlanU: managed the 6-person team's development priorities and 13 QA scenarios, and led the service launch through the third QA round.\n\n• Tripick: responded early to the Kakao Maps registration risk and built the map feature with a React web view and postMessage.\n\n• BAEUGO: compared the pros and cons of three solutions to the protected-video error and, working with the backend, resolved it with signed URLs.",
@@ -323,6 +349,8 @@ export const ui = {
   logo: { en: "Douzone\nBizon", ko: "더존\n비즈온" },
   keyResp: { en: "Key responsibilities", ko: "주요 업무 보기" },
   feedbackInsight: { en: "Key takeaway", ko: "핵심 회고" },
+  moreDetails: { en: "Read more", ko: "자세히 보기" },
+  closeDialog: { en: "Close", ko: "닫기" },
   viewMore: { en: "Learn more ↓", ko: "자세히 보기 ↓" },
   resume: { en: "Résumé PDF", ko: "이력서 PDF" },
   details: { en: "View details", ko: "자세히 보기" },

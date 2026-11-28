@@ -496,3 +496,25 @@ body { margin: 0; background: #fff; word-break: keep-all; -webkit-font-smoothing
 .pf-detail .fb-final b { display: block; margin-bottom: 2px; font-size: 12.5px; letter-spacing: .04em; color: var(--m-navy); }
 
 .pf .hero h1 { white-space: pre-line; }
+
+/* strengths: compact cards with the full text in a modal */
+.pf .cap-sum { margin: 0; font-size: 14px; line-height: 1.6; color: var(--m-mut); }
+.pf .cap-more { justify-self: start; margin-top: 2px; padding: 0; border: 0; background: none; font: 700 13.5px var(--f-body), sans-serif; color: var(--m-navy); cursor: pointer; }
+.pf .cap-more:hover { color: var(--m-pink); }
+.pf .cap-more:focus-visible { outline: 2px solid var(--m-pink); outline-offset: 3px; border-radius: 4px; }
+.pf .cap-dialog { margin: auto; inset: 0; width: min(640px, calc(100vw - 32px)); max-height: calc(100svh - 48px); padding: 0; border: 0; border-radius: 20px; background: #fff; color: var(--m-ink); box-shadow: 0 24px 64px rgba(21,26,51,.35); overflow: auto; }
+.pf .cap-dialog::backdrop { background: rgba(21,26,51,.55); }
+.pf .cap-dialog-in { position: relative; padding: 28px 28px 26px; display: grid; gap: 12px; }
+.pf .cap-dialog h3 { margin: 4px 36px 0 0; font-size: 21px; line-height: 1.35; }
+.pf .cap-dialog .cap-body { gap: 10px; }
+.pf .cap-dialog .cap-body p { font-size: 15px; line-height: 1.75; color: var(--m-ink); }
+.pf .cap-close { position: absolute; top: 14px; right: 16px; width: 34px; height: 34px; border: 0; border-radius: 50%; background: var(--m-gray); font-size: 22px; line-height: 1; color: var(--m-navy); cursor: pointer; }
+.pf .cap-close:hover { background: var(--m-blush); }
+body:has(.cap-dialog[open]) { overflow: hidden; }
+.pf .cap:has(> .viz) > .cap-dialog { margin: auto; }
+
+/* full project list taller than the screen: add a snap point at its bottom so the last row can be reached */
+@media (max-height: 1100px) {
+  .pf #work:has(.plist-wrap[data-all="true"]) { position: relative; }
+  .pf #work:has(.plist-wrap[data-all="true"])::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; scroll-snap-align: end; }
+}

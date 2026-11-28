@@ -37,7 +37,7 @@ export function ProjectList({
   const featuredCount = rows.filter((r) => r.featured).length;
 
   return (
-    <div className="plist-wrap">
+    <div className="plist-wrap" data-all={showAll ? "true" : "false"}>
       {hasFeatured && (
         <div className="pfilter" role="group" aria-label={labels.group}>
           <button type="button" aria-pressed={!showAll} onClick={() => setShowAll(false)}>
