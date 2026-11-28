@@ -137,8 +137,8 @@ export const roles: Record<Role, RoleCopy> = {
     title: { en: "Suhyeon Lee · Technical PM", ko: "이수현 · 기술 PM" },
     kicker: { en: "Portfolio · TPM", ko: "Portfolio · TPM" },
     headline: {
-      en: "I grasp the ==essence of the problem== and find the best way to execute for the situation.",
-      ko: "==문제의 본질==을 파악하고, 상황에 맞는 최선의 실행 방법을 찾습니다.",
+      en: "I take technical constraints and the situation into account\nto find and apply a ==workable solution==.",
+      ko: "기술적 제약과 상황을 고려해\n==실행 가능한 해결책==을 찾아 적용합니다.",
     },
     strengths: [
       {
