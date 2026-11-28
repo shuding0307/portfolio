@@ -1024,12 +1024,12 @@ export const projects: Project[] = [
     tone: "pink",
     background: {
       business: {
-        en: "A Software Engineering course team project in spring 2026.",
-        ko: "2026년 1학기 소프트웨어공학 수업의 팀 프로젝트입니다.",
+        en: "Done as a team project for a Software Engineering course in the spring 2026 semester.",
+        ko: "2026년 1학기 소프트웨어공학 수업의 팀 프로젝트로 진행했습니다.",
       },
       pain: {
-        en: "Once minors and double majors mix, graduation requirements get complicated, and students have to work them out by hand.",
-        ko: "부전공·복수전공이 섞이면 졸업요건이 복잡해져서, 학생이 직접 따져 보기 어렵습니다.",
+        en: "Minor and double-major students face complex, differing graduation requirements for each major, which makes it hard to check and manage completed courses and remaining requirements by hand.",
+        ko: "부전공·복수전공 학생은 전공별 졸업요건이 복잡하고 서로 달라, 이수 과목과 남은 요건을 직접 확인하고 관리하기 어렵습니다.",
       },
     },
     outcome: {
@@ -1065,16 +1065,16 @@ export const projects: Project[] = [
         cases: [
           {
             title: {
-              en: "Leading a project with low participation",
-              ko: "참여가 저조한 팀에서 프로젝트 리딩",
+              en: "Driving the project by getting the team to participate",
+              ko: "팀 참여를 이끌며 프로젝트 진행 주도",
             },
             problem: {
-              en: "Checking graduation requirements by hand was far too complicated once minors and double majors mixed. But early on, team participation was low and no team lead had been named, so the work was not moving smoothly.",
-              ko: "부전공·복수전공이 섞이면 학생이 직접 졸업요건을 확인하기가 너무 복잡했습니다. 하지만 프로젝트 초기 팀원들의 참여가 저조했고, 팀장도 정해지지 않아 작업이 원활하게 진행되지 않았습니다.",
+              en: "Minor and double-major students found it hard to check and manage complicated graduation requirements by hand. Early on, team participation was low and no team lead had been named, so the work was not moving smoothly.",
+              ko: "부전공·복수전공 학생은 복잡한 졸업요건을 직접 확인하고 관리하기 어려웠습니다. 프로젝트 초기 팀원들의 참여가 저조했고, 팀장이 정해지지 않아 진행이 원활하지 않았습니다.",
             },
             solution: {
-              en: "• Technical design: Collected school policies and related documents by crawling and designed a RAG chatbot to answer questions. Judgments where accuracy matters, such as whether graduation requirements are met, ran on separate calculation logic instead of AI.\n• Project leading: I divided the roles first and led the Discord meetings. I managed the team's progress by recording decisions and remaining tasks in Notion, and finished the project by taking on everything from development to making the presentation materials and presenting.",
-              ko: "• 기술 설계: 학교 정책과 관련 문서를 크롤링으로 수집하고, RAG 챗봇으로 질문에 답하도록 설계했습니다. 졸업요건 충족 여부처럼 정확성이 중요한 판정은 AI가 아닌 별도의 계산 로직으로 처리했습니다.\n• 프로젝트 리딩: 먼저 역할을 분담하고 Discord 회의를 주도했습니다. Notion에 결정 사항과 남은 작업을 정리하며 팀의 진행 상황을 관리했고, 개발부터 발표 자료 제작과 발표까지 맡아 프로젝트를 마무리했습니다.",
+              en: "• Technical design: Collected school policies and related documents by crawling and designed a RAG chatbot to answer graduation-requirement questions. Judgments where accuracy matters, such as whether requirements are met, ran on separate calculation logic instead of AI.\n• Project leading: I volunteered to divide the roles and led the Discord meetings. I managed progress by recording decisions and work in Notion, and finished the project by taking on everything from development to making the presentation materials and presenting.",
+              ko: "• 기술 설계: 학교 정책 및 관련 문서를 크롤링으로 수집하고, RAG 챗봇을 통해 졸업요건 관련 질문에 답하도록 설계했습니다. 졸업요건 충족 여부처럼 정확성이 중요한 판정은 AI 대신 별도의 계산 로직으로 처리했습니다.\n• 프로젝트 리딩: 자발적으로 역할 분담을 진행하고 Discord 회의를 주도했습니다. Notion에 결정 사항과 작업 내용을 정리해 진행 상황을 관리했으며, 개발부터 발표 자료 제작 및 발표까지 맡아 프로젝트를 마무리했습니다.",
             },
             result: {
               en: "Final project evaluation: A+.",
@@ -1083,20 +1083,20 @@ export const projects: Project[] = [
           },
           {
             title: {
-              en: "Choosing the backend for a RAG chatbot",
-              ko: "RAG 챗봇을 위한 백엔드 선택",
+              en: "Choosing a backend technology for the RAG chatbot",
+              ko: "RAG 챗봇 구현을 위한 백엔드 기술 선택",
             },
             problem: {
-              en: "I had only studied Node.js, but the plan included a RAG chatbot from the start, so the backend had to fit AI and document-processing work well.",
-              ko: "저는 Node.js만 공부해 본 상태였지만, 처음부터 RAG 챗봇까지 기획했기 때문에 AI와 문서 처리 연동에 잘 맞는 백엔드가 필요했습니다.",
+              en: "I only had Node.js experience, but to build the RAG chatbot and document processing I had to choose a backend technology that fit AI integration.",
+              ko: "Node.js 개발 경험만 있었지만, RAG 챗봇과 문서 처리 기능을 구현하기 위해 AI 연동에 적합한 백엔드 기술을 선택해야 했습니다.",
             },
             solution: {
-              en: "Weighed it against the plan and the team: Python's AI ecosystem suited the RAG work, and a teammate had FastAPI experience. I chose FastAPI and learned it myself rather than sticking with what I already knew.",
-              ko: "기획과 팀 상황을 함께 고려했습니다. RAG 작업에는 Python의 AI 생태계가 맞았고, 팀원 중 FastAPI 경험자도 있었습니다. 익숙한 Node.js 대신 FastAPI를 선택하고 직접 공부해 사용했습니다.",
+              en: "I judged that Python's AI and document-processing ecosystem suited the RAG work. A teammate also had FastAPI experience, so, weighing collaboration and implementation efficiency, I chose FastAPI and built the backend while learning it myself.",
+              ko: "Python의 AI·문서 처리 생태계가 RAG 구현에 적합하다고 판단했습니다. 또한 팀원 중 FastAPI 경험자가 있어 협업과 구현 효율을 고려해 FastAPI를 선택하고, 직접 학습하며 백엔드를 구현했습니다.",
             },
             result: {
-              en: "Picked the tool that fit the plan over the one I already knew, and learned it during the project.",
-              ko: "익숙한 기술보다 기획에 맞는 기술을 골라, 프로젝트를 진행하며 직접 익혀 적용했습니다.",
+              en: "Chose FastAPI over the familiar Node.js based on the project's requirements and the technical ecosystem, and learned the new technology and applied it to the implementation.",
+              ko: "기존에 익숙한 Node.js 대신 프로젝트 요구사항과 기술 생태계를 고려해 FastAPI를 선택하고, 새로운 기술을 학습해 구현에 적용했습니다.",
             },
           },
         ],
@@ -1441,8 +1441,8 @@ export const projects: Project[] = [
     tone: "pink",
     background: {
       business: {
-        en: "A team project from a school startup club: an app that guides older adults who are unfamiliar with digital devices through using their smartphone by voice command.\n\nAs everyday services such as kiosks, mobile banking and online ticketing quickly moved to contact-free formats, access to services for older adults who are not used to digital environments became an important problem.\n\nAccording to KB Kookmin Card's analysis of senior spending, people aged 65 and over paid 86% of their spending in major categories offline (70% for those under 65). Yet their card spending grew 143% compared with 2019, far above the overall average increase of 34%.\nSource: KB Kookmin Card senior spending analysis (May 2025 – Apr 2026)\n\nBased on this change, we focused on helping seniors who are not used to digital environments avoid being left out of everyday spending and service use.",
-        ko: "학교 창업동아리에서 진행한 팀 프로젝트로, 디지털 기기 사용이 낯선 시니어가 음성 명령을 통해 스마트폰 사용법을 안내받는 앱입니다.\n\n키오스크, 모바일 뱅킹, 온라인 예매 등 일상 서비스가 빠르게 비대면으로 전환되면서 디지털 환경에 익숙하지 않은 고령층의 서비스 접근성이 중요한 문제로 떠올랐습니다.\n\nKB국민카드의 시니어 소비 분석에 따르면, 65세 이상은 주요 업종 이용금액의 86%를 오프라인에서 결제했습니다(65세 미만은 70%). 반면 이들의 카드 이용금액은 2019년 대비 143% 증가해 전체 평균 증가율인 34%를 크게 웃돌았습니다.\n출처: KB국민카드 시니어 소비 분석 (2025.5~2026.4)\n\n저희는 이러한 변화를 바탕으로 디지털 환경에 익숙하지 않은 시니어가 일상적인 소비와 서비스 이용에서 소외되지 않도록 돕는 문제에 주목했습니다.",
+        en: "A project from a school startup club: an app that guides older adults who are unfamiliar with digital devices through using their smartphone by voice command.\n\nAs everyday services such as kiosks, mobile banking and online ticketing quickly moved to contact-free formats, access to services for older adults who are not used to digital environments became an important problem.\n\nAccording to KB Kookmin Card's analysis of senior spending, people aged 65 and over paid 86% of their spending in major categories offline (70% for those under 65). Yet their card spending grew 143% compared with 2019, far above the overall average increase of 34%.\nSource: KB Kookmin Card senior spending analysis (May 2025 – Apr 2026)\n\nBased on this change, we focused on helping seniors who are not used to digital environments avoid being left out of everyday spending and service use.",
+        ko: "학교 창업동아리에서 진행한 프로젝트로, 디지털 기기 사용이 낯선 시니어가 음성 명령을 통해 스마트폰 사용법을 안내받는 앱입니다.\n\n키오스크, 모바일 뱅킹, 온라인 예매 등 일상 서비스가 빠르게 비대면으로 전환되면서 디지털 환경에 익숙하지 않은 고령층의 서비스 접근성이 중요한 문제로 떠올랐습니다.\n\nKB국민카드의 시니어 소비 분석에 따르면, 65세 이상은 주요 업종 이용금액의 86%를 오프라인에서 결제했습니다(65세 미만은 70%). 반면 이들의 카드 이용금액은 2019년 대비 143% 증가해 전체 평균 증가율인 34%를 크게 웃돌았습니다.\n출처: KB국민카드 시니어 소비 분석 (2025.5~2026.4)\n\n저희는 이러한 변화를 바탕으로 디지털 환경에 익숙하지 않은 시니어가 일상적인 소비와 서비스 이용에서 소외되지 않도록 돕는 문제에 주목했습니다.",
       },
       pain: {
         en: "Older adults who are not used to digital devices struggle with apps because of complicated screens and too much information.\n\n• Hard to find the next step: with many buttons and menus and icons whose meaning is not obvious, they don't know what to press next.\n• Hard to read and understand information: small text and long instructions are a burden to read and follow.\n• Hard to ask for help: it is awkward to keep asking family or staff, and if they can't solve it alone they sometimes give up using it.\n• Afraid of making a mistake: they hesitate to try new features for fear of paying by accident or not being able to go back a step.\n\nTo solve these problems, we designed an experience that reduces the burden of interpreting the screen and lets users ask by voice and be guided step by step to the next action.",
@@ -1464,8 +1464,8 @@ export const projects: Project[] = [
     views: {
       pm: {
         when: {
-          en: "Mar 2026 – Present · Team project · Planning & UI/UX",
-          ko: "2026.03 – 현재 · 팀 프로젝트 · 기획 · UI/UX",
+          en: "Mar 2026 – Present · Startup club · Planning & UI/UX",
+          ko: "2026.03 – 현재 · 창업동아리 · 기획 · UI/UX",
         },
         summary: {
           en: "An app that guides older adults who are unfamiliar with digital devices through using their smartphone by voice command.\nI took part in planning the service with my teammates, and shaped the user flow and UI/UX so that older adults can understand and follow it easily.",
@@ -1504,10 +1504,10 @@ export const projects: Project[] = [
         ],
         details: [
           {
-            label: { en: "Criteria", ko: "기준" },
+            label: { en: "Design criteria", ko: "디자인 기준" },
             body: {
-              en: 'Broke "busy" down into user traits (presbyopia, lower contrast sensitivity, color vision differences, hand tremor) and set a rule for each: contrast of at least 4.5:1, body text of at least 16sp, 60dp main buttons. Compared three colour candidates by contrast (blue 6.4:1, deep teal 5.1:1) and unified the screens on one signature blue.',
-              ko: '"정신없다"를 노안, 대비 감도 저하, 색각이상, 손 떨림 같은 사용자 특성으로 쪼개고 각각 기준을 정했습니다. 대비 4.5:1 이상, 본문 16sp 이상, 주요 버튼 60dp. 색 후보 세 가지를 대비 수치로 비교해(블루 6.4:1, 딥 틸 5.1:1) 시그니처 블루 하나로 정리했습니다.',
+              en: 'Turned the vague feedback "busy" into user traits (presbyopia, lower contrast sensitivity, color vision differences, hand tremor) and set design criteria to match: contrast of at least 4.5:1, body text of at least 16sp, 60dp main buttons. Compared the contrast of three colour candidates (blue 6.4:1, deep teal 5.1:1) and unified the screens on the signature blue.',
+              ko: "'정신없다'는 모호한 피드백을 노안, 대비 감도 저하, 색각 이상, 손 떨림 등 사용자 특성으로 구체화하고, 이에 맞춰 디자인 기준을 설정했습니다. 대비 4.5:1 이상, 본문 16sp 이상, 주요 버튼 60dp를 기준으로 삼았습니다. 색상 후보 3종의 대비 수치를 비교(블루 6.4:1, 딥 틸 5.1:1)해 시그니처 블루로 통일했습니다.",
             },
           },
         ],
