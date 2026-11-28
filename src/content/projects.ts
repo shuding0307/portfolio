@@ -89,7 +89,7 @@ export const projects: Project[] = [
     id: "vsgg",
     tagline: {
       en: "A League of Legends (LoL) fault-judging community service",
-      ko: "리그 오브 레전드(LOL) 과실 판결 커뮤니티 서비스",
+      ko: "리그 오브 레전드(LoL) 과실 판결 커뮤니티 서비스",
     },
     repo: "https://github.com/shuding0307/VSGG-FE",
     logo: { src: "/logos/vsgg.png", alt: "VSGG", width: 200, height: 200 },
@@ -103,29 +103,32 @@ export const projects: Project[] = [
         ko: "롤 플레이어가 플레이 영상을 올리고, 누구 잘못인지 다른 플레이어들의 투표로 판정받는 커뮤니티. 2년 넘게 함께 운영하고 있는 라이브 서비스입니다.",
       },
       pain: {
-        en: "On mobile, it took 4.14 seconds for the home page's main content to appear, so the loading time was long.",
-        ko: "모바일에서 홈 화면의 주요 콘텐츠가 보이기까지 4.14초가 걸려, 로딩되는 시간이 길었습니다.",
+        en: "On mobile it took 4.14 seconds for the home page's main content to appear, so the initial loading performance needed improving.",
+        ko: "모바일에서 홈 화면의 주요 콘텐츠가 표시되기까지 4.14초가 걸려 초기 로딩 성능 개선이 필요했습니다.",
       },
     },
     outcome: {
       wins: [
         {
-          en: "95 PRs over 2+ years: voting, judgment period and record, claim votes, comment replies and mentions",
-          ko: "2년 넘게 PR 95개: 투표, 판결 기간·전적, 주장 판결, 댓글 답글·멘션",
-        },
-        { en: "Mobile Lighthouse 82 → 97", ko: "모바일 Lighthouse 82 → 97" },
-        {
-          en: "LCP 4.14s → 2.33s (−44%), first-load JS 206 kB → 116 kB (−44%)",
-          ko: "LCP 4.14초 → 2.33초(−44%), 첫 로드 JS 206 kB → 116 kB(−44%)",
+          en: "Took part in developing a live service for over 2 years and wrote 95 PRs",
+          ko: "2년 이상 라이브 서비스 개발에 참여하며 95개 PR 작성",
         },
         {
-          en: "Voting, result graphs, disputes and new vote types shipped through reviewed PRs over 2+ years",
-          ko: "2년 넘게 PR 리뷰를 거쳐 투표, 결과 그래프, 이의제기, 새 투표 유형 출시",
+          en: "Developed and shipped major features: the voting system, judgment period and record, claim judgments, and comment replies and mentions",
+          ko: "투표 시스템, 판결 기간·전적, 주장 판결, 댓글 답글·멘션 등 주요 기능 개발 및 출시",
+        },
+        {
+          en: "Mobile Lighthouse 82 → 97",
+          ko: "모바일 Lighthouse 82점 → 97점 개선",
+        },
+        {
+          en: "LCP 4.14s → 2.33s (about 44% lower), first-load JS 206 kB → 116 kB (about 44% lower)",
+          ko: "LCP 4.14초 → 2.33초(약 44% 감소), 첫 로드 JS 206 kB → 116 kB(약 44% 감소)",
         },
       ],
       lesson: {
-        en: "User experience improves not from one feature but from finding, measuring and fixing friction again and again over a long time.",
-        ko: "사용자 경험은 기능 한 번 추가로 좋아지는 게 아니라, 불편을 발견하고 측정하고 개선하는 일을 오래 반복할 때 좋아진다는 걸 배웠습니다.",
+        en: "I experienced that improving user experience goes beyond adding features: it comes from measuring real inconveniences, analysing their causes and improving continuously. I also learned that analysing the causes of errors in other parts myself and passing on the evidence and the direction for the fix, so the problem is made concrete, matters for collaboration in development.",
+        ko: "사용자 경험 개선은 단순히 기능을 추가하는 데 그치지 않고, 실제 불편을 측정하고 원인을 분석해 지속적으로 개선하는 과정에서 이루어진다는 점을 경험했습니다. 또한 다른 파트의 오류도 직접 원인을 분석하고 근거와 수정 방향을 전달하면서, 문제를 구체화해 협업하는 것이 개발 과정에서 중요함을 배웠습니다.",
       },
     },
     views: {
@@ -136,7 +139,7 @@ export const projects: Project[] = [
         },
         summary: {
           en: "A League of Legends (LoL) fault-judging community service.\nImproved mobile performance through SSR with TanStack Query hydration, code splitting and dependency cleanup, and maintained the live product for 2+ years through reviewed PRs.",
-          ko: "리그 오브 레전드(LOL) 과실 판결 커뮤니티 서비스.\nTanStack Query hydration을 활용한 SSR, 코드 스플리팅, 의존성 정리로 모바일 성능을 개선했고, 리뷰를 거친 PR로 2년 넘게 라이브 서비스를 운영했습니다.",
+          ko: "리그 오브 레전드(LoL) 과실 판결 커뮤니티 서비스.\nTanStack Query hydration을 활용한 SSR, 코드 스플리팅, 의존성 정리로 모바일 성능을 개선했고, 리뷰를 거친 PR로 2년 넘게 라이브 서비스를 운영했습니다.",
         },
         highlights: [
           "Lighthouse **82 → 97**",
@@ -147,34 +150,34 @@ export const projects: Project[] = [
         stack: "Next.js · TypeScript · TanStack Query · Zustand · Tailwind CSS",
         cases: [
           {
-            title: { en: "Slow mobile first load", ko: "느린 모바일 첫 화면" },
+            title: { en: "Improving mobile page performance", ko: "모바일 페이지 성능 개선" },
             problem: {
-              en: "The mobile home page loaded slowly: LCP 4.14s and 206 kB of First Load JS.",
-              ko: "모바일 홈 화면 로딩이 느렸습니다. LCP 4.14초, First Load JS 206 kB였습니다.",
+              en: "Measuring the initial loading performance of the mobile page showed a Lighthouse score of 82, an LCP of 4.14 seconds and 206 kB of first-load JS, so showing the main content was delayed.",
+              ko: "모바일 페이지의 초기 로딩 성능을 측정한 결과, Lighthouse 82점, LCP 4.14초, 첫 로드 JS 206 kB로 주요 콘텐츠 표시까지 지연이 발생했습니다.",
             },
             solution: {
-              en: "Prefetched data on the server with TanStack Query hydration, split mobile and desktop code, and removed unused libraries.",
-              ko: "TanStack Query hydration으로 서버에서 데이터를 미리 불러오고, 모바일·데스크톱 코드를 나누고, 쓰지 않는 라이브러리를 정리했습니다.",
+              en: "To improve initial loading, I applied SSR based on TanStack Query hydration, code splitting and cleanup of unneeded dependencies. The improvements went in through PR review, and I re-measured the performance metrics.",
+              ko: "초기 로딩 성능 개선을 위해 TanStack Query hydration 기반 SSR, 코드 스플리팅, 불필요한 의존성 정리를 적용했습니다. PR 리뷰를 거쳐 개선 사항을 반영하고 성능 지표를 재측정했습니다.",
             },
             result: {
-              en: "Lighthouse 82 → 97, LCP 4.14s → 2.33s, First Load JS 206 kB → 116 kB.",
-              ko: "Lighthouse 82 → 97, LCP 4.14초 → 2.33초, First Load JS 206 kB → 116 kB.",
+              en: "Lighthouse 82 → 97, LCP 4.14s → 2.33s, and first-load JS 206 kB → 116 kB.",
+              ko: "Lighthouse 82점 → 97점, LCP 4.14초 → 2.33초, 첫 로드 JS 206 kB → 116 kB로 개선했습니다.",
             },
           },
         ],
         details: [
           {
-            label: { en: "Next improvements", ko: "개선 계획" },
+            label: { en: "Key features", ko: "주요 기능 개발" },
             body: {
-              en: "Not done yet; what I would refactor next. Keep one source of truth for vote state and derive the counts from it. Fix a stale closure in the voting flow. Make comment posting an optimistic update that rolls back on failure, with a lock against double submits. Add a utility, with tests, that builds the comment tree from a flat list in O(n) using a Map.",
-              ko: "아직 하지 않은, 다음에 할 리팩토링입니다. 투표 상태를 하나의 원천으로 줄이고 개수는 거기서 계산하기, 투표 흐름의 stale closure 수정, 댓글 작성을 실패 시 롤백하는 낙관적 업데이트로 바꾸고 중복 제출 잠금 추가, 평면 댓글 목록을 Map으로 O(n)에 트리로 만드는 유틸과 테스트 작성.",
+              en: "• Voting system: the voting flow, result graphs and donut charts, a judgment-period setting and a judgment-record page\n• New feature expansion: developed the 2026 \"claim\" judgment, a new vote type\n• Community: comments, replies, deletion, mentions and automatic scroll to the comment\n• Common features: a custom fetcher, Naver login with refresh-token handling, and search\n• Responsive UI: mobile screens adapted to two design redesigns",
+              ko: "• 투표 시스템: 투표 참여 흐름, 투표 결과 그래프·도넛 차트, 판결 기간 설정 및 판결 전적 페이지 구현\n• 신규 기능 확장: 2026년 신규 투표 유형인 '주장 판결' 개발\n• 커뮤니티 기능: 댓글, 답글, 삭제, 멘션 및 댓글 위치 자동 스크롤 구현\n• 공통 기능: 커스텀 Fetcher, 네이버 로그인 및 리프레시 토큰 처리, 검색 기능 구현\n• 반응형 UI: 두 차례 디자인 리뉴얼에 따른 모바일 화면 대응",
             },
           },
           {
-            label: { en: "Key features", ko: "주요 구현 기능" },
+            label: { en: "Collaboration & QA", ko: "협업 및 품질 관리" },
             body: {
-              en: '• Voting system: the voting flow, result graphs and donut charts, a judgment-period setting and a judgment-record page\n• New feature: in 2026, a new "claim" voting type where users argue their own side\n• Community: comments, replies, deletion and mentions, with automatic scroll to the comment\n• Shared service features: a custom fetcher, Naver login with refresh-token handling, and search\n• Responsive UI: mobile screens adapted to two design redesigns',
-              ko: "• 투표 시스템: 투표 참여 흐름, 투표 결과 그래프·도넛 차트, 판결 기간 설정, 판결 전적 페이지 구현\n• 신규 기능 확장: 2026년 사용자들이 각자의 주장을 펼칠 수 있는 신규 투표 유형 '주장 판결' 추가\n• 커뮤니티 기능: 댓글·답글·삭제·멘션 기능 및 댓글 위치 자동 스크롤 구현\n• 서비스 공통 기능: 커스텀 Fetcher, 네이버 로그인 및 리프레시 토큰 처리, 검색 구현\n• 반응형 UI: 두 차례의 디자인 리뉴얼에 맞춰 모바일 화면 대응",
+              en: "• Code review and feature changes through PR review\n• Analysed the causes of errors with the network tab and console and passed on the direction for the fix",
+              ko: "• PR 리뷰를 통한 기능 변경 및 코드 검토\n• 네트워크 탭과 콘솔을 활용한 오류 원인 분석 및 수정 방향 전달",
             },
           },
         ],
@@ -187,8 +190,8 @@ export const projects: Project[] = [
           ko: "2024.06 – 현재 · 팀 프로젝트 · 프론트엔드",
         },
         summary: {
-          en: "A League of Legends (LoL) fault-judging community service.\nI noticed pages felt slow before anyone asked, measured it, and turned it into a concrete problem. When other parts broke, I narrowed down the cause with the network tab and console before handing it over with fix options.",
-          ko: "리그 오브 레전드(LOL) 과실 판결 커뮤니티 서비스.\n누가 시키기 전에 페이지가 느리다는 걸 느끼고 측정해서 구체적인 문제로 바꿨습니다. 다른 파트에서 오류가 나면 네트워크 탭과 콘솔로 원인을 좁힌 뒤 수정 방안과 함께 넘기는 걸 원칙으로 했습니다.",
+          en: "A community service where League of Legends (LoL) play situations are judged for fault by vote.\nI worked on a live service for over 2 years, taking part in feature development and improvement. Without waiting for user requests, I measured the drop in mobile page performance myself and fixed it, and I collaborated on errors in other parts by analysing their causes with the network tab and console and passing on the direction for the fix.",
+          ko: "리그 오브 레전드(LoL) 플레이 상황에 대한 과실 판결을 투표로 진행하는 커뮤니티 서비스입니다.\n2년 이상 라이브 서비스를 운영하며 기능 개발과 개선에 참여했습니다. 사용자 요청에 의존하지 않고 모바일 페이지 성능 저하를 직접 측정해 개선했으며, 다른 파트의 오류도 네트워크 탭과 콘솔을 통해 원인을 분석하고 수정 방향을 전달하며 협업했습니다.",
         },
         highlights: [
           "Lighthouse **82 → 97**",
@@ -197,37 +200,34 @@ export const projects: Project[] = [
         ],
         cases: [
           {
-            title: {
-              en: "A slowness nobody had flagged",
-              ko: "아무도 짚지 않은 느림",
-            },
+            title: { en: "Improving mobile page performance", ko: "모바일 페이지 성능 개선" },
             problem: {
-              en: "Mobile pages loaded slowly: Lighthouse 82, LCP 4.14s, 206 kB of first-load JS.",
-              ko: "모바일 페이지가 느렸습니다. Lighthouse 82점, LCP 4.14초, 첫 로드 JS 206 kB였습니다.",
+              en: "Measuring the initial loading performance of the mobile page showed a Lighthouse score of 82, an LCP of 4.14 seconds and 206 kB of first-load JS, so showing the main content was delayed.",
+              ko: "모바일 페이지의 초기 로딩 성능을 측정한 결과, Lighthouse 82점, LCP 4.14초, 첫 로드 JS 206 kB로 주요 콘텐츠 표시까지 지연이 발생했습니다.",
             },
             solution: {
-              en: "Applied SSR with TanStack Query hydration, code splitting and dependency cleanup, and shipped through reviewed PRs.",
-              ko: "TanStack Query hydration을 활용한 SSR, 코드 스플리팅, 의존성 정리를 적용하고 PR 리뷰를 거쳐 반영했습니다.",
+              en: "To improve initial loading, I applied SSR based on TanStack Query hydration, code splitting and cleanup of unneeded dependencies. The improvements went in through PR review, and I re-measured the performance metrics.",
+              ko: "초기 로딩 성능 개선을 위해 TanStack Query hydration 기반 SSR, 코드 스플리팅, 불필요한 의존성 정리를 적용했습니다. PR 리뷰를 거쳐 개선 사항을 반영하고 성능 지표를 재측정했습니다.",
             },
             result: {
-              en: "Lighthouse 82 → 97, LCP 4.14s → 2.33s, first-load JS 206 kB → 116 kB.",
-              ko: "Lighthouse 82 → 97, LCP 4.14초 → 2.33초, 첫 로드 JS 206 kB → 116 kB.",
+              en: "Lighthouse 82 → 97, LCP 4.14s → 2.33s, and first-load JS 206 kB → 116 kB.",
+              ko: "Lighthouse 82점 → 97점, LCP 4.14초 → 2.33초, 첫 로드 JS 206 kB → 116 kB로 개선했습니다.",
             },
           },
         ],
         details: [
           {
-            label: { en: "Key features", ko: "주요 구현 기능" },
+            label: { en: "Key features", ko: "주요 기능 개발" },
             body: {
-              en: '• Voting system: the voting flow, result graphs and donut charts, a judgment-period setting and a judgment-record page\n• New feature: in 2026, a new "claim" voting type where users argue their own side\n• Community: comments, replies, deletion and mentions, with automatic scroll to the comment\n• Shared service features: a custom fetcher, Naver login with refresh-token handling, and search\n• Responsive UI: mobile screens adapted to two design redesigns',
-              ko: "• 투표 시스템: 투표 참여 흐름, 투표 결과 그래프·도넛 차트, 판결 기간 설정, 판결 전적 페이지 구현\n• 신규 기능 확장: 2026년 사용자들이 각자의 주장을 펼칠 수 있는 신규 투표 유형 '주장 판결' 추가\n• 커뮤니티 기능: 댓글·답글·삭제·멘션 기능 및 댓글 위치 자동 스크롤 구현\n• 서비스 공통 기능: 커스텀 Fetcher, 네이버 로그인 및 리프레시 토큰 처리, 검색 구현\n• 반응형 UI: 두 차례의 디자인 리뉴얼에 맞춰 모바일 화면 대응",
+              en: "• Voting system: the voting flow, result graphs and donut charts, a judgment-period setting and a judgment-record page\n• New feature expansion: developed the 2026 \"claim\" judgment, a new vote type\n• Community: comments, replies, deletion, mentions and automatic scroll to the comment\n• Common features: a custom fetcher, Naver login with refresh-token handling, and search\n• Responsive UI: mobile screens adapted to two design redesigns",
+              ko: "• 투표 시스템: 투표 참여 흐름, 투표 결과 그래프·도넛 차트, 판결 기간 설정 및 판결 전적 페이지 구현\n• 신규 기능 확장: 2026년 신규 투표 유형인 '주장 판결' 개발\n• 커뮤니티 기능: 댓글, 답글, 삭제, 멘션 및 댓글 위치 자동 스크롤 구현\n• 공통 기능: 커스텀 Fetcher, 네이버 로그인 및 리프레시 토큰 처리, 검색 기능 구현\n• 반응형 UI: 두 차례 디자인 리뉴얼에 따른 모바일 화면 대응",
             },
           },
           {
-            label: { en: "Tech notes", ko: "기술 메모" },
+            label: { en: "Collaboration & QA", ko: "협업 및 품질 관리" },
             body: {
-              en: "SSR with TanStack Query hydration, mobile/desktop code splitting and dependency cleanup took first-load JS from 206 kB to 116 kB. Built voting components, result graphs and new vote types through reviewed PRs.",
-              ko: "TanStack Query hydration을 활용한 SSR, 모바일·데스크톱 코드 스플리팅, 의존성 정리로 첫 로드 JS를 206 kB에서 116 kB로 줄였습니다. 투표 컴포넌트, 결과 그래프, 새 투표 유형을 PR 리뷰를 거쳐 만들었습니다.",
+              en: "• Code review and feature changes through PR review\n• Analysed the causes of errors with the network tab and console and passed on the direction for the fix",
+              ko: "• PR 리뷰를 통한 기능 변경 및 코드 검토\n• 네트워크 탭과 콘솔을 활용한 오류 원인 분석 및 수정 방향 전달",
             },
           },
         ],
@@ -485,32 +485,36 @@ export const projects: Project[] = [
     tone: "pink",
     background: {
       business: {
-        en: "Friends, study groups and project teams coordinate plans again and again. Existing scheduling tools only let you pick days of the week and times.",
-        ko: "친구 약속, 스터디, 팀 프로젝트처럼 일정을 반복해서 맞춰야 하는 모임이 많습니다. 기존 일정 조율 서비스는 요일과 시간만 고를 수 있었습니다.",
+        en: "There are many situations, such as meeting friends, study groups and team projects, where several people's schedules have to be coordinated again and again. Existing scheduling services focus on weekly views, so there was a need to extend to monthly group scheduling.",
+        ko: "친구 약속, 스터디, 팀 프로젝트 등 여러 구성원의 일정을 반복적으로 조율해야 하는 상황이 많습니다. 기존 일정 조율 서비스는 주간 단위의 일정 확인에 집중되어 있어 월 단위 모임 일정 관리로 확장할 필요가 있었습니다.",
       },
       pain: {
-        en: "In a group chat, schedules shared one by one get buried as messages pile up, and nobody can see which days this month work for everyone.",
-        ko: "단체 채팅방에서는 각자 공유한 일정이 메시지에 묻히고, 이번 달 중 다 같이 되는 날을 한눈에 보기 어렵습니다.",
+        en: "In a group chat, the schedules people share get buried in messages, and it is hard to compare at a glance which days this month work for everyone.",
+        ko: "단체 채팅방에서는 각자 공유한 일정이 메시지에 묻히고, 이번 달 중 모두가 가능한 날짜를 한눈에 비교하기 어렵습니다.",
       },
     },
     outcome: {
       wins: [
         {
+          en: "Managed a 6-person team project over 10 months and launched and deployed the service",
+          ko: "6인 팀 프로젝트를 10개월간 관리해 서비스 출시 및 배포",
+        },
+        {
+          en: "Defined 13 QA scenarios and led the third QA round",
+          ko: "13개 QA 시나리오 정의 및 3차 QA 주도",
+        },
+        {
+          en: "Built real-time chat with read receipts, unread counts and image sending",
+          ko: "읽음 처리, 안 읽은 사람 수 표시, 이미지 전송을 지원하는 실시간 채팅 구현",
+        },
+        {
           en: "Deployed with a separate React frontend and Java backend",
           ko: "React 프론트엔드와 Java 백엔드를 분리한 구조로 배포",
         },
-        {
-          en: "Real-time chat with read receipts, unread counts and image sharing",
-          ko: "읽음 처리, 안 읽은 사람 수, 이미지 전송을 갖춘 실시간 채팅",
-        },
-        {
-          en: "Led a team of 6 to launch in 10 months, with 3 QA rounds over 13 scenarios",
-          ko: "6인 팀을 이끌어 10개월 만에 출시, 13개 시나리오 3차 QA",
-        },
       ],
       lesson: {
-        en: "I moved from just building features to finding what users struggle with and designing the service structure and experience around it. Agreeing on API specs and data structures with the backend matters as much as the features, and building a product is a different problem from launching it to a market.",
-        ko: "기능을 구현하는 데서 나아가 사용자의 불편함을 발견하고, 이를 해결하기 위한 서비스 구조와 사용자 경험을 설계하는 과정을 경험했습니다. 기능이 맞물리는 서비스에서는 백엔드와 API 명세·데이터 구조를 맞추는 협업이 기능만큼 중요하고, 아이디어를 제품으로 만드는 것과 시장에 내놓는 것은 다른 문제라는 걸 배웠습니다.",
+        en: "In the planning process I experienced that it is hard not just to define features but to settle clear policies and exception-handling standards for each user situation. The standards for how features behave, the data structure and the frontend and backend implementation are all linked, so when the early policy definition was thin, repeated discussion and rework followed in development. From this I learned how important it is to make policies and requirements concrete before building features and to write them down so the team can build to the same standard.",
+        ko: "서비스 기획 과정에서 기능을 정의하는 것뿐 아니라, 사용자 상황별 정책과 예외 처리 기준을 명확히 정하는 것이 어렵다는 점을 경험했습니다. 기능 간 동작 기준과 데이터 구조, 프론트엔드·백엔드 구현 방식이 서로 연결되어 있어 초기 정책 정의가 미흡하면 개발 과정에서 반복적인 논의와 수정이 발생했습니다. 이를 통해 기능 구현에 앞서 정책과 요구사항을 구체화하고, 팀이 동일한 기준으로 개발할 수 있도록 정리하는 과정의 중요성을 배웠습니다.",
       },
     },
     views: {
@@ -597,8 +601,8 @@ export const projects: Project[] = [
           ko: "2024.09 – 2025.06 · 팀 프로젝트 · 기획 · 프론트엔드",
         },
         summary: {
-          en: "A schedule-sharing service that makes it easy to coordinate group plans and meeting schedules.\nIn a group chat, shared availability piles up in messages and gets hard to compare, and the same problem hits recurring coordination such as team projects and regular meetings. Starting from weekly scheduling services, I widened the view to a whole month and planned one flow from creating a group to meeting up on the day.",
-          ko: "단체 약속과 모임 일정을 쉽게 조율할 수 있는 일정 공유 서비스.\n단체 채팅방에서는 각자 공유한 일정이 메시지에 쌓여 비교하기 어렵고, 팀 프로젝트나 정기 모임처럼 반복되는 조율에서도 같은 문제가 생겼습니다. 기존 주간 단위 서비스에서 출발해 월 단위로 범위를 넓히고, 모임 생성부터 약속 당일 만남까지 한 흐름으로 기획했습니다.",
+          en: "A schedule-sharing service that makes it easy to coordinate group plans and meeting schedules.\nSchedule information scattered across a group chat makes it hard to compare schedules and settle plans. Focusing on the scheduling problem that keeps recurring in team projects and regular meetings, I extended the scope from weekly to monthly and designed a flow that runs from creating a group to meeting up on the day.",
+          ko: "단체 약속과 모임 일정을 쉽게 조율할 수 있는 일정 공유 서비스입니다.\n단체 채팅방에 흩어진 일정 정보는 구성원 간 일정 비교와 약속 조율을 어렵게 합니다. 팀 프로젝트와 정기 모임에서도 반복되는 일정 조율 문제에 주목해, 기존 주간 단위 서비스에서 월 단위로 범위를 확장하고 모임 생성부터 약속 당일 만남까지 이어지는 흐름을 설계했습니다.",
         },
         highlights: [
           { en: "Led a team of **6**", ko: "**6**인 팀 리딩" },
@@ -623,34 +627,34 @@ export const projects: Project[] = [
               ko: "늘어지던 사이드 프로젝트",
             },
             problem: {
-              en: "I planned the project and formed a team of 6 in September 2024, but with no outside deadline the work kept slipping.",
-              ko: "2024년 9월 직접 기획하고 6명 팀을 꾸려 시작했지만, 강제력 없는 사이드 프로젝트라 작업이 점점 늘어졌습니다.",
+              en: "In September 2024 I planned the project myself and formed a team of 6 to start a side project, but in a voluntary project environment with no enforcement, progress gradually slowed.",
+              ko: "2024년 9월, 직접 기획하고 6명 팀을 구성해 사이드 프로젝트를 시작했지만, 강제력 없는 자율적인 프로젝트 환경에서 진행 속도가 점차 느려졌습니다.",
             },
             solution: {
-              en: "Ran weekly meetings to check progress and next steps, and reordered development around the team's experience with real-time communication and how hard each feature was, building the easier core features first to get early momentum. Before launch, I defined 13 QA scenarios from the features I had planned and built (sign-up, group schedules, live location, chat), led 3 rounds of QA, split issues by frontend and backend owner, and checked them off at the next meeting. Passed server issues to the backend and deliberately deferred fixes the current structure couldn't support, to protect scope.",
-              ko: "매주 회의로 진행 상황과 다음 할 일을 점검하고, 팀의 실시간 통신 기술 숙련도와 기능별 구현 난이도를 고려해 상대적으로 구현이 쉬운 핵심 기능부터 개발하도록 우선순위를 조정해 초기 진척도를 확보했습니다. 출시 전에는 기획·개발한 주요 기능을 바탕으로 회원가입부터 그룹 일정, 실시간 위치 공유, 채팅까지 13개 QA 시나리오를 정의하고 3차 QA를 주도했으며, 이슈를 프론트·백엔드 담당자별로 나눠 다음 회의에서 완료 여부를 확인했습니다. 담당 밖 이슈는 백엔드로 넘기고, 지금 구조에서 고치기 어려운 건 보류로 결정해 범위를 지켰습니다.",
+              en: "In weekly meetings I checked progress and the next tasks, and, considering the team's proficiency in real-time communication technology and the difficulty of each feature, reordered priorities so that the relatively easier core features were built first.\n\nI defined 13 QA scenarios, from sign-up through group schedules, live location sharing and chat, and led the third QA round. I assigned the issues found to frontend and backend owners and checked at the next meeting whether they were resolved. Issues outside someone's scope went to the backend developer, and ones that were hard to fix right away because of structural constraints were put on hold to manage the launch scope.",
+              ko: "매주 회의를 통해 진행 상황과 다음 작업을 점검하고, 팀원의 실시간 통신 기술 숙련도와 기능별 구현 난이도를 고려해 상대적으로 구현이 쉬운 핵심 기능부터 개발하도록 우선순위를 조정했습니다.\n\n회원가입부터 그룹 일정, 실시간 위치 공유, 채팅까지 13개 QA 시나리오를 정의하고 3차 QA를 주도했습니다. 발견된 이슈를 프론트엔드·백엔드 담당자별로 분배하고, 다음 회의에서 해결 여부를 점검했습니다. 담당 범위를 벗어난 이슈는 백엔드 담당자에게 전달하고, 구조적 제약으로 즉시 수정하기 어려운 사항은 보류해 출시 범위를 관리했습니다.",
             },
             result: {
-              en: "Finished the last core feature, real-time chat, after 10 months and deployed, with most small UI bugs fixed.",
-              ko: "10개월 만에 마지막 핵심 기능인 실시간 채팅까지 완성해 배포했고, 사소한 UI 오류도 대부분 고쳤습니다.",
+              en: "I managed the project over 10 months and built and deployed the last core feature, real-time chat. The third QA round checked the main features for errors, and UI errors were fixed.",
+              ko: "10개월간 프로젝트 진행을 관리해 마지막 핵심 기능인 실시간 채팅까지 구현 및 배포했습니다. 3차 QA를 통해 주요 기능의 오류를 점검하고 UI 오류를 개선했습니다.",
             },
           },
           {
             title: {
-              en: "Decisions that split the team",
-              ko: "갈리는 기술 결정",
+              en: "Coordinating technical decisions",
+              ko: "기술적 의사결정 조율",
             },
             problem: {
-              en: "Security and performance pulled in different directions on login state, chat connections and layout width.",
-              ko: "로그인 상태, 채팅 연결, 화면 폭에서 보안과 성능, 편의가 부딪혔습니다.",
+              en: "During development, considerations of security, performance and usability collided, on login-state management, how to connect chat, screen width and more, so the team needed to make decisions.",
+              ko: "로그인 상태 관리, 채팅 연결 방식, 화면 너비 등 개발 과정에서 보안·성능·사용성 측면의 고려사항이 충돌해 팀 내 결정이 필요한 상황이 발생했습니다.",
             },
             solution: {
-              en: "Took each decision to the team as current state, proposal and reason: a localStorage token now with a planned move to HttpOnly cookies, opening the chat socket only when entering a chat room, and widening the layout from a fixed 390px to 390–430px.",
-              ko: "각 결정을 현재 상태, 제안, 이유로 묶어 팀에 올렸습니다. 로그인 상태는 우선 로컬스토리지 토큰으로 가고 이후 HttpOnly 쿠키로 옮기는 단계적 계획을 세웠고, 채팅 소켓은 채팅방에 들어갈 때만 연결하고, 화면 폭은 390px 고정에서 390~430px로 넓혔습니다.",
+              en: "I wrote up each issue as its current implementation, the proposed change and the reason for it, shared it with the team and reached agreement. For login state, I planned in stages: first a local-storage token approach, then a move to HttpOnly cookies. I adjusted the chat socket to connect when entering a chat room, and widened the screen from a fixed 390px to a 390–430px range.",
+              ko: "각 이슈를 현재 구현 상태, 제안하는 변경 사항, 변경 이유로 정리해 팀에 공유하고 합의를 도출했습니다. 로그인 상태 관리는 우선 로컬스토리지 기반 토큰 방식으로 구현하고 이후 HttpOnly 쿠키로 전환하는 단계적 계획을 세웠습니다. 채팅 소켓은 채팅방 진입 시 연결하도록 조정하고, 화면 너비는 390px 고정에서 390~430px 범위로 확장했습니다.",
             },
             result: {
-              en: "Agreed quickly and kept building, instead of reopening the same debates.",
-              ko: "같은 논쟁을 반복하지 않고 빠르게 합의해 개발을 이어갔습니다.",
+              en: "By documenting the technical issues and the reasons for each change, I settled team decisions quickly and cut the development delays caused by repeated discussion.",
+              ko: "기술적 쟁점과 변경 근거를 문서화해 팀 내 의사결정을 빠르게 정리하고, 반복적인 논의로 인한 개발 지연을 줄였습니다.",
             },
           },
         ],
@@ -1112,12 +1116,12 @@ export const projects: Project[] = [
     tone: "navy",
     background: {
       business: {
-        en: 'Policy on shrinking regions focuses on bringing in residents, but research argues for growing the "living population": visitors who come, stay and spend. The Korea Tourism Organization\'s 2026 trends also point to local, taste-driven travel.\nSources (titles translated): “Directions for Responding to the Risk of Regional Extinction”, p.3; “Limits of the Special Act on Support for Population-Decline Areas and Ways to Improve It”, pp.120–121\nSource: Korea Tourism Organization, “2026 Tourism Trends”',
-        ko: "지역 소멸 대응 정책은 정주인구 늘리기에 집중되어 있지만, 연구들은 지역에 와서 머물고 소비하는 생활인구를 늘려야 한다고 말합니다. 한국관광공사 2026 관광트렌드도 취향 중심의 로컬 여행 확대를 보여줍니다.\n출처: 「지방소멸위기 대응 방향」, p.3, 「인구감소지역 지원 특별법의 한계와 개선방안」, p.120~121\n출처: 한국관광공사 「2026 관광트렌드」",
+        en: "Policy on shrinking regions focuses on securing resident population, but the \"living population\", people whose visits, stays and spending contribute to the local economy, is growing in importance. Tourism is one way to bring in the living population, and I focused on travel experiences that connect a region's own appeal with people's tastes.\nSources (titles translated): “Directions for Responding to the Risk of Regional Extinction”, p.3; “Limits of the Special Act on Support for Population-Decline Areas and Ways to Improve It”, pp.120–121\nSource: Korea Tourism Organization, “2026 Tourism Trends”",
+        ko: "지역 소멸 대응 정책은 정주인구 확보에 집중되어 있지만, 지역 방문과 체류, 소비를 통해 지역 경제에 기여하는 생활인구의 중요성도 커지고 있습니다. 관광은 생활인구 유입을 위한 하나의 수단으로, 지역 고유의 매력과 취향을 연결한 여행 경험에 주목했습니다.\n출처: 「지방소멸위기 대응 방향」, p.3, 「인구감소지역 지원 특별법의 한계와 개선방안」, p.120~121\n출처: 한국관광공사 「2026 관광트렌드」",
       },
       pain: {
-        en: "Little-known regions lack travel information and transport guidance, and travel apps focus on famous spots. In our survey, 81.3% of 91 travelers named a lack of local information as a main pain point.",
-        ko: "잘 알려지지 않은 지역은 관광 정보와 교통 안내가 부족하고, 여행 앱은 유명 관광지 중심입니다. 설문에서 91명 중 81.3%가 지역 관광 정보 부족을 주요 불편으로 꼽았습니다.",
+        en: "Little-known regions lack travel information and transport guidance, and existing travel services often present information centred on famous tourist spots. In a survey of 91 experienced travelers, 81.3% named a lack of local tourism information as a main difficulty.",
+        ko: "잘 알려지지 않은 지역은 관광 정보와 교통 안내가 부족하고, 기존 여행 서비스는 유명 관광지 중심으로 정보를 제공하는 경우가 많습니다. 여행 경험자 91명을 대상으로 한 설문에서 81.3%가 지역 관광 정보 부족을 주요 불편으로 꼽았습니다.",
       },
     },
     outcome: {
@@ -1187,46 +1191,70 @@ export const projects: Project[] = [
             label: "GitHub",
             href: "https://github.com/CapstoneDesignAI/TRIPICK-Paper",
           },
-          {
-            label: { en: "Slides (PDF)", ko: "발표 자료 (PDF)" },
-            href: "/projects/tripick/tripick-final-presentation.pdf",
-          },
         ],
+        deck: {
+          title: { en: "Final presentation", ko: "최종 발표" },
+          pdf: "/projects/tripick/tripick-final-presentation.pdf",
+          slides: [
+            {
+              src: "/projects/tripick/survey.jpg",
+              alt: {
+                en: "Survey results from 91 travelers: why people wish to visit shrinking regions and what they want",
+                ko: "여행 경험자 91명 설문 결과: 소멸지역 여행을 망설이는 이유와 원하는 것",
+              },
+            },
+            {
+              src: "/projects/tripick/validation.jpg",
+              alt: {
+                en: "Service demand check: 71 positive, 18 neutral and 2 negative of 91 respondents (about 78% positive)",
+                ko: "서비스 수요 검증: 91명 중 긍정 71명, 보통 18명, 부정 2명(긍정 응답 약 78%)",
+              },
+            },
+            {
+              src: "/projects/tripick/features.jpg",
+              alt: {
+                en: "Main feature: taste-based AI travel recommendation with app screens",
+                ko: "주요 기능: 사용자 취향 기반 AI 여행 추천과 앱 화면",
+              },
+            },
+            {
+              src: "/projects/tripick/architecture.jpg",
+              alt: {
+                en: "System architecture: React Native frontend, FastAPI backend, Supabase PostgreSQL and external APIs",
+                ko: "시스템 아키텍처: React Native 프론트엔드, FastAPI 백엔드, Supabase PostgreSQL, 외부 API",
+              },
+            },
+          ],
+        },
         cases: [
           {
-            title: {
-              en: "Kakao Maps inside React Native",
-              ko: "React Native 안의 카카오맵",
-            },
+            title: { en: "Handling technical constraints in the map integration", ko: "지도 연동 과정의 기술적 제약 대응" },
             problem: {
-              en: "Kakao Maps needs app registration and approval, and it doesn't render directly in React Native. Either could have blocked the schedule.",
-              ko: "카카오맵은 앱 등록과 승인을 받아야 하고, React Native에서 바로 렌더링되지도 않습니다. 일정을 막을 수 있는 문제였습니다.",
+              en: "Using the Kakao Maps SDK required app registration and approval, and rendering the map in the React Native environment had limits. The map integration could affect the whole development schedule.",
+              ko: "카카오맵 SDK 사용을 위한 앱 등록 및 승인 절차가 필요했고, React Native 환경에서 지도 렌더링에 제약이 있었습니다. 지도 연동이 전체 개발 일정에 영향을 줄 가능성이 있었습니다.",
             },
             solution: {
-              en: "Started the app registration early. The app was rejected repeatedly, but we still finished within the period. I built the map as a React + Vite web app shown in a WebView and connected it to the app through a postMessage bridge.",
-              ko: "앱 등록을 일찍 시작했습니다. 앱이 계속 거절됐지만 기간 안에 마칠 수 있었습니다. 지도는 React + Vite 웹으로 만들어 WebView에 띄운 뒤 postMessage 브리지로 앱과 연결했습니다.",
+              en: "I did the app registration and approval early in development to reduce the schedule risk. Instead of integrating the SDK directly in React Native, I chose a web-view-based map that could draw on my existing React experience, and connected the web view and the app with postMessage for passing data.",
+              ko: "앱 등록 및 승인 절차를 개발 초기에 진행해 일정 리스크를 줄였습니다. React Native에서 SDK를 직접 연동하는 대신, 기존 React 개발 경험을 활용할 수 있는 웹뷰 기반 지도 구현을 선택했습니다. 웹뷰와 앱 간 데이터 전달은 postMessage로 연결했습니다.",
             },
             result: {
-              en: "The map, routes and place search work inside the app without waiting on a native SDK.",
-              ko: "네이티브 SDK를 기다리지 않고 앱 안에서 지도, 동선, 장소 검색이 동작합니다.",
+              en: "Without relying on a direct native SDK integration, I built map rendering, route display and place search inside the app through a web view.",
+              ko: "네이티브 SDK 직접 연동에 의존하지 않고, 앱 내 웹뷰를 통해 지도 렌더링, 동선 표시, 장소 검색 기능을 구현했습니다.",
             },
           },
           {
-            title: {
-              en: "External API and deployment constraints",
-              ko: "외부 API 연동과 배포 환경의 제약",
-            },
+            title: { en: "External API authentication policy and deployment constraints", ko: "외부 API 인증 정책과 배포 환경 제약 대응" },
             problem: {
-              en: "The ODsay Server API authenticates by IP, so calling it from a Vercel serverless environment could run into authentication limits.",
-              ko: "ODsay Server API는 IP 기반 인증 정책을 쓰고, Vercel 서버리스 환경에서 API를 호출하면 인증 제약이 생길 수 있었습니다.",
+              en: "Because of the IP-based authentication policy of the ODsay Server API, integrating the API from a Vercel serverless environment ran into limits.",
+              ko: "ODsay Server API의 IP 기반 인증 정책으로 인해 Vercel 서버리스 환경에서 API 연동에 제약이 발생했습니다.",
             },
             solution: {
-              en: "After checking the policy, I deployed the backend to Vercel, but the ODsay API integration problem meant the deployed environment could not be used for real app testing.",
-              ko: "정책을 확인한 뒤 백엔드를 Vercel에 배포했지만, ODsay API 연동 문제로 배포 환경을 실제 앱 테스트에는 활용하지 못했습니다.",
+              en: "I reviewed the API's authentication policy and the network characteristics of the Vercel serverless environment, and checked whether the integration could work in the deployed environment. But I could not resolve the authentication constraint, so it was hard to use as an environment for real app testing.",
+              ko: "API 인증 정책과 Vercel 서버리스 환경의 네트워크 특성을 검토하고, 배포 환경에서의 연동 가능성을 확인했습니다. 그러나 인증 제약을 해결하지 못해 실제 앱 테스트 환경으로 활용하기 어려웠습니다.",
             },
             result: {
-              en: "In the end we developed and tested mainly against a local backend.",
-              ko: "최종적으로 로컬 백엔드를 중심으로 개발과 테스트를 진행했습니다.",
+              en: "In the end we kept building features by developing and testing mainly against a local backend. I experienced why the compatibility between the deployment environment and an external API's authentication policy has to be checked at the very start of development.",
+              ko: "최종적으로 로컬 백엔드를 중심으로 개발 및 테스트를 진행해 기능 구현을 이어갔습니다. 배포 환경과 외부 API 인증 정책의 호환성을 개발 초기 단계에서 검증해야 한다는 점을 경험했습니다.",
             },
           },
           {
@@ -1265,8 +1293,8 @@ export const projects: Project[] = [
           ko: "2026.04 – 2026.06 · 팀 프로젝트 · 팀장 · 풀스택",
         },
         summary: {
-          en: "A travel app that leads people to regions facing population decline.\nTourism can bring visitors and spending to these regions, but little-known places lack travel information and transport guidance. A survey of 91 travelers in their 20s and 30s confirmed it: 81.3% named a lack of local information as a main pain point.",
-          ko: "소멸위기지역으로 여행을 유도하는 여행 앱.\n관광은 지역에 방문객과 소비를 불러올 수 있지만, 잘 알려지지 않은 지역은 관광 정보와 교통 안내가 부족합니다. 20~30대 여행 경험자 91명 설문에서 81.3%가 지역 관광 정보 부족을 주요 불편으로 꼽아 이를 확인했습니다.",
+          en: "A taste-based travel app that brings travelers in to revive tourism in regions at risk of disappearing.\nI focused on the problem that little-known regions lack travel information and transport guidance. In a survey of 91 experienced travelers, 81.3% named a lack of local tourism information as a main difficulty.",
+          ko: "소멸위기지역의 관광 활성화를 위해 여행자를 유입시키는 취향 기반 여행 앱입니다.\n잘 알려지지 않은 지역은 관광 정보와 교통 안내가 부족하다는 문제에 주목했습니다. 여행 경험자 91명을 대상으로 설문한 결과, 81.3%가 지역 관광 정보 부족을 주요 불편으로 꼽았습니다.",
         },
         highlights: [
           { en: "User survey of **91** people", ko: "사용자 설문 **91**명" },
@@ -1286,61 +1314,85 @@ export const projects: Project[] = [
             label: { en: "Flowchart (Figma)", ko: "플로우차트 (Figma)" },
             href: "https://www.figma.com/board/g4dQUBKusRyr4yQmhT31wF/Tripick-%ED%94%8C%EB%A1%9C%EC%9A%B0%EC%B0%A8%ED%8A%B8?node-id=0-1",
           },
-          {
-            label: { en: "Slides (PDF)", ko: "발표 자료 (PDF)" },
-            href: "/projects/tripick/tripick-final-presentation.pdf",
-          },
         ],
+        deck: {
+          title: { en: "Final presentation", ko: "최종 발표" },
+          pdf: "/projects/tripick/tripick-final-presentation.pdf",
+          slides: [
+            {
+              src: "/projects/tripick/survey.jpg",
+              alt: {
+                en: "Survey results from 91 travelers: why people wish to visit shrinking regions and what they want",
+                ko: "여행 경험자 91명 설문 결과: 소멸지역 여행을 망설이는 이유와 원하는 것",
+              },
+            },
+            {
+              src: "/projects/tripick/validation.jpg",
+              alt: {
+                en: "Service demand check: 71 positive, 18 neutral and 2 negative of 91 respondents (about 78% positive)",
+                ko: "서비스 수요 검증: 91명 중 긍정 71명, 보통 18명, 부정 2명(긍정 응답 약 78%)",
+              },
+            },
+            {
+              src: "/projects/tripick/features.jpg",
+              alt: {
+                en: "Main feature: taste-based AI travel recommendation with app screens",
+                ko: "주요 기능: 사용자 취향 기반 AI 여행 추천과 앱 화면",
+              },
+            },
+            {
+              src: "/projects/tripick/architecture.jpg",
+              alt: {
+                en: "System architecture: React Native frontend, FastAPI backend, Supabase PostgreSQL and external APIs",
+                ko: "시스템 아키텍처: React Native 프론트엔드, FastAPI 백엔드, Supabase PostgreSQL, 외부 API",
+              },
+            },
+          ],
+        },
         cases: [
           {
-            title: { en: "Why don't people visit?", ko: "왜 가지 않을까" },
+            title: { en: "Checking the barrier to regional travel", ko: "지역 여행의 진입 장벽 확인" },
             problem: {
-              en: 'Policy on shrinking regions focuses on residents, but visitors who stay and spend (the "living population") matter too. We needed to know why travelers skip these regions.',
-              ko: "지역 소멸 정책은 정주인구에 집중되지만, 와서 머물고 소비하는 생활인구도 중요합니다. 여행자가 이 지역을 찾지 않는 이유부터 확인해야 했습니다.",
+              en: "I assumed that for little-known regions, travelers might lack the information they need to consider and plan a visit.",
+              ko: "잘 알려지지 않은 지역은 여행자가 방문을 고려하고 계획하는 데 필요한 정보가 부족할 수 있다고 가정했습니다.",
             },
             solution: {
-              en: "Surveyed 91 travelers in their 20s and 30s instead of guessing, and turned the demand they named (food, hidden spots, transport, taste-based picks) into one flow: taste-based recommendations → AI route → public transport → missions and stamps.",
-              ko: "추측 대신 20~30대 여행자 91명에게 설문하고, 응답에서 나온 수요(맛집, 숨은 명소, 교통, 취향 추천)를 취향 기반 추천 → AI 동선 생성 → 대중교통 안내 → 미션·스탬프로 이어지는 하나의 흐름으로 설계했습니다.",
+              en: "Rather than rely on guesses, I surveyed 91 travelers in their 20s and 30s. Based on the demand that came out of the answers, for good food, hidden spots, transport and taste-based recommendations, I designed a travel flow of taste-based recommendations → AI route generation → public transport guidance → missions and stamps.",
+              ko: "추측에 의존하지 않고 20~30대 여행 경험자 91명을 대상으로 설문을 진행했습니다. 응답에서 나타난 맛집, 숨은 명소, 교통, 취향 기반 추천에 대한 수요를 바탕으로 취향 기반 추천 → AI 동선 생성 → 대중교통 안내 → 미션·스탬프로 이어지는 여행 흐름을 설계했습니다.",
             },
             result: {
-              en: "81.3% named a lack of local information as a main pain point, confirming the hypothesis, and 71 of 91 (78%) reacted positively to the service concept.",
-              ko: "81.3%가 지역 정보 부족을 주요 불편으로 꼽아 가설을 확인했고, 91명 중 71명(78%)이 서비스 콘셉트에 긍정적으로 반응했습니다.",
+              en: "81.3% of respondents named a lack of local tourism information as a main difficulty, and 71 of 91 (78%) reacted positively to the service concept. This confirmed the potential of a service direction that connects local tourism information with the travel experience.",
+              ko: "응답자의 81.3%가 지역 관광 정보 부족을 주요 불편으로 꼽았고, 91명 중 71명(78%)이 서비스 콘셉트에 긍정적으로 반응했습니다. 이를 바탕으로 지역 관광 정보 제공과 여행 경험을 연결하는 서비스 방향의 가능성을 확인했습니다.",
             },
           },
           {
-            title: {
-              en: "A schedule risk in the map",
-              ko: "지도에 숨은 일정 리스크",
-            },
+            title: { en: "Handling technical constraints in the map integration", ko: "지도 연동 과정의 기술적 제약 대응" },
             problem: {
-              en: "Kakao Maps needs app registration and approval, and it doesn't render directly in React Native. Either could have blocked the schedule.",
-              ko: "카카오맵은 앱 등록과 승인을 받아야 하고, React Native에서 바로 렌더링되지도 않습니다. 일정을 막을 수 있는 문제였습니다.",
+              en: "Using the Kakao Maps SDK required app registration and approval, and rendering the map in the React Native environment had limits. The map integration could affect the whole development schedule.",
+              ko: "카카오맵 SDK 사용을 위한 앱 등록 및 승인 절차가 필요했고, React Native 환경에서 지도 렌더링에 제약이 있었습니다. 지도 연동이 전체 개발 일정에 영향을 줄 가능성이 있었습니다.",
             },
             solution: {
-              en: "Started the app registration early. The app was rejected repeatedly, but starting early let us finish within the period. For the rendering limit, instead of wiring a native SDK directly, I chose a React web view connected through postMessage, which let the team build on its React experience.",
-              ko: "앱 등록을 일찍 시작했습니다. 앱이 계속 거절됐지만 일찍 시작한 덕분에 기간 안에 마칠 수 있었습니다. 렌더링 한계는 네이티브 SDK를 직접 연동하는 대신, React 경험을 살릴 수 있도록 지도를 React 웹뷰로 만들어 postMessage로 앱과 연결하는 방식을 택했습니다.",
+              en: "I did the app registration and approval early in development to reduce the schedule risk. Instead of integrating the SDK directly in React Native, I chose a web-view-based map that could draw on my existing React experience, and connected the web view and the app with postMessage for passing data.",
+              ko: "앱 등록 및 승인 절차를 개발 초기에 진행해 일정 리스크를 줄였습니다. React Native에서 SDK를 직접 연동하는 대신, 기존 React 개발 경험을 활용할 수 있는 웹뷰 기반 지도 구현을 선택했습니다. 웹뷰와 앱 간 데이터 전달은 postMessage로 연결했습니다.",
             },
             result: {
-              en: "The map, routes and place search work inside the app without waiting on a native SDK.",
-              ko: "네이티브 SDK를 기다리지 않고 앱 안에서 지도, 동선, 장소 검색이 동작합니다.",
+              en: "Without relying on a direct native SDK integration, I built map rendering, route display and place search inside the app through a web view.",
+              ko: "네이티브 SDK 직접 연동에 의존하지 않고, 앱 내 웹뷰를 통해 지도 렌더링, 동선 표시, 장소 검색 기능을 구현했습니다.",
             },
           },
           {
-            title: {
-              en: "External API and deployment constraints",
-              ko: "외부 API 연동과 배포 환경의 제약",
-            },
+            title: { en: "External API authentication policy and deployment constraints", ko: "외부 API 인증 정책과 배포 환경 제약 대응" },
             problem: {
-              en: "The ODsay Server API authenticates by IP, so calling it from a Vercel serverless environment could run into authentication limits.",
-              ko: "ODsay Server API는 IP 기반 인증 정책을 쓰고, Vercel 서버리스 환경에서 API를 호출하면 인증 제약이 생길 수 있었습니다.",
+              en: "Because of the IP-based authentication policy of the ODsay Server API, integrating the API from a Vercel serverless environment ran into limits.",
+              ko: "ODsay Server API의 IP 기반 인증 정책으로 인해 Vercel 서버리스 환경에서 API 연동에 제약이 발생했습니다.",
             },
             solution: {
-              en: "After checking the policy, I deployed the backend to Vercel, but the ODsay API integration problem meant the deployed environment could not be used for real app testing.",
-              ko: "정책을 확인한 뒤 백엔드를 Vercel에 배포했지만, ODsay API 연동 문제로 배포 환경을 실제 앱 테스트에는 활용하지 못했습니다.",
+              en: "I reviewed the API's authentication policy and the network characteristics of the Vercel serverless environment, and checked whether the integration could work in the deployed environment. But I could not resolve the authentication constraint, so it was hard to use as an environment for real app testing.",
+              ko: "API 인증 정책과 Vercel 서버리스 환경의 네트워크 특성을 검토하고, 배포 환경에서의 연동 가능성을 확인했습니다. 그러나 인증 제약을 해결하지 못해 실제 앱 테스트 환경으로 활용하기 어려웠습니다.",
             },
             result: {
-              en: "In the end we developed and tested mainly against a local backend.",
-              ko: "최종적으로 로컬 백엔드를 중심으로 개발과 테스트를 진행했습니다.",
+              en: "In the end we kept building features by developing and testing mainly against a local backend. I experienced why the compatibility between the deployment environment and an external API's authentication policy has to be checked at the very start of development.",
+              ko: "최종적으로 로컬 백엔드를 중심으로 개발 및 테스트를 진행해 기능 구현을 이어갔습니다. 배포 환경과 외부 API 인증 정책의 호환성을 개발 초기 단계에서 검증해야 한다는 점을 경험했습니다.",
             },
           },
         ],

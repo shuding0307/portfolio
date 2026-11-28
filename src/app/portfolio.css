@@ -424,10 +424,11 @@ body { margin: 0; background: #fff; word-break: keep-all; -webkit-font-smoothing
 .pf-detail .deck { gap: 14px; }
 .pf-detail .deck-title { margin: 0; font-size: 14px; font-weight: 600; color: var(--m-mut); }
 .pf-detail .slides { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.pf-detail .slides:has(> a:nth-child(4):last-child) { grid-template-columns: repeat(2, 1fr); }
 .pf-detail .slides img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; box-shadow: 0 0 0 1px var(--m-line); }
 .pf-detail .deck .live { justify-self: start; background: #fff; color: var(--m-navy); box-shadow: inset 0 0 0 1.5px var(--m-navy); }
 .pf-detail .deck .live:hover { background: var(--m-navy); color: #fff; }
-@container (max-width: 760px) { .pf-detail .slides { grid-template-columns: 1fr; } }
+@container (max-width: 760px) { .pf-detail .slides, .pf-detail .slides:has(> a:nth-child(4):last-child) { grid-template-columns: 1fr; } }
 .pf-detail .slides a { display: block; border-radius: 10px; transition: transform .15s; } .pf-detail .slides a:hover { transform: translateY(-2px); } .pf-detail .slides a:focus-visible { outline: 2px solid var(--m-pink); outline-offset: 3px; }
 .pf .prow-name { display: inline-flex; align-items: center; gap: 10px; min-width: 0; }
 .pf .prow-logo { width: 40px; height: 40px; flex: none; border-radius: 10px; background: #fff; box-shadow: 0 0 0 1px var(--m-line); display: grid; place-items: center; overflow: hidden; }
@@ -460,7 +461,7 @@ body { margin: 0; background: #fff; word-break: keep-all; -webkit-font-smoothing
 /* project background: line-per-block text, with small muted source notes */
 .pf-detail .ln { display: block; }
 .pf-detail .ln.gap { height: .7em; }
-.pf-detail .ln.src-note { font-size: 12.5px; line-height: 1.6; color: var(--m-mut); opacity: .85; }
+.pf-detail .ln.src-note { font-size: 10.5px; line-height: 1.5; color: var(--m-mut); opacity: .7; }
 
 /* developer version: small tech icons under the result lines */
 .pf .prow .tech { justify-content: flex-end; }
