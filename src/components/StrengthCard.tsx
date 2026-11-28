@@ -30,7 +30,6 @@ export function StrengthCard({
       {label && <div className="cap-label">{label}</div>}
       <h3>{title}</h3>
       {summary && <p className="cap-sum">{summary}</p>}
-      {projects && <div className="cap-proj">{projects}</div>}
       <button type="button" className="cap-more" onClick={() => dialog.current?.showModal()}>
         {moreLabel} <span aria-hidden="true">→</span>
       </button>
