@@ -88,7 +88,7 @@ export function StrengthVisual({ kind, lang }: { kind: StrengthVisualKind; lang:
           <div className="lane">
             <span className="node">{ko ? "공개 계정 분석" : "Public-account analysis"}</span>
             <span className="link">
-              <small>{ko ? "394명 · 4주" : "394 users · 4 wks"}</small>→
+              <small>{ko ? "85명 · 2일" : "85 users · 2 days"}</small>→
             </span>
             <span className="node">{ko ? "사용자 피드백" : "User feedback"}</span>
           </div>

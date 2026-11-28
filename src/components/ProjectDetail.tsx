@@ -108,6 +108,18 @@ export function ProjectDetail({
                 />
               </div>
               <p className="lead">{tx(view.summary)}</p>
+              {project.metrics && (
+                <div className="metrics">
+                  {project.metrics.map((m) => (
+                    <div className="metric-card" key={m.value}>
+                      <span className="metric-label">{tx(m.label)}</span>
+                      <b>{m.value}</b>
+                      <span className="metric-sub">{tx(m.sub)}</span>
+                    </div>
+                  ))}
+                  {project.metricsNote && <p className="metric-note">{tx(project.metricsNote)}</p>}
+                </div>
+              )}
               {view.stack && <TechIcons items={splitStack(view.stack)} />}
               {(view.links || project.live || project.repo) && (
                 <div className="plinks">
@@ -164,6 +176,19 @@ export function ProjectDetail({
                         <dd><Lines text={tx(project.background.pain)} /></dd>
                       </div>
                     </dl>
+                  </div>
+                </section>
+              )}
+
+              {project.glance && (
+                <section className="pdp-block" aria-label={tx(ui.glance)}>
+                  <div className="glance">
+                    {project.glance.map((g, i) => (
+                      <div className="glance-item" key={i}>
+                        <span>{tx(g.label)}</span>
+                        <p>{tx(g.body)}</p>
+                      </div>
+                    ))}
                   </div>
                 </section>
               )}
@@ -237,6 +262,39 @@ export function ProjectDetail({
                       >
                         {tx(ui.viewDeck)} ↗
                       </a>
+                    )}
+                  </div>
+                </section>
+              )}
+
+              {project.feedback && (
+                <section className="pdp-block" aria-labelledby="feedback">
+                  <h2 className="pdp-h" id="feedback">
+                    {tx(ui.feedback)}
+                  </h2>
+                  <div className="pdp-card feedback">
+                    {project.feedbackNote && <p className="fb-note">{tx(project.feedbackNote)}</p>}
+                    {project.feedback.map((f, i) => (
+                      <div className="fb-group" key={i}>
+                        <h3>{tx(f.group)}</h3>
+                        {f.items.map((q, j) => (
+                          <blockquote key={j}>{tx(q)}</blockquote>
+                        ))}
+                        {f.points && (
+                          <ul className="fb-points">
+                            {f.points.map((pt, j) => (
+                              <li key={j}>{tx(pt)}</li>
+                            ))}
+                          </ul>
+                        )}
+                        {f.insight && <p className="fb-insight">{tx(f.insight)}</p>}
+                      </div>
+                    ))}
+                    {project.feedbackInsight && (
+                      <p className="fb-final">
+                        <b>{tx(ui.feedbackInsight)}</b>
+                        {tx(project.feedbackInsight)}
+                      </p>
                     )}
                   </div>
                 </section>

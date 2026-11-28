@@ -67,6 +67,16 @@ export type Project = {
   start?: string;
   /** Business context and the user's pain point. Shared by both versions. */
   background?: Background;
+  /** Headline numbers shown as cards. Each measures something different, so they stand alone. */
+  metrics?: { value: string; label: Text; sub: Text }[];
+  metricsNote?: Text;
+  /** One-line summary strip: problem, early signal, decision. */
+  glance?: { label: Text; body: Text }[];
+  /** Real user feedback, grouped, shown as quotes. */
+  feedback?: { group: Text; items: Text[]; insight?: Text; points?: Text[] }[];
+  /** One closing takeaway under the feedback groups. */
+  feedbackInsight?: Text;
+  feedbackNote?: Text;
   /** Overall result: wins, and any miss with a retrospective. Shared by both versions. */
   outcome?: Outcome;
   views: Partial<Record<Role, ProjectView>>;
@@ -236,43 +246,86 @@ export const projects: Project[] = [
     name: "Augu",
     tone: "navy",
     live: "https://www.augu.site/",
+    metrics: [
+      { value: "85", label: { en: "Public-account analysis", ko: "공개 계정 분석 기능" }, sub: { en: "users in the 2 days after launch", ko: "출시 후 2일간 사용" } },
+      { value: "394", label: { en: "All visitors", ko: "서비스 전체 유입" }, sub: { en: "visitors in the 4 weeks after the feature closed", ko: "분석 기능 종료 후 4주간 방문" } },
+    ],
+    glance: [
+      { label: { en: "Problem", ko: "문제" }, body: { en: "Beginner creators struggle to set their branding direction.", ko: "초보 크리에이터가 자신의 브랜딩 방향을 설정하기 어렵다는 문제에서 출발." } },
+      { label: { en: "After launch", ko: "출시 후" }, body: { en: "85 people used the public-account analysis in 2 days, then the feature was closed. Over the next 4 weeks the site had 394 visitors in total.", ko: "공개 계정 분석 기능을 2일간 85명이 사용한 뒤 기능을 닫았고, 이후 4주간 전체 방문자는 394명이었습니다." } },
+      { label: { en: "Decision", ko: "결정" }, body: { en: "Public content alone has limits, so the product was redesigned around brand guides that reflect a person's own experience and style.", ko: "공개 콘텐츠 기반 분석의 한계를 확인하고, 개인의 경험과 성향을 반영하는 브랜드 가이드 중심으로 제품 방향 재설계." } },
+    ],
+    feedbackNote: {
+      en: "I could not collect enough feedback, but one tester's specific comments showed the service's limits and where to improve.",
+      ko: "충분한 피드백을 확보하지 못했지만, 한 테스터의 구체적인 의견을 통해 서비스의 한계와 개선 방향을 확인했습니다.",
+    },
+    feedback: [
+      {
+        group: { en: "1. Limits of personalised branding suggestions", ko: "1. 개인화된 브랜딩 제안의 한계" },
+        items: [],
+        points: [
+          { en: "The bio rewrite suggested from the analysis did not reflect the account's character and appeal enough.", ko: "분석 결과에 기반한 소개글 수정 제안이 실제 계정의 개성과 매력을 충분히 반영하지 못함." },
+          { en: "There was a gap between copy that fits the analysis and copy that fits real branding.", ko: "분석상 적합한 문구와 실제 브랜딩에 적합한 문구 사이에 차이가 있음을 확인." },
+        ],
+      },
+      {
+        group: { en: "2. Lack of an actionable content strategy", ko: "2. 실행 가능한 콘텐츠 전략 부족" },
+        items: [],
+        points: [
+          { en: "The growth strategy stayed at general advice, with too little guidance on what content to make and how.", ko: "성장 전략이 일반적인 조언에 그쳐, 구체적으로 어떤 콘텐츠를 어떻게 제작해야 하는지에 대한 가이드가 부족함." },
+          { en: "Concrete action suggestions were needed to turn the analysis into real content.", ko: "분석 결과를 실제 콘텐츠 제작으로 연결할 수 있는 구체적인 액션 제안이 필요함." },
+        ],
+      },
+      {
+        group: { en: "3. Validating the service's difference", ko: "3. 서비스 차별점 검증" },
+        items: [],
+        points: [
+          { en: "For users who had analysed their account with existing AI tools such as ChatGPT, the level of personalization felt lacking by comparison.", ko: "ChatGPT 등 기존 AI 도구를 활용한 계정 분석 경험이 있는 사용자에게는 기존 분석 대비 개인화 수준이 부족하게 느껴짐." },
+          { en: "On the other hand, feedback on the video content itself, which was hard to get from existing AI analysis, was confirmed as a potential point of difference.", ko: "반면, 기존 AI 분석에서 얻기 어려웠던 영상 내용 자체에 대한 피드백은 잠재적인 차별점으로 확인." },
+        ],
+      },
+    ],
+    feedbackInsight: {
+      en: "Higher analysis accuracy alone was not enough. Users needed personalised suggestions they could use in real branding and an execution guide that leads into making content, and analysing the video itself showed the potential to differentiate the service.",
+      ko: "분석 정확도만 높이는 것으로는 충분하지 않았습니다. 실제 브랜딩에 활용할 수 있는 개인화된 제안과 콘텐츠 제작으로 이어지는 실행 가이드가 필요했고, 영상 자체를 분석하는 기능이 서비스 차별화의 가능성을 보여주었습니다.",
+    },
     background: {
       business: {
         en: "The creator economy was about $250B in 2023 and is projected to reach $480B by 2027 (Goldman Sachs). Yet Instagram Insights gives numbers without interpretation, management SaaS is priced for agencies, general AI chatbots aren't grounded in your own data, and consulting is expensive and stops after you post.",
         ko: "크리에이터 경제는 2023년 약 2,500억 달러에서 2027년 4,800억 달러로 커질 전망입니다(Goldman Sachs). 그런데 인스타그램 인사이트는 해석 없이 지표만 보여주고, SNS 관리 SaaS는 에이전시용 가격이고, 범용 AI 챗봇은 내 계정 데이터에 근거하지 않고, 컨설팅은 비싸고 게시 후까지 따라와 주지 않습니다.",
       },
       pain: {
-        en: "Beginner creators can't find their strengths and point of difference, and can't turn how a post performed into what to do next. Reels full of growth tips and consulting requests showed how common this struggle is.",
-        ko: "초보 크리에이터는 자신의 강점과 차별점을 찾기 어렵고, 콘텐츠 성과를 다음 전략으로 잇지 못합니다. 계정 성장 팁 릴스와 컨설팅 요청이 끊이지 않는 데서 이런 고민이 흔하다는 걸 봤습니다.",
+        en: "Beginner creators struggle to define their strengths and differences and turn them into a content strategy. By watching the high view counts of growth-tip content on other accounts, and the demand for related content, I found the problem of beginner creators setting a branding direction and building a content strategy.",
+        ko: "초보 크리에이터는 자신의 강점과 차별점을 정의하고 이를 콘텐츠 전략으로 구체화하는 데 어려움을 겪습니다. 다른 계정의 성장 팁 콘텐츠에서 높은 조회수와 관련 콘텐츠에 대한 수요를 관찰하며, 초보 크리에이터의 브랜딩 방향 설정 및 콘텐츠 전략 수립 문제를 발견했습니다.",
       },
     },
     outcome: {
       wins: [
         {
-          en: "Launched the service as a solo planner and developer and reached 394 visitors in 4 weeks",
-          ko: "1인 기획·개발로 서비스 출시, 4주간 방문자 394명 확보",
+          en: "MVP launch and early use: launched the public-account analysis feature as a solo planner and developer; 85 people used it in 2 days, and 394 visitors in total, including the landing page, came over the 4 weeks after the feature closed",
+          ko: "MVP 출시 및 초기 사용: 1인 기획·개발로 공개 계정 분석 기능 출시, 2일간 85명 사용 및 기능 종료 이후 4주간 랜딩페이지 등 전체 방문자 394명 확보",
         },
         {
-          en: "Excellence Award for the business plan presentation at the 2026 Kangwon National University AI·SW Startup Challenge Camp",
-          ko: "2026 강원대학교 AI·SW 창업도전캠프 사업계획서 발표 우수상 수상",
+          en: "Business plan evaluation: Excellence Award for the business plan presentation at the 2026 Kangwon National University AI·SW Startup Challenge Camp",
+          ko: "사업계획 평가: 2026 강원대학교 AI·SW 창업도전캠프 사업계획서 발표 우수상 수상",
         },
         {
-          en: "Launched the MVP with an analysis based on public posts, given Instagram's limits on data access",
-          ko: "Instagram 데이터 접근 제약을 고려해 공개 게시물 기반 분석 방식으로 MVP 출시",
+          en: "Execution around a technical constraint: given Instagram's data access limits, switched the MVP direction from analysis of tester-registered accounts to analysis of public posts",
+          ko: "기술적 제약에 대응한 실행: Instagram 데이터 접근 제약을 고려해 테스터 등록 계정 기반 분석에서 공개 게시물 기반 분석으로 MVP 방향 전환",
         },
       ],
       lesson: {
-        en: "On Tripick I came up with features first and did not define how we differed from existing services. To make up for that, on Augu I found the user problem first, compared four existing tools to set the point of difference, and went from forming the hypothesis through to launching the MVP.\n\nIn particular, I went beyond initial planning to check real users' reactions and think about how to improve. I take the startup camp award not as proof that the market is validated, but as recognition that the business plan and product direction were convincing.",
-        ko: "Tripick 프로젝트에서는 기능을 먼저 구상하면서 기존 서비스와의 차별점을 충분히 정의하지 못했습니다. 이를 보완하기 위해 Augu에서는 사용자 문제를 먼저 발견하고, 기존 도구 4종을 비교해 차별점을 설정한 뒤 가설 수립부터 MVP 출시까지 진행했습니다.\n\n특히 초기 기획에 그치지 않고 실제 사용자의 반응을 확인하고 개선 방향을 고민하는 과정을 경험했습니다. 창업캠프 우수상 역시 시장성이 검증되었다는 의미보다는 사업계획과 제품 방향의 설득력을 인정받은 결과로 받아들이고 있습니다.",
+        en: "In my earlier project I came up with and built features first without defining how the service differed. To make up for that, on Augu I explored the user problem first, compared four existing tools to set the direction for differentiation, and then carried it from forming a hypothesis through to launching the MVP.\n\nAfter the real launch, I found a gap between the value I had expected and the value users felt. I learned that, as much as shipping the product, it matters to validate the hypothesis through real user reactions and adjust the product direction by the result.\n\nI take the startup camp award not as proof that the market is validated, but as recognition that the business plan and product direction were convincing.",
+        ko: "이전 프로젝트에서는 기능을 먼저 구상하고 구현하는 과정에서 서비스의 차별점을 충분히 정의하지 못했습니다. 이를 보완하기 위해 Augu에서는 사용자 문제 탐색을 먼저 진행하고, 기존 도구 4종을 비교해 서비스의 차별화 방향을 설정한 뒤 가설 수립부터 MVP 출시까지 실행했습니다.\n\n실제 출시 이후에는 예상했던 가치와 사용자가 느끼는 가치 사이에 차이가 있음을 확인했습니다. 제품을 출시하는 것만큼 실제 사용자 반응을 통해 가설을 검증하고, 그 결과에 따라 제품 방향을 조정하는 과정이 중요하다는 점을 배웠습니다.\n\n창업캠프 우수상 역시 시장성이 검증되었다는 의미보다는 사업계획과 제품 방향의 설득력을 인정받은 결과로 받아들이고 있습니다.",
       },
       miss: {
         what: {
-          en: "I lowered the barrier by analysing public posts without connecting an Instagram account, but that made it hard to understand each user's context, so personalization was weak.\n\nI then redesigned the service to offer personalised brand guides, but the changed version did not get enough user response. I have put further development of that version on hold.",
-          ko: "Instagram 계정 연결 없이 공개 게시물만으로 분석할 수 있도록 진입 장벽을 낮췄지만, 그만큼 사용자별 맥락을 충분히 파악하기 어려워 개인화 수준이 낮아졌습니다.\n\n이후 개인화된 브랜드 가이드를 제공하는 방향으로 서비스를 재설계했지만, 변경된 버전에서는 충분한 사용자 반응을 확보하지 못했습니다. 현재는 해당 버전의 추가 개발을 보류한 상태입니다.",
+          en: "I lowered the barrier by analysing public posts without connecting an Instagram account, but the data I could obtain was limited, which put a ceiling on how personalised the analysis could be to each user's experience and character.\n\nBased on user feedback I redesigned the product around personalised brand guides, but I could not validate the changed version with enough users. I have put further development on hold.",
+          ko: "Instagram 계정 연결 없이 공개 게시물만으로 분석할 수 있도록 진입 장벽을 낮췄지만, 확보할 수 있는 데이터가 제한되면서 사용자별 경험과 성향을 반영한 개인화 수준을 높이는 데 한계가 있었습니다.\n\n사용자 피드백을 바탕으로 개인화된 브랜드 가이드 중심으로 제품을 재설계했지만, 변경된 버전에서는 충분한 사용자 검증을 진행하지 못했습니다. 현재는 추가 개발을 보류한 상태입니다.",
         },
         next: {
-          en: "I would design the service in two stages from the start.\n1. Light trial stage: lower the barrier with public posts and check interest in the service.\n2. Deep analysis stage: when users feel the need, let them add information or connect an account to get more personalised results.\n\nThat would secure both early user inflow and personalization, the core value, and I would measure conversion and satisfaction at each stage to validate the product direction.",
-          ko: "처음부터 서비스를 두 단계로 나누어 설계하겠습니다.\n1. 가벼운 체험 단계: 공개 게시물 기반으로 진입 장벽을 낮추고 서비스에 대한 관심을 확인합니다.\n2. 심화 분석 단계: 사용자가 필요성을 느낀 시점에 추가 정보를 입력하거나 계정을 연결해 더 개인화된 결과를 제공합니다.\n\n이를 통해 초기 사용자 유입과 핵심 가치인 개인화를 함께 확보하고, 단계별 사용자 전환율과 만족도를 측정하며 제품 방향을 검증하겠습니다.",
+          en: "If I did it again, I would design the service from the start in a light trial stage and a deep analysis stage.\n1. Light trial stage: provide analysis based on public posts so users experience the service's value without connecting an account, and check early interest and the chance of conversion through whether they view the result and ask for more analysis.\n2. Deep analysis stage: prompt users to add more information when they feel the need, and provide a brand guide and concrete content execution strategy that reflect their experience, character and goals.\n\nI would measure the conversion rate between stages, the rate of additional information entered and satisfaction with the analysis result, to validate the balance between the entry barrier and the level of personalization.",
+          ko: "처음부터 서비스를 가벼운 체험 단계와 심화 분석 단계로 나누어 설계하겠습니다.\n1. 가벼운 체험 단계: 공개 게시물 기반 분석을 제공해 사용자가 별도의 계정 연결 없이 서비스의 가치를 경험하도록 하고, 분석 결과 확인 및 추가 분석 요청 여부를 통해 초기 관심과 전환 가능성을 확인합니다.\n2. 심화 분석 단계: 사용자가 필요성을 느낀 시점에 추가 정보를 입력하도록 유도해 개인의 경험, 성향, 목표를 반영한 브랜드 가이드와 구체적인 콘텐츠 실행 전략을 제공합니다.\n\n단계별 전환율과 추가 정보 입력률, 분석 결과 만족도 등을 측정해 진입 장벽과 개인화 수준 사이의 균형을 검증하겠습니다.",
         },
       },
     },
@@ -307,8 +360,8 @@ export const projects: Project[] = [
               ko: '프롬프트를 9차례 개선했고, "개인화가 부족하다"는 피드백을 받은 뒤 사용자의 캡션과 영상 말투를 반영하도록 바꿨습니다.',
             },
             result: {
-              en: "394 visitors in under 4 weeks and an Excellence Award at the KNU AI·SW Startup Challenge Camp.",
-              ko: "4주 만에 방문자 394명, 강원대 AI·SW 창업 챌린지 캠프 우수상.",
+              en: "85 people used the analysis in 2 days, the landing page drew 394 visitors over the next 4 weeks, and the business plan won an Excellence Award at the KNU AI·SW Startup Challenge Camp.",
+              ko: "분석 기능 2일간 85명 사용, 이후 4주간 방문자 394명, 강원대 AI·SW 창업 챌린지 캠프 사업계획서 우수상.",
             },
           },
         ],
@@ -351,8 +404,8 @@ export const projects: Project[] = [
           ko: "2026.09 – 현재 (보류 중) · 개인 프로젝트",
         },
         summary: {
-          en: "An AI personal-branding service for beginner creators.\nWithout a business registration, Instagram data was only open to registered testers, so I pivoted to analysing public posts from a handle and saw early user interest with 394 visitors in 4 weeks. Users then said it wasn't personal enough, so I went back to the original plan of brand guides and checking an account against them. The redesigned version is on hold for now.",
-          ko: "초보 크리에이터를 위한 AI 퍼스널 브랜딩 서비스.\n사업자 등록 없이는 인스타 데이터를 테스터로 등록된 계정만 쓸 수 있어, 아이디만 넣으면 공개 게시물로 분석하도록 방향을 바꿔 4주 만에 방문자 394명으로 초기 사용자 관심을 확인했습니다. 이후 개인화가 부족하다는 피드백을 받고, 초기 기획이던 브랜드 가이드와 가이드 기반 계정 점검으로 다시 설계했습니다. 재설계 버전은 현재 보류 중입니다.",
+          en: "An AI service that helps beginner creators set their branding direction.\nGiven Instagram's data access limits, only tester-registered accounts could be analysed at first, so I switched to an MVP that analyses public posts from just an ID. In the 2 days after launch, 85 people used the analysis feature, and in the 4 weeks after the feature was closed, the landing page drew 394 visitors.\nUser feedback then showed a lack of personalization, so I redesigned the product direction around the original plan: generating a brand guide and checking an account against it. The redesigned version is currently on hold.",
+          ko: "초보 크리에이터가 자신의 브랜딩 방향을 설정할 수 있도록 돕는 AI 서비스입니다.\nInstagram 데이터 접근 제약으로 테스터 등록 계정만 분석할 수 있었던 초기 방식에서, 아이디 입력만으로 공개 게시물을 분석하는 MVP로 방향을 전환했습니다. 출시 후 2일간 85명이 분석 기능을 사용했으며, 기능 종료 이후 4주간 랜딩페이지 방문자 394명을 확보했습니다.\n이후 사용자 피드백에서 개인화 부족을 확인하고, 초기 기획이었던 브랜드 가이드 생성 및 가이드 기반 계정 점검으로 제품 방향을 재설계했습니다. 재설계 버전은 현재 보류 중입니다.",
         },
         highlights: [
           {
@@ -368,35 +421,35 @@ export const projects: Project[] = [
         cases: [
           {
             title: {
-              en: "No Instagram data without a business registration",
-              ko: "사업자 등록 없이는 쓸 수 없는 인스타 데이터",
+              en: "Instagram data that can't be reached without a business registration",
+              ko: "사업자 등록 없이 접근할 수 없는 Instagram 데이터",
             },
             problem: {
-              en: "Without a business registration, Instagram data was only available to accounts registered as testers, and that was too high a barrier for new users.",
-              ko: "사업자 등록이 없어 인스타그램 데이터는 테스터로 등록한 계정만 가져올 수 있었고, 이 방식은 새 사용자에게 진입 장벽이 너무 높았습니다.",
+              en: "Without a business registration, only accounts registered as testers could pull data through the Instagram data API. I judged that the existing approach, which needs test-account registration, put too high a barrier in front of new users.",
+              ko: "사업자 등록이 없는 상태에서는 Instagram 데이터 API를 통해 테스터로 등록된 계정만 데이터를 가져올 수 있었습니다. 테스트 계정 등록이 필요한 기존 방식은 신규 사용자의 진입 장벽이 높다고 판단했습니다.",
             },
             solution: {
-              en: "Changed the plan so that entering a public account handle is enough: the service pulls public posts and analyses them without Instagram Insights.",
-              ko: "공개 계정 아이디만 넣으면 공개 게시물을 가져와 인스타 인사이트 없이 분석하도록 기획을 바꿨습니다.",
+              en: "So that it works whether or not a user is registered as a tester, I switched the MVP direction to one where entering just a public Instagram account ID collects its public posts and analyses them.",
+              ko: "테스터 등록 여부와 관계없이 사용할 수 있도록, Instagram 공개 계정 아이디만 입력하면 공개 게시물을 수집하고 이를 기반으로 분석하는 방식으로 MVP 방향을 전환했습니다.",
             },
             result: {
-              en: "394 visitors in 4 weeks: early user interest confirmed.",
-              ko: "4주 만에 방문자 394명으로 초기 사용자 관심을 확인했습니다.",
+              en: "85 people used the public-account analysis in the 2 days after launch. Even after the feature was closed, 394 visitors in total, including the landing page, came over the next 4 weeks.",
+              ko: "공개 계정 분석 기능 출시 후 2일간 85명이 사용했습니다. 기능 운영 종료 이후에도 4주간 랜딩페이지 등 전체 방문자 394명을 확보했습니다.",
             },
           },
           {
             title: { en: '"Not personal enough"', ko: '"개인화가 부족하다"' },
             problem: {
-              en: "The users who came in said the analysis wasn't personal enough.",
-              ko: "들어온 사용자들에게서 개인화가 부족하다는 피드백을 받았습니다.",
+              en: "I did not collect much user feedback, but one tester said the analysis was too abstract and could apply to anyone, and that the suggested bio did not show the person's appeal.",
+              ko: "수집한 사용자 피드백은 많지 않았지만, 한 테스터로부터 분석 결과가 지나치게 추상적이고 누구에게나 적용할 수 있는 수준이라는 피드백을 받았습니다. 추천된 소개글 역시 개인의 매력이 드러나지 않는다는 지적이 있었습니다.",
             },
             solution: {
-              en: "Found that public data alone limits how far the analysis can reflect a person's own experience and style, so I redesigned around the original plan: generate a brand guide, then check whether the account is run according to it.",
-              ko: "공개 데이터만으로는 개인의 경험과 성향을 반영한 분석에 한계가 있음을 확인하고, 초기 기획이던 브랜드 가이드 생성과 가이드에 맞게 계정이 관리되고 있는지 점검하는 서비스로 다시 설계했습니다.",
+              en: "I judged that public data alone limits branding suggestions that reflect a person's experience and character. So I redesigned the product direction around the original plan: generating a brand guide, and a service that checks an account's operation against that guide.",
+              ko: "공개 데이터만으로는 개인의 경험과 성향을 반영한 브랜딩 제안에 한계가 있다고 판단했습니다. 이에 초기 기획이었던 브랜드 가이드 생성 기능과, 해당 가이드를 기준으로 계정 운영 상태를 점검하는 서비스로 제품 방향을 재설계했습니다.",
             },
             result: {
-              en: "The redesigned version has few users so far and is on hold.",
-              ko: "재설계 버전은 아직 사용자가 적어 현재 보류 중입니다.",
+              en: "I redesigned the product structure and direction around brand guides, but the redesigned version has not yet been validated with enough users and is currently on hold.",
+              ko: "브랜드 가이드 중심으로 제품 구조와 방향을 재설계했으나, 재설계 버전은 아직 충분한 사용자 검증을 진행하지 못해 현재 보류 중입니다.",
             },
           },
         ],
@@ -725,12 +778,12 @@ export const projects: Project[] = [
     tone: "navy",
     background: {
       business: {
-        en: "A Douzone Bizon internship project: BAEUGO, a short-form learning platform for aspiring and working professionals. The mentor set required features, and planning and development needed just 6 weeks, a short period.",
-        ko: "더존비즈온 인턴십 프로젝트로, 예비 직장인 / 직장인 대상 숏폼 학습 플랫폼 BAEUGO(배우고)를 만들었습니다. 멘토가 정한 필수 기능이 있었고, 기획과 개발에 필요한 기간은 6주로 짧았습니다.",
+        en: "A Douzone Bizon internship project: I planned and built BAEUGO, a short-form learning platform for aspiring and working professionals. Based on the required features the mentor set, planning through development had to be done within 6 weeks.",
+        ko: "더존비즈온 인턴십 프로젝트로, 예비 직장인 및 직장인을 대상으로 한 숏폼 학습 플랫폼 BAEUGO(배우고)를 기획·개발했습니다. 멘토가 제시한 필수 기능 요구사항을 바탕으로 6주 내 기획부터 개발까지 진행해야 했습니다.",
       },
       pain: {
-        en: "Short videos are easy to watch and easy to forget, so the plan made video → quiz → saved mistakes → re-quiz the core of the service.",
-        ko: "짧은 영상은 보기 쉬운 만큼 남는 게 적기 쉬워서, 영상 → 퀴즈 → 오답 저장 → 재출제를 서비스의 핵심으로 기획했습니다.",
+        en: "Short videos lower the barrier to learning, but watching alone has limits for absorbing and remembering knowledge. To make up for that, I designed as the core feature a flow where learners repeat what they learned through quizzes after watching, saved wrong answers and re-quizzing.",
+        ko: "짧은 영상은 학습 진입 장벽을 낮추지만, 시청만으로 지식을 습득하고 기억하기에는 한계가 있습니다. 이를 보완하기 위해 영상 시청 후 퀴즈 풀이, 오답 저장, 재출제를 통해 학습 내용을 반복할 수 있는 흐름을 핵심 기능으로 설계했습니다.",
       },
     },
     outcome: {
@@ -749,8 +802,8 @@ export const projects: Project[] = [
         },
       ],
       lesson: {
-        en: "I used AI to cut repetitive work and coding time, and it also helped with analysing the causes of errors and summarising PR changes. On the other hand, AI-generated code can end up different from the design intent, so I learned that it matters to define requirements and structure clearly beforehand and to verify the results myself. In particular, I experienced that setting the file structure and code conventions first and applying them consistently is what keeps the code uniform and maintainable.",
-        ko: "AI를 활용해 반복 작업과 코드 작성 시간을 줄이고, 오류 원인 분석 및 PR 변경 사항 정리에도 도움을 받았습니다. 반면 AI가 생성한 코드가 설계 의도와 다르게 구현될 수 있어, 사전에 요구사항과 구조를 명확히 정의하고 결과물을 직접 검증하는 과정이 중요하다는 점을 배웠습니다. 특히 파일 구조와 코드 컨벤션을 먼저 설정하고 일관되게 적용해야 코드의 통일성과 유지보수성을 확보할 수 있음을 경험했습니다.",
+        en: "I used AI to cut repetitive work and coding time, but I experienced that development efficiency depends on clear requirements and design standards more than on using AI itself. Even AI-generated code had to be checked myself against the design intent, and I learned that defining the file structure and code conventions in advance and applying them consistently matters for collaboration and maintenance.",
+        ko: "AI를 활용해 반복 작업과 코드 작성 시간을 단축했지만, 개발 효율은 AI 활용 자체보다 명확한 요구사항과 설계 기준에 좌우됨을 경험했습니다. AI가 생성한 코드도 설계 의도와 일치하는지 직접 검증해야 했으며, 파일 구조와 코드 컨벤션을 사전에 정의하고 일관되게 적용하는 것이 협업과 유지보수에 중요함을 배웠습니다.",
       },
       miss: {
         what: {
@@ -807,20 +860,20 @@ export const projects: Project[] = [
           },
           {
             title: {
-              en: "Protected videos wouldn't play",
-              ko: "재생되지 않는 보호 영상",
+              en: "Protected video playback errors and the authentication method",
+              ko: "보호 영상 재생 오류 및 인증 방식 개선",
             },
             problem: {
-              en: "Protected lecture videos failed with 401/403 errors.",
-              ko: "보호된 강의 영상이 401/403 오류로 재생되지 않았습니다.",
+              en: "Requests for protected lecture videos failed with 401/403 errors, so the videos could not play.",
+              ko: "보호된 강의 영상 요청에서 401/403 오류가 발생해 영상 재생이 불가능했습니다.",
             },
             solution: {
-              en: "Found that video requests can't carry an auth header, then compared cookies, a token in the URL and signed URLs with the backend developer. Signed URLs are valid for only a few minutes and were the safest, and I did the frontend integration.",
-              ko: "영상 요청에는 인증 헤더를 붙일 수 없다는 원인을 찾고, 백엔드 담당자와 쿠키, 주소에 토큰 붙이기, signed URL을 비교했습니다. signed URL은 몇 분만 유효해 가장 안전했고, 프론트 연동은 제가 맡았습니다.",
+              en: "I found that, unlike regular API calls, video playback requests can't easily carry an auth header. I proposed three authentication methods to the backend developer, cookies, URL tokens and signed URLs, compared on implementation difficulty and security. Among them I recommended signed URLs, which need an extra API but let the token's validity be limited.",
+              ko: "영상 재생 요청에는 일반 API와 달리 인증 헤더를 직접 전달하기 어려운 구조임을 파악했습니다. 백엔드 담당자에게 쿠키, URL 토큰, Signed URL 세 가지 인증 방식을 구현 난이도와 보안 측면에서 비교해 제안했습니다. 그중 추가 API 구현이 필요하지만 토큰 유효시간을 제한할 수 있는 Signed URL 방식을 권장했습니다.",
             },
             result: {
-              en: "Protected videos play through signed URLs.",
-              ko: "signed URL 방식으로 보호 영상이 재생됩니다.",
+              en: "I finished the frontend integration with the signed-URL approach, which solved the protected video playback problem.",
+              ko: "Signed URL 방식으로 프론트엔드 연동까지 완료해 보호 영상 재생 문제를 해결했습니다.",
             },
           },
           {
@@ -873,8 +926,8 @@ export const projects: Project[] = [
           ko: "2026.09 – 2026.11 · 팀 프로젝트 · 인턴십",
         },
         summary: {
-          en: "BAEUGO, a short-form learning platform for aspiring and working professionals.\nThe plan had far more features than the timeline allowed, so I split them into three tiers and cut the database to match. With a clear split of roles and AI-assisted development, we finished both the must-have and the differentiating features by the deadline.",
-          ko: "예비 직장인 / 직장인 대상 숏폼 학습 플랫폼 BAEUGO(배우고).\n개발 기간에 비해 기획된 기능이 너무 많아서 세 단계로 나누고 DB도 그 범위에 맞춰 줄였습니다. 역할을 잘 나누고 AI를 활용해 마감 안에 필수 기능과 차별화 기능까지 완성했습니다.",
+          en: "BAEUGO, a short-form learning platform for aspiring and working professionals.\nWithin the 6-week development period I readjusted feature priorities and the DB structure, and through role division and use of AI we finished building the must-have and core differentiating features by the deadline.",
+          ko: "예비 직장인 및 직장인을 대상으로 한 숏폼 학습 플랫폼 BAEUGO(배우고)입니다.\n6주 개발 기간에 맞춰 기능 우선순위와 DB 구조를 재조정하고, 역할 분담과 AI 활용을 통해 마감 내 필수 및 핵심 차별화 기능 구현을 완료했습니다.",
         },
         highlights: [
           { en: "DB tables **37+ → 28**", ko: "DB 테이블 **37개+ → 28개**" },
@@ -887,38 +940,38 @@ export const projects: Project[] = [
         cases: [
           {
             title: {
-              en: "Too many features for the timeline",
-              ko: "일정보다 많은 기능",
+              en: "Adjusting feature scope and DB structure to the development period",
+              ko: "개발 기간에 맞춘 기능 범위 및 DB 구조 조정",
             },
             problem: {
-              en: "The planned feature set was too large for the development period.",
-              ko: "개발 기간에 비해 기획된 기능이 너무 많았습니다.",
+              en: "With a 6-week development period, there were more planned features than could be built, which put the schedule at risk.",
+              ko: "6주 개발 기간에 비해 기획된 기능이 많아 전체 기능 구현에 일정 리스크가 있었습니다.",
             },
             solution: {
-              en: "Split features into must-have (what the mentor required), core differentiator (video → quiz → grading → saved mistakes → re-quiz, with instructors entering quizzes by hand instead of AI generation) and later (kept in the plan only). Reviewed the schema against that scope: merged course_versions into courses with an EDITING status, folded the instructor certification table into the profile, and dropped created_at from two link tables. Then split the work clearly and used AI-assisted development to move fast.",
-              ko: "기능을 필수(멘토 요구), 핵심 차별화(영상 → 퀴즈 → 채점·해설 → 오답 저장 → 재출제, 퀴즈는 AI 생성 대신 강사가 직접 입력), 고도화(기획서에만)로 나눴습니다. 스키마도 이 범위에 맞춰 course_versions를 courses로 합치고 수정 중에는 status를 EDITING으로 두게 했으며, 강사 인증 파일 테이블은 프로필로 합치고 연결 테이블 두 곳의 created_at을 뺐습니다. 이후 역할을 분명히 나누고 AI를 활용해 빠르게 개발했습니다.",
+              en: "I sorted the features into must-have (the mentor's requirements), core differentiator (video → quiz → grading and explanation → saved wrong answers → re-quiz) and later (for follow-up development, reflected in the plan document) to adjust the build scope. To complete the core learning flow, I chose instructor-entered quizzes instead of AI quiz generation, and simplified the DB structure too. I merged course_versions into courses and folded the instructor certification files into the profile, tidying the table structure and relations.",
+              ko: "기능을 필수(멘토 요구사항), 핵심 차별화(영상 → 퀴즈 → 채점·해설 → 오답 저장 → 재출제), 고도화(후속 개발 대상으로 기획서에 반영)로 분류해 구현 범위를 조정했습니다. 핵심 학습 흐름을 완성하기 위해 AI 퀴즈 생성 대신 강사 직접 입력 방식을 채택하고, DB 구조도 단순화했습니다. course_versions를 courses에 통합하고, 강사 인증 파일을 프로필에 포함하는 등 테이블 구조와 관계를 정리했습니다.",
             },
             result: {
-              en: "Database cut from at least 37 tables to 28, and both the must-have and differentiating features finished by the deadline.",
-              ko: "DB 테이블 최소 37개 → 28개, 마감 안에 필수와 차별화 기능까지 완성.",
+              en: "I cut the DB tables from at least 37 to 28 and finished building the must-have and core differentiating features by the deadline.",
+              ko: "DB 테이블 수를 최소 37개에서 28개로 줄이고, 마감 내 필수 기능과 핵심 차별화 기능 구현을 완료했습니다.",
             },
           },
           {
             title: {
-              en: "Protected videos wouldn't play",
-              ko: "재생되지 않는 보호 영상",
+              en: "Protected video playback errors and the authentication method",
+              ko: "보호 영상 재생 오류 및 인증 방식 개선",
             },
             problem: {
-              en: "Protected lecture videos failed with 401/403 errors.",
-              ko: "보호된 강의 영상이 401/403 오류로 재생되지 않았습니다.",
+              en: "Requests for protected lecture videos failed with 401/403 errors, so the videos could not play.",
+              ko: "보호된 강의 영상 요청에서 401/403 오류가 발생해 영상 재생이 불가능했습니다.",
             },
             solution: {
-              en: "Found that video requests can't carry an auth header, then took three options to the backend developer with their tradeoffs: cookies (natural, but login logic and CORS must change), a token in the URL (simple, but it ends up in logs) and signed URLs (one more API, but valid for only a few minutes). Recommended signed URLs.",
-              ko: "영상 요청에는 인증 헤더를 붙일 수 없다는 원인을 찾고, 백엔드 담당자에게 세 가지 방법을 장단점과 함께 제안했습니다. 쿠키는 자연스럽지만 로그인 로직과 CORS를 고쳐야 하고, 주소에 토큰을 붙이면 간단하지만 로그에 남고, signed URL은 API가 하나 더 필요하지만 몇 분만 유효해 가장 안전합니다. signed URL을 추천했습니다.",
+              en: "I found that, unlike regular API calls, video playback requests can't easily carry an auth header. I proposed three authentication methods to the backend developer, cookies, URL tokens and signed URLs, compared on implementation difficulty and security. Among them I recommended signed URLs, which need an extra API but let the token's validity be limited.",
+              ko: "영상 재생 요청에는 일반 API와 달리 인증 헤더를 직접 전달하기 어려운 구조임을 파악했습니다. 백엔드 담당자에게 쿠키, URL 토큰, Signed URL 세 가지 인증 방식을 구현 난이도와 보안 측면에서 비교해 제안했습니다. 그중 추가 API 구현이 필요하지만 토큰 유효시간을 제한할 수 있는 Signed URL 방식을 권장했습니다.",
             },
             result: {
-              en: "Protected videos play through signed URLs, with the frontend integration done by me.",
-              ko: "signed URL 방식으로 프론트 연동까지 마무리해 보호 영상이 재생됩니다.",
+              en: "I finished the frontend integration with the signed-URL approach, which solved the protected video playback problem.",
+              ko: "Signed URL 방식으로 프론트엔드 연동까지 완료해 보호 영상 재생 문제를 해결했습니다.",
             },
           },
         ],
@@ -926,22 +979,22 @@ export const projects: Project[] = [
           {
             label: { en: "Planning & design", ko: "기획 및 설계" },
             body: {
-              en: "• Compared competing short-form learning platforms and benchmarked what to borrow.\n• Organised the plan document, menu tree, flowcharts and differentiating features, and took part in dividing the roles for the DB design.",
-              ko: "• 경쟁 숏폼 플랫폼을 비교 분석해 벤치마킹할 점을 정리했습니다.\n• 기획서, 메뉴 트리, 플로우차트, 차별화 기능을 정리하고 DB 설계 과정의 역할 분담에 참여했습니다.",
+              en: "• Compared competing short-form learning platforms and set out what to benchmark and how to differentiate the service.\n• Wrote the plan document, menu tree and flowcharts, and took part in the DB design.",
+              ko: "• 경쟁 숏폼 학습 플랫폼을 비교 분석해 벤치마킹 요소와 서비스 차별화 방향을 정리했습니다.\n• 기획서, 메뉴 트리, 플로우차트를 작성하고 DB 설계 과정에 참여했습니다.",
             },
           },
           {
             label: { en: "Development", ko: "개발 참여" },
             body: {
-              en: "• Built the learner, instructor and operator screens and connected the backend APIs with TanStack Query.",
-              ko: "• 수강자, 강사, 운영자별 화면을 구현하고 TanStack Query로 백엔드 API를 연동했습니다.",
+              en: "• Built the screens for learners, instructors and operators and connected the backend APIs with TanStack Query.",
+              ko: "• 수강자, 강사, 운영자별 화면을 구현하고 TanStack Query를 활용해 백엔드 API를 연동했습니다.",
             },
           },
           {
             label: { en: "Collaboration & QA", ko: "협업 및 품질 관리" },
             body: {
-              en: "• Checked the frontend against the backend API spec and implementation, and fixed missing integrations and errors.\n• Documented the extra APIs and changes needed on the backend and passed them to the team.",
-              ko: "• 프론트엔드와 백엔드의 API 명세와 구현 내용을 대조해 누락된 연동과 오류를 확인하고 고쳤습니다.\n• 백엔드에 추가로 필요한 API와 수정 사항을 문서로 정리해 팀원에게 전달했습니다.",
+              en: "• Checked the API spec against the actual implementation, found missing integrations and errors, and fixed them.\n• Documented the extra API requirements and backend changes and passed them to the teammate in charge.",
+              ko: "• API 명세와 실제 구현 내용을 대조해 연동 누락 및 오류를 점검하고 수정했습니다.\n• 추가 API 요구사항과 백엔드 수정 사항을 문서화해 담당 팀원에게 전달했습니다.",
             },
           },
           {
@@ -1022,6 +1075,24 @@ export const projects: Project[] = [
             result: {
               en: "Final project evaluation: A+.",
               ko: "프로젝트 최종 평가 A+ 획득",
+            },
+          },
+          {
+            title: {
+              en: "Choosing the backend for a RAG chatbot",
+              ko: "RAG 챗봇을 위한 백엔드 선택",
+            },
+            problem: {
+              en: "I had only studied Node.js, but the plan included a RAG chatbot from the start, so the backend had to fit AI and document-processing work well.",
+              ko: "저는 Node.js만 공부해 본 상태였지만, 처음부터 RAG 챗봇까지 기획했기 때문에 AI와 문서 처리 연동에 잘 맞는 백엔드가 필요했습니다.",
+            },
+            solution: {
+              en: "Weighed it against the plan and the team: Python's AI ecosystem suited the RAG work, and a teammate had FastAPI experience. I chose FastAPI and learned it myself rather than sticking with what I already knew.",
+              ko: "기획과 팀 상황을 함께 고려했습니다. RAG 작업에는 Python의 AI 생태계가 맞았고, 팀원 중 FastAPI 경험자도 있었습니다. 익숙한 Node.js 대신 FastAPI를 선택하고 직접 공부해 사용했습니다.",
+            },
+            result: {
+              en: "Picked the tool that fit the plan over the one I already knew, and learned it during the project.",
+              ko: "익숙한 기술보다 기획에 맞는 기술을 골라, 프로젝트를 진행하며 직접 익혀 적용했습니다.",
             },
           },
         ],

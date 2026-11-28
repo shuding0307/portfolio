@@ -149,8 +149,8 @@ export const roles: Record<Role, RoleCopy> = {
           ko: "사용자 반응을 바탕으로 가설을 검증하고, 제품 방향을 개선합니다",
         },
         body: {
-          en: "On Tripick, I pivoted from context-based recommendations to the problem of missing travel information in shrinking regions. In a survey, 81.3% of 91 people named a lack of travel information as a difficulty, which supported the problem hypothesis, but I did not go as far as concretising a differentiation strategy against existing services.\n\nOn Augu, I ran interviews and a survey with real creators to understand their problems and the tools they needed, and compared four existing tools to shape the direction for differentiation. After launching a public-account MVP I reached 394 active users in 4 weeks, and used user feedback to redesign the service around personalised brand guides.",
-          ko: "Tripick에서는 맥락 기반 추천에서 소멸지역의 여행 정보 부족 문제로 피보팅했습니다. 91명 중 81.3%가 여행 정보 부족을 어려움으로 꼽아 문제 가설을 뒷받침했지만, 기존 서비스와의 차별화 전략까지 구체화하지는 못했습니다.\n\nAugu에서는 실제 크리에이터들과 인터뷰·설문조사를 진행해 문제와 필요한 도구를 파악하고, 기존 도구 4종을 비교하며 서비스의 차별화 방향을 구체화했습니다. 공개 계정 기반 MVP 출시 후 4주간 활성 사용자 394명을 확보했으며, 사용자 피드백을 반영해 개인화된 브랜드 가이드 중심으로 서비스를 재설계했습니다.",
+          en: "On Tripick, I pivoted from context-based recommendations to the problem of missing travel information in shrinking regions. In a survey, 81.3% of 91 people named a lack of travel information as a difficulty, which supported the problem hypothesis, but I did not go as far as concretising a differentiation strategy against existing services.\n\nOn Augu, I ran interviews and a survey with real creators to understand their problems and the tools they needed, and compared four existing tools to shape the direction for differentiation. The public-account analysis was used by 85 people in 2 days; after closing it, the landing page drew 394 visitors over the next 4 weeks, showing early user interest. I then used user feedback to redesign the service around personalised brand guides.",
+          ko: "Tripick에서는 맥락 기반 추천에서 소멸지역의 여행 정보 부족 문제로 피보팅했습니다. 91명 중 81.3%가 여행 정보 부족을 어려움으로 꼽아 문제 가설을 뒷받침했지만, 기존 서비스와의 차별화 전략까지 구체화하지는 못했습니다.\n\nAugu에서는 실제 크리에이터들과 인터뷰·설문조사를 진행해 문제와 필요한 도구를 파악하고, 기존 도구 4종을 비교하며 서비스의 차별화 방향을 구체화했습니다. 공개 계정 기반 분석 기능은 2일간 85명이 사용했고, 기능을 닫은 뒤 4주간 랜딩페이지 방문자 394명으로 초기 사용자 관심을 확인했습니다. 이후 사용자 피드백을 반영해 개인화된 브랜드 가이드 중심으로 서비스를 재설계했습니다.",
         },
       },
       {
@@ -322,6 +322,7 @@ export const ui = {
   pathSub: { en: "Experience & education", ko: "경력과 학력" },
   logo: { en: "Douzone\nBizon", ko: "더존\n비즈온" },
   keyResp: { en: "Key responsibilities", ko: "주요 업무 보기" },
+  feedbackInsight: { en: "Key takeaway", ko: "핵심 회고" },
   viewMore: { en: "Learn more ↓", ko: "자세히 보기 ↓" },
   resume: { en: "Résumé PDF", ko: "이력서 PDF" },
   details: { en: "View details", ko: "자세히 보기" },
@@ -335,6 +336,8 @@ export const ui = {
   pain: { en: "User pain", ko: "사용자 페인포인트" },
   problemsAndSolutions: { en: "Problems & solutions", ko: "문제와 해결" },
   outcome: { en: "Outcome", ko: "성과" },
+  glance: { en: "At a glance", ko: "한눈에 보기" },
+  feedback: { en: "Tester feedback", ko: "테스터 피드백" },
   deck: { en: "Pitch deck", ko: "발표 자료" },
   viewDeck: { en: "Open the full deck (PDF)", ko: "발표 자료 전체 보기 (PDF)" },
   lesson: { en: "What I learned:", ko: "배운 점:" },
