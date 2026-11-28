@@ -126,7 +126,7 @@ export const projects: Project[] = [
         },
         summary: {
           en: "A League of Legends (LoL) fault-judging community service.\nImproved mobile performance through SSR with TanStack Query hydration, code splitting and dependency cleanup, and maintained the live product for 2+ years through reviewed PRs.",
-          ko: "리그 오브 레전드(LOL) 과실 판결 커뮤니티 서비스.\nReact Query hydration을 활용한 SSR, 코드 스플리팅, 의존성 정리로 모바일 성능을 개선했고, 리뷰를 거친 PR로 2년 넘게 라이브 서비스를 운영했습니다.",
+          ko: "리그 오브 레전드(LOL) 과실 판결 커뮤니티 서비스.\nTanStack Query hydration을 활용한 SSR, 코드 스플리팅, 의존성 정리로 모바일 성능을 개선했고, 리뷰를 거친 PR로 2년 넘게 라이브 서비스를 운영했습니다.",
         },
         highlights: [
           "Lighthouse **82 → 97**",
@@ -134,7 +134,7 @@ export const projects: Project[] = [
           "First Load JS **−44%**",
           { en: "**2+ yrs** live", ko: "**2년+** 운영" },
         ],
-        stack: "Next.js · TypeScript · React Query · Zustand · Tailwind CSS",
+        stack: "Next.js · TypeScript · TanStack Query · Zustand · Tailwind CSS",
         cases: [
           {
             title: { en: "Slow mobile first load", ko: "느린 모바일 첫 화면" },
@@ -144,7 +144,7 @@ export const projects: Project[] = [
             },
             solution: {
               en: "Prefetched data on the server with TanStack Query hydration, split mobile and desktop code, and removed unused libraries.",
-              ko: "React Query hydration으로 서버에서 데이터를 미리 불러오고, 모바일·데스크톱 코드를 나누고, 쓰지 않는 라이브러리를 정리했습니다.",
+              ko: "TanStack Query hydration으로 서버에서 데이터를 미리 불러오고, 모바일·데스크톱 코드를 나누고, 쓰지 않는 라이브러리를 정리했습니다.",
             },
             result: {
               en: "Lighthouse 82 → 97, LCP 4.14s → 2.33s, First Load JS 206 kB → 116 kB.",
@@ -170,7 +170,7 @@ export const projects: Project[] = [
         ],
       },
       pm: {
-        stack: "Next.js · TypeScript · React Query · Zustand · Tailwind CSS",
+        stack: "Next.js · TypeScript · TanStack Query · Zustand · Tailwind CSS",
         wide: true,
         when: {
           en: "Jun 2024 – Present · Team project · Frontend",
@@ -197,7 +197,7 @@ export const projects: Project[] = [
             },
             solution: {
               en: "Applied SSR with TanStack Query hydration, code splitting and dependency cleanup, and shipped through reviewed PRs.",
-              ko: "React Query hydration을 활용한 SSR, 코드 스플리팅, 의존성 정리를 적용하고 PR 리뷰를 거쳐 반영했습니다.",
+              ko: "TanStack Query hydration을 활용한 SSR, 코드 스플리팅, 의존성 정리를 적용하고 PR 리뷰를 거쳐 반영했습니다.",
             },
             result: {
               en: "Lighthouse 82 → 97, LCP 4.14s → 2.33s, first-load JS 206 kB → 116 kB.",
@@ -216,8 +216,8 @@ export const projects: Project[] = [
           {
             label: { en: "Tech notes", ko: "기술 메모" },
             body: {
-              en: "SSR with React Query hydration, mobile/desktop code splitting and dependency cleanup took first-load JS from 206 kB to 116 kB. Built voting components, result graphs and new vote types through reviewed PRs.",
-              ko: "React Query hydration을 활용한 SSR, 모바일·데스크톱 코드 스플리팅, 의존성 정리로 첫 로드 JS를 206 kB에서 116 kB로 줄였습니다. 투표 컴포넌트, 결과 그래프, 새 투표 유형을 PR 리뷰를 거쳐 만들었습니다.",
+              en: "SSR with TanStack Query hydration, mobile/desktop code splitting and dependency cleanup took first-load JS from 206 kB to 116 kB. Built voting components, result graphs and new vote types through reviewed PRs.",
+              ko: "TanStack Query hydration을 활용한 SSR, 모바일·데스크톱 코드 스플리팅, 의존성 정리로 첫 로드 JS를 206 kB에서 116 kB로 줄였습니다. 투표 컴포넌트, 결과 그래프, 새 투표 유형을 PR 리뷰를 거쳐 만들었습니다.",
             },
           },
         ],
@@ -468,7 +468,7 @@ export const projects: Project[] = [
         },
         summary: {
           en: "A schedule-sharing service that makes it easy to coordinate group plans and meeting schedules.\nIt has a monthly shared calendar, group chat and live location on the day. I led planning and built the frontend with React, TypeScript, TanStack Query and Zustand, including real-time chat over STOMP and multi-step schedule forms.",
-          ko: "단체 약속과 모임 일정을 쉽게 조율할 수 있는 일정 공유 서비스.\n월 단위 공유 캘린더, 모임 채팅, 약속 당일 위치 공유를 갖췄습니다. 기획을 리드하고 React, TypeScript, React Query, Zustand로 프론트엔드를 개발했으며, STOMP 실시간 채팅과 여러 단계의 일정 폼을 구현했습니다.",
+          ko: "단체 약속과 모임 일정을 쉽게 조율할 수 있는 일정 공유 서비스.\n월 단위 공유 캘린더, 모임 채팅, 약속 당일 위치 공유를 갖췄습니다. 기획을 리드하고 React, TypeScript, TanStack Query, Zustand로 프론트엔드를 개발했으며, STOMP 실시간 채팅과 여러 단계의 일정 폼을 구현했습니다.",
         },
         highlights: [
           { en: "Monthly shared calendar", ko: "월 단위 공유 캘린더" },
@@ -477,7 +477,7 @@ export const projects: Project[] = [
           { en: "Image sharing", ko: "이미지 전송" },
         ],
         stack:
-          "React · TypeScript · React Query · Zustand · STOMP · SCSS Modules",
+          "React · TypeScript · TanStack Query · Zustand · STOMP · SCSS Modules",
         links: [
           { label: "GitHub", href: "https://github.com/Plan-You/PlanU-FE" },
         ],
@@ -493,7 +493,7 @@ export const projects: Project[] = [
             },
             solution: {
               en: "Built group chat over STOMP and SockJS with date-grouped messages, read receipts, live unread counts and image sending, plus multi-step schedule forms with Zustand. Server data goes through TanStack Query, and components are styled with SCSS Modules.",
-              ko: "STOMP·SockJS로 날짜별 메시지 묶음, 읽음 처리, 실시간 안 읽은 사람 수, 이미지 전송을 갖춘 그룹 채팅을 만들고, Zustand로 여러 단계의 일정 폼을 구현했습니다. 서버 데이터는 React Query로 관리하고, 컴포넌트는 SCSS Module로 스타일링했습니다.",
+              ko: "STOMP·SockJS로 날짜별 메시지 묶음, 읽음 처리, 실시간 안 읽은 사람 수, 이미지 전송을 갖춘 그룹 채팅을 만들고, Zustand로 여러 단계의 일정 폼을 구현했습니다. 서버 데이터는 TanStack Query로 관리하고, 컴포넌트는 SCSS Module로 스타일링했습니다.",
             },
             result: {
               en: "Built and deployed with a separate React frontend and Java backend, shipping real-time group chat while leading planning as team lead.",
@@ -523,22 +523,22 @@ export const projects: Project[] = [
           {
             label: ROLE,
             body: {
-              en: "Built the frontend with React and TypeScript: server data and API integration with React Query, global state with Zustand, components styled with SCSS Modules, and collaboration through GitHub. As team lead I also defined the features from the user's side and designed the user flow and wireframes.",
-              ko: "React와 TypeScript로 프론트엔드를 개발했습니다. React Query로 서버 데이터와 API 연동을, Zustand로 전역 상태를 관리하고, SCSS Module로 컴포넌트를 스타일링했으며, GitHub로 협업했습니다. 팀장으로서 사용자 관점의 기능 정의와 사용자 흐름·와이어프레임 설계도 맡았습니다.",
+              en: "Built the frontend with React and TypeScript: server data and API integration with TanStack Query, global state with Zustand, components styled with SCSS Modules, and collaboration through GitHub. As team lead I also defined the features from the user's side and designed the user flow and wireframes.",
+              ko: "React와 TypeScript로 프론트엔드를 개발했습니다. TanStack Query로 서버 데이터와 API 연동을, Zustand로 전역 상태를 관리하고, SCSS Module로 컴포넌트를 스타일링했으며, GitHub로 협업했습니다. 팀장으로서 사용자 관점의 기능 정의와 사용자 흐름·와이어프레임 설계도 맡았습니다.",
             },
           },
           {
             label: { en: "Architecture", ko: "구조" },
             body: {
-              en: "Separate frontend (React, TypeScript, React Query, Zustand) and Java backend, built and deployed. Agreeing on API specs and data structures with the backend was as much of the work as the features.",
-              ko: "프론트엔드(React, TypeScript, React Query, Zustand)와 Java 백엔드를 분리한 구조로 개발해 배포했습니다. 기능이 맞물리는 만큼 백엔드와 API 명세·데이터 구조를 맞추는 일이 기능 구현만큼 중요했습니다.",
+              en: "Separate frontend (React, TypeScript, TanStack Query, Zustand) and Java backend, built and deployed. Agreeing on API specs and data structures with the backend was as much of the work as the features.",
+              ko: "프론트엔드(React, TypeScript, TanStack Query, Zustand)와 Java 백엔드를 분리한 구조로 개발해 배포했습니다. 기능이 맞물리는 만큼 백엔드와 API 명세·데이터 구조를 맞추는 일이 기능 구현만큼 중요했습니다.",
             },
           },
         ],
       },
       pm: {
         stack:
-          "React · TypeScript · React Query · Zustand · STOMP · SCSS Modules",
+          "React · TypeScript · TanStack Query · Zustand · STOMP · SCSS Modules",
         when: {
           en: "Sep 2024 – Jun 2025 · Team project · Planning, frontend",
           ko: "2024.09 – 2025.06 · 팀 프로젝트 · 기획 · 프론트엔드",
@@ -626,8 +626,8 @@ export const projects: Project[] = [
           {
             label: ROLE,
             body: {
-              en: "Defined the features from the user\'s side, designed the user flow, wireframes and flowchart, wrote the requirements, and split the work across the team. Built the frontend with React and TypeScript: server data and API integration with React Query, global state with Zustand, components styled with SCSS Modules, and collaboration through GitHub.",
-              ko: "사용자 관점에서 기능을 정의하고, 사용자 흐름·와이어프레임·플로우차트와 요구사항을 만들고, 팀에 업무를 나눴습니다. 개발에서는 React와 TypeScript로 프론트엔드를 만들고, React Query로 서버 데이터와 API 연동을, Zustand로 전역 상태를 관리했으며, SCSS Module로 컴포넌트를 스타일링하고 GitHub로 협업했습니다.",
+              en: "Defined the features from the user\'s side, designed the user flow, wireframes and flowchart, wrote the requirements, and split the work across the team. Built the frontend with React and TypeScript: server data and API integration with TanStack Query, global state with Zustand, components styled with SCSS Modules, and collaboration through GitHub.",
+              ko: "사용자 관점에서 기능을 정의하고, 사용자 흐름·와이어프레임·플로우차트와 요구사항을 만들고, 팀에 업무를 나눴습니다. 개발에서는 React와 TypeScript로 프론트엔드를 만들고, TanStack Query로 서버 데이터와 API 연동을, Zustand로 전역 상태를 관리했으며, SCSS Module로 컴포넌트를 스타일링하고 GitHub로 협업했습니다.",
             },
           },
         ],
@@ -682,7 +682,7 @@ export const projects: Project[] = [
           { en: "PATCH only changed fields", ko: "변경 항목만 PATCH" },
           { en: "Startup club project", ko: "창업동아리 프로젝트" },
         ],
-        stack: "Next.js · TypeScript · React Query · Zustand · Tailwind CSS",
+        stack: "Next.js · TypeScript · TanStack Query · Zustand · Tailwind CSS",
         cases: [
           {
             title: {
@@ -785,7 +785,7 @@ export const projects: Project[] = [
           },
           { en: "Tables **37+ → 28**", ko: "테이블 **37개+ → 28개**" },
         ],
-        stack: "Next.js · TypeScript · React Query · Zustand · Tailwind CSS",
+        stack: "Next.js · TypeScript · TanStack Query · Zustand · Tailwind CSS",
         cases: [
           {
             title: {

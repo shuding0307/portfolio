@@ -59,6 +59,8 @@ export function Portfolio({ role, lang }: { role: Role; lang: Lang }) {
           <span className="blob b1" aria-hidden="true" />
           <span className="blob b2" aria-hidden="true" />
           <div className="wrap">
+            {/* eslint-disable-next-line @next/next/no-img-element -- small static profile photo */}
+            <img className="hero-photo" src="/profile.jpg" alt={tx(profile.name)} width={533} height={800} />
             <div className="hero-id">
               <span className="hero-kicker">{tx(copy.kicker)}</span>
               <span className="hero-name">{tx(profile.name)}</span>

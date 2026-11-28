@@ -51,7 +51,7 @@ const sharedSkills: RoleCopy["skills"] = [
       "React",
       "React Native",
       "Next.js",
-      { en: "TanStack Query", ko: "React Query" },
+      "TanStack Query",
       "Zustand",
       "Tailwind CSS",
       "SCSS",
@@ -94,7 +94,7 @@ export const roles: Record<Role, RoleCopy> = {
         },
         body: {
           en: "I measure the performance problems that affect user experience, then fix them. On VSGG, SSR with TanStack Query hydration, code splitting and dependency cleanup raised the mobile Lighthouse score from 82 to 97 and cut LCP by 44%.",
-          ko: "사용자 경험에 영향을 주는 성능 문제를 측정하고 개선합니다. VSGG에서 SSR과 React Query hydration, 코드 스플리팅, 의존성 정리를 적용해 모바일 Lighthouse 점수를 82에서 97로 높이고 LCP를 44% 개선했습니다.",
+          ko: "사용자 경험에 영향을 주는 성능 문제를 측정하고 개선합니다. VSGG에서 SSR과 TanStack Query hydration, 코드 스플리팅, 의존성 정리를 적용해 모바일 Lighthouse 점수를 82에서 97로 높이고 LCP를 44% 개선했습니다.",
         },
         projects: { en: "Featured: VSGG", ko: "대표 프로젝트: VSGG" },
       },

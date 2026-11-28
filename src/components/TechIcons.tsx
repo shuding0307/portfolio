@@ -50,7 +50,6 @@ const ICONS: Record<string, Pick<SimpleIcon, "path" | "hex">> = {
   TypeScript: siTypescript,
   JavaScript: siJavascript,
   "Next.js": siNextdotjs,
-  "React Query": siReactquery,
   "TanStack Query": siReactquery,
   "Node.js": siNodedotjs,
   Storybook: siStorybook,
