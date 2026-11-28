@@ -135,7 +135,7 @@ export const roles: Record<Role, RoleCopy> = {
   pm: {
     roleLabel: { en: "Tech PM", ko: "기술 PM" },
     title: { en: "Suhyeon Lee · Technical PM", ko: "이수현 · 기술 PM" },
-    kicker: { en: "Portfolio · PM", ko: "Portfolio · PM" },
+    kicker: { en: "Portfolio · TPM", ko: "Portfolio · TPM" },
     headline: {
       en: "I grasp the ==essence of the problem== and find the best way to execute for the situation.",
       ko: "==문제의 본질==을 파악하고, 상황에 맞는 최선의 실행 방법을 찾습니다.",
