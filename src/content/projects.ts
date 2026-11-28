@@ -1191,6 +1191,10 @@ export const projects: Project[] = [
             label: "GitHub",
             href: "https://github.com/CapstoneDesignAI/TRIPICK-Paper",
           },
+          {
+            label: { en: "IA & feature spec (Sheets)", ko: "IA · 기능명세서 (Sheets)" },
+            href: "https://docs.google.com/spreadsheets/d/1wXrBYoKhJ2fMaI8wXogY3nrOR9obgjNNysst8NRrVHE/edit?usp=sharing",
+          },
         ],
         deck: {
           title: { en: "Final presentation", ko: "최종 발표" },
@@ -1313,6 +1317,10 @@ export const projects: Project[] = [
           {
             label: { en: "Flowchart (Figma)", ko: "플로우차트 (Figma)" },
             href: "https://www.figma.com/board/g4dQUBKusRyr4yQmhT31wF/Tripick-%ED%94%8C%EB%A1%9C%EC%9A%B0%EC%B0%A8%ED%8A%B8?node-id=0-1",
+          },
+          {
+            label: { en: "IA & feature spec (Sheets)", ko: "IA · 기능명세서 (Sheets)" },
+            href: "https://docs.google.com/spreadsheets/d/1wXrBYoKhJ2fMaI8wXogY3nrOR9obgjNNysst8NRrVHE/edit?usp=sharing",
           },
         ],
         deck: {
