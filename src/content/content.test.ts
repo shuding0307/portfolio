@@ -92,6 +92,17 @@ describe("project pages", () => {
       }
   });
 
+  it("serves the Problem Solver version with the Tech PM projects", () => {
+    expect([...projectOrder.problemSolver].sort()).toEqual([...projectOrder.pm].sort());
+    expect(featured.problemSolver).toEqual(["augu", "baeugo", "vsgg", "tripick", "planu"]);
+    expect(findProject("problemSolver", "augu")?.view).toBe(findProject("pm", "augu")?.view);
+    expect(site.roles.problemSolver.strengths[0]).toBe(site.roles.pm.strengths[0]);
+    expect(site.roles.problemSolver.strengths[1].title).toMatchObject({ ko: "핵심 문제에 집중해 실행 가능한 MVP를 설계합니다" });
+    expect(projectPath("problemSolver", "ko", "augu")).toBe("/problemSolver/projects/augu");
+    expect(pathFor("problemSolver", "en")).toBe("/problemSolver");
+    expect(pathFor("problemSolver", "ko")).toBe("/problemSolver");
+  });
+
   it("builds project paths under each version", () => {
     expect(projectPath("pm", "ko", "tripick")).toBe("/ko/pm/projects/tripick");
     expect(projectPath("frontend", "en", "vsgg")).toBe("/frontend/projects/vsgg");

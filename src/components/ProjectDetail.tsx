@@ -210,7 +210,7 @@ export function ProjectDetail({
                           <dd>{tx(c.problem)}</dd>
                         </div>
                         <div className="ps">
-                          <dt>{tx(role === "pm" ? ui.did : ui.solution)}</dt>
+                          <dt>{tx(role === "frontend" ? ui.solution : ui.did)}</dt>
                           <dd>{tx(c.solution)}</dd>
                         </div>
                         {c.result && (

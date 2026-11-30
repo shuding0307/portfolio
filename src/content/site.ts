@@ -71,7 +71,7 @@ const sharedSkills: RoleCopy["skills"] = [
   },
 ];
 
-export const roles: Record<Role, RoleCopy> = {
+const baseRoles: Record<"frontend" | "pm", RoleCopy> = {
   frontend: {
     roleLabel: { en: "Frontend", ko: "프론트엔드" },
     title: {
@@ -209,13 +209,39 @@ export const roles: Record<Role, RoleCopy> = {
   },
 };
 
+/** The Problem Solver version reuses the Tech PM content under its own label and title. */
+export const roles: Record<Role, RoleCopy> = {
+  ...baseRoles,
+  problemSolver: {
+    ...baseRoles.pm,
+    roleLabel: { en: "Problem Solver", ko: "문제 해결사" },
+    title: { en: "Suhyeon Lee · Problem Solver", ko: "이수현 · 문제 해결사" },
+    kicker: { en: "Portfolio · Problem Solver", ko: "Portfolio · Problem Solver" },
+    strengths: baseRoles.pm.strengths.map((s, i) =>
+      i === 1
+        ? {
+            ...s,
+            title: {
+              en: "I focus on the core problem and design an executable MVP",
+              ko: "핵심 문제에 집중해 실행 가능한 MVP를 설계합니다",
+            },
+          }
+        : s,
+    ),
+    headline: {
+      en: "I get to the root of the problem, try many possibilities,\nand find the answer through ==execution and verification==.",
+      ko: "문제의 본질을 파악하고, 다양한 가능성을 시도하며\n==실행과 검증==을 통해 답을 찾아갑니다.",
+    },
+  },
+};
+
 export const awards: { year: string; title: Text; detail: Text }[] = [
   {
     year: "2026",
     title: { en: "Excellence Award", ko: "우수상" },
     detail: {
       en: "KNU AI·SW Startup Challenge Camp · Augu",
-      ko: "강원대 AI·SW 창업 챌린지 캠프 · Augu",
+      ko: "강원대 AI·SW 창업 도전 캠프 · Augu",
     },
   },
   {

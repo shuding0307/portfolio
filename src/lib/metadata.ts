@@ -13,7 +13,7 @@ export function pageMetadata(role: Role, lang: Lang): Metadata {
     description,
     alternates: {
       canonical: pathFor(role, lang),
-      languages: { en: pathFor(role, "en"), ko: pathFor(role, "ko") },
+      ...(role !== "problemSolver" && { languages: { en: pathFor(role, "en"), ko: pathFor(role, "ko") } }),
     },
     openGraph: { title, description, type: "website", locale: lang === "en" ? "en_US" : "ko_KR" },
   };
@@ -30,7 +30,9 @@ export function projectMetadata(role: Role, lang: Lang, id: string): Metadata {
     description,
     alternates: {
       canonical: projectPath(role, lang, id),
-      languages: { en: projectPath(role, "en", id), ko: projectPath(role, "ko", id) },
+      ...(role !== "problemSolver" && {
+        languages: { en: projectPath(role, "en", id), ko: projectPath(role, "ko", id) },
+      }),
     },
     openGraph: { title, description, type: "article", locale: lang === "en" ? "en_US" : "ko_KR" },
   };

@@ -1,7 +1,7 @@
 import type { Role, Text } from "@/lib/i18n";
 
 /**
- * Project data shared by /frontend and /pm.
+ * Project data shared by /frontend, /pm and /problemSolver.
  * Each project has a view per role: the frontend view tells the build story
  * (problem → solution → result), the PM view tells the decision story
  * (problem → what I did → result). Rich text: **bold**.
@@ -79,7 +79,7 @@ export type Project = {
   feedbackNote?: Text;
   /** Overall result: wins, and any miss with a retrospective. Shared by both versions. */
   outcome?: Outcome;
-  views: Partial<Record<Role, ProjectView>>;
+  views: Partial<Record<"frontend" | "pm", ProjectView>>;
 };
 
 const ROLE: Text = { en: "My role", ko: "내 역할" };
@@ -307,7 +307,7 @@ export const projects: Project[] = [
         },
         {
           en: "Business plan evaluation: Excellence Award for the business plan presentation at the 2026 Kangwon National University AI·SW Startup Challenge Camp",
-          ko: "사업계획 평가: 2026 강원대학교 AI·SW 창업도전캠프 사업계획서 발표 우수상 수상",
+          ko: "사업계획 평가: 2026 강원대학교 AI·SW 창업 도전 캠프 사업계획서 발표 우수상 수상",
         },
         {
           en: "Execution around a technical constraint: given Instagram's data access limits, switched the MVP direction from analysis of tester-registered accounts to analysis of public posts",
@@ -361,7 +361,7 @@ export const projects: Project[] = [
             },
             result: {
               en: "85 people used the analysis in 2 days, the landing page drew 394 visitors over the next 4 weeks, and the business plan won an Excellence Award at the KNU AI·SW Startup Challenge Camp.",
-              ko: "분석 기능 2일간 85명 사용, 이후 4주간 방문자 394명, 강원대 AI·SW 창업 챌린지 캠프 사업계획서 우수상.",
+              ko: "분석 기능 2일간 85명 사용, 이후 4주간 방문자 394명, 강원대 AI·SW 창업 도전 캠프 사업계획서 우수상.",
             },
           },
         ],
@@ -372,7 +372,7 @@ export const projects: Project[] = [
         deck: {
           title: {
             en: "Business plan pitch · KNU AI·SW Startup Challenge Camp 2026",
-            ko: "사업계획서 발표 · 2026 강원대 AI·SW 창업도전캠프",
+            ko: "사업계획서 발표 · 2026 강원대 AI·SW 창업 도전 캠프",
           },
           pdf: "/projects/augu/augu-pitch-deck.pdf",
           slides: [
@@ -1520,6 +1520,7 @@ export const projects: Project[] = [
 export const projectOrder: Record<Role, string[]> = {
   frontend: ["vsgg", "baeugo", "tripick", "planu", "fatepet"],
   pm: ["augu", "baeugo", "tripick", "planu", "uni-pass", "ttokttok", "vsgg"],
+  problemSolver: ["augu", "baeugo", "vsgg", "tripick", "planu", "uni-pass", "ttokttok"],
 };
 
 /**
@@ -1529,6 +1530,7 @@ export const projectOrder: Record<Role, string[]> = {
 export const featured: Record<Role, string[]> = {
   frontend: ["vsgg", "baeugo", "tripick", "planu"],
   pm: ["augu", "baeugo", "tripick", "planu"],
+  problemSolver: ["augu", "baeugo", "vsgg", "tripick", "planu"],
 };
 
 /** Projects for the full list: newest start first, unknown dates last, ties keep the curated order. */
@@ -1551,13 +1553,18 @@ export function isPink(role: Role, project: Project): boolean {
     : project.tone === "pink";
 }
 
+/** The Problem Solver version shows the Tech PM view of each project. */
+function viewRole(role: Role): keyof Project["views"] {
+  return role === "problemSolver" ? "pm" : role;
+}
+
 export function findProject(
   role: Role,
   id: string,
 ): { project: Project; view: ProjectView } | null {
   if (!projectOrder[role].includes(id)) return null;
   const project = projects.find((p) => p.id === id);
-  const view = project?.views[role];
+  const view = project?.views[viewRole(role)];
   return project && view ? { project, view } : null;
 }
 
@@ -1566,7 +1573,7 @@ export function projectsFor(
 ): { project: Project; view: ProjectView }[] {
   return projectOrder[role].map((id) => {
     const project = projects.find((p) => p.id === id);
-    const view = project?.views[role];
+    const view = project?.views[viewRole(role)];
     if (!project || !view)
       throw new Error(`Project "${id}" has no ${role} view`);
     return { project, view };

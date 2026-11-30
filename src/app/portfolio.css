@@ -447,9 +447,9 @@ body { margin: 0; background: #fff; word-break: keep-all; -webkit-font-smoothing
   .pf-detail .pdp-head .wrap > .plinks { grid-column: 2; grid-row: 2 / span 3; flex-direction: column; flex-wrap: nowrap; align-self: start; align-items: stretch; min-width: 180px; }
 }
 .pf-detail .plinks a { text-align: center; }
-.pf-detail .plinks .site-link { font-size: 13px; font-weight: 600; color: var(--m-navy); text-decoration: none; border: 1.5px solid var(--m-line); border-radius: 999px; padding: 5px 12px; background: #fff; transition: border-color .15s, color .15s; }
-.pf-detail .plinks .site-link:hover { border-color: var(--m-navy); }
-.pf-detail .plinks .site-link:focus-visible { outline: 2px solid var(--m-pink); outline-offset: 2px; }
+.pf-detail .plinks .site-link { font-size: 13px; font-weight: 700; color: #fff; text-decoration: none; border: 1.5px solid var(--m-pink); border-radius: 999px; padding: 5px 12px; background: var(--m-pink); transition: background .15s, border-color .15s; }
+.pf-detail .plinks .site-link:hover { background: var(--m-navy); border-color: var(--m-navy); color: #fff; }
+.pf-detail .plinks .site-link:focus-visible { outline: 2px solid var(--m-navy); outline-offset: 2px; }
 .pf-detail .plinks a { background: #fff; }
 
 /* project list: one-line intro above the results, rows a little taller */

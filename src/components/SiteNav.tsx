@@ -36,21 +36,25 @@ export function SiteNav({
             </li>
           ))}
         </ul>
-        <div className="role" role="group" aria-label={tx(ui.versionLabel)}>
-          {ROLES.map((r) => (
-            <Link key={r} href={roleHref(r)} aria-current={r === role ? "page" : undefined}>
-              {tx(roles[r].roleLabel)}
-            </Link>
-          ))}
-        </div>
-        <div className="lang" role="group" aria-label={tx(ui.langLabel)}>
-          {LANGS.map((l) => (
-            // Plain <a>: each language has its own root layout, so switching is a full page load anyway.
-            <a key={l} href={langHref(l)} hrefLang={l} aria-current={l === lang ? "page" : undefined}>
-              {l.toUpperCase()}
-            </a>
-          ))}
-        </div>
+        {role !== "problemSolver" && (
+          <div className="role" role="group" aria-label={tx(ui.versionLabel)}>
+            {ROLES.filter((r) => r !== "problemSolver").map((r) => (
+              <Link key={r} href={roleHref(r)} aria-current={r === role ? "page" : undefined}>
+                {tx(roles[r].roleLabel)}
+              </Link>
+            ))}
+          </div>
+        )}
+        {role !== "problemSolver" && (
+          <div className="lang" role="group" aria-label={tx(ui.langLabel)}>
+            {LANGS.map((l) => (
+              // Plain <a>: each language has its own root layout, so switching is a full page load anyway.
+              <a key={l} href={langHref(l)} hrefLang={l} aria-current={l === lang ? "page" : undefined}>
+                {l.toUpperCase()}
+              </a>
+            ))}
+          </div>
+        )}
       </div>
     </nav>
   );
