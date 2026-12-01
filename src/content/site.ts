@@ -51,7 +51,6 @@ const sharedSkills: RoleCopy["skills"] = [
       "TypeScript",
       "JavaScript",
       "React",
-      "React Native",
       "Next.js",
       "TanStack Query",
       "Zustand",
