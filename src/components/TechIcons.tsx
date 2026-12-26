@@ -89,6 +89,7 @@ const LETTERED: Record<string, { label: string; bg: string; fg: string }> = {
   Zustand: { label: "Zu", bg: "#5b4636", fg: "#fff" },
   STOMP: { label: "ST", bg: "#6b4fd8", fg: "#fff" },
   SockJS: { label: "SJ", bg: "#111", fg: "#fff" },
+  RAG: { label: "RAG", bg: "#ff4f86", fg: "#fff" },
   Apify: { label: "Ap", bg: "#97d700", fg: "#111" },
   "REST APIs": { label: "API", bg: "#d9480f", fg: "#fff" },
 };

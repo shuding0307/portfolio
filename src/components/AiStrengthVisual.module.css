@@ -1,0 +1,19 @@
+/* Line drawings on the /ai strength cards. :not(#x) matches how the shared .pf .viz rules raise their weight. */
+.scene.scene:not(#x) {
+  display: block;
+  aspect-ratio: 320 / 120;
+  padding: 0;
+  background: var(--m-gray);
+}
+.scene svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: #8d95b2;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.scene .accent { stroke: var(--m-pink); }
+.scene .paper { fill: #fff; }

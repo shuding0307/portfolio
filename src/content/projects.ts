@@ -98,8 +98,10 @@ export const projects: Project[] = [
     name: "COLLAPIA",
     tone: "navy",
     live: "https://www.collapia.com",
+    logo: { src: "/logos/collapia.svg", alt: "COLLAPIA", width: 512, height: 512 },
     metrics: [
       { value: "56", label: { en: "Pre-registration", ko: "사전 신청" }, sub: { en: "creators signed up", ko: "크리에이터 신청자 수" } },
+      { value: "42", label: { en: "Joined", ko: "현재 가입" }, sub: { en: "creators who have joined", ko: "가입한 크리에이터 수" } },
       { value: "2", label: { en: "Before launch", ko: "정식 오픈 전" }, sub: { en: "overseas companies posted jobs", ko: "공고를 등록한 해외 기업 수" } },
     ],
     background: {
@@ -143,7 +145,7 @@ export const projects: Project[] = [
           ko: "브랜드와 UGC 크리에이터가 공고 등록, 지원, 검토·선정, 채팅을 한곳에서 처리하는 플랫폼입니다.\n크리에이터로 일하며 겪은 실제 업무 흐름을 단계별로 나눠 서비스로 만들었습니다.",
         },
         highlights: [
-          { en: "**56** pre-registrations", ko: "사전 신청 **56명**" },
+          { en: "**56** pre-registered, **42** joined", ko: "사전 신청 **56명**, 가입 **42명**" },
           { en: "**2** overseas companies posted jobs", ko: "해외 기업 **2곳** 공고 등록" },
           { en: "Simultaneous edits handled", ko: "동시 수정 처리" },
         ],
@@ -178,7 +180,7 @@ export const projects: Project[] = [
             },
             solution: {
               en: "I compared the output with the planning and policy documents and used the screens myself. Attaching a PDF to a real job post, I found it did not appear on the detail page: the form showed only the file name, and upload and saving were missing. I connected everything from upload to saving and viewing.",
-              ko: "결과를 기획서·정책 문서와 대조하고 화면을 직접 써 보며 확인했습니다. 실제로 공고에 PDF를 첨부해 보다가 상세 화면에 나타나지 않는 문제를 발견했습니다. 화면에 파일 이름만 표시되고 업로드와 저장은 빠져 있던 것이 원인이어서, 업로드부터 저장, 열람까지 연결했습니다.",
+              ko: "결과를 기획서·정책 문서와 대조하고 화면을 직접 써 보며 확인했습니다. 실제로 공고에 PDF를 첨부해 보다가 상세 화면에 나타나지 않는 문제를 발견했습니다. 화면에 파일 이름만 표시되고 업로드와 저장이 빠져 있어서 생긴 문제였고, 업로드부터 저장, 열람까지 연결했습니다.",
             },
             result: {
               en: "CI now checks types, the build, missing Korean or English text and database permissions on every PR.",
@@ -363,7 +365,7 @@ export const projects: Project[] = [
         },
         summary: {
           en: "A community service where League of Legends (LoL) play situations are judged for fault by vote.\nI worked on a live service for over 2 years, taking part in feature development and improvement. Without waiting for user requests, I measured the drop in mobile page performance myself and fixed it, and I collaborated on errors in other parts by analysing their causes with the network tab and console and passing on the direction for the fix.",
-          ko: "리그 오브 레전드(LoL) 플레이 상황에 대한 과실 판결을 투표로 진행하는 커뮤니티 서비스입니다.\n2년 이상 라이브 서비스를 운영하며 기능 개발과 개선에 참여했습니다. 사용자 요청에 의존하지 않고 모바일 페이지 성능 저하를 직접 측정해 개선했으며, 다른 파트의 오류도 네트워크 탭과 콘솔을 통해 원인을 분석하고 수정 방향을 전달하며 협업했습니다.",
+          ko: "리그 오브 레전드(LoL) 플레이 상황에 대한 과실 판결을 투표로 내리는 커뮤니티 서비스입니다.\n2년 이상 라이브 서비스를 운영하며 기능 개발과 개선에 참여했습니다. 사용자 요청에 의존하지 않고 모바일 페이지 성능 저하를 직접 측정해 개선했으며, 다른 파트의 오류도 네트워크 탭과 콘솔을 통해 원인을 분석하고 수정 방향을 전달하며 협업했습니다.",
         },
         highlights: [
           "Lighthouse **82 → 97**",
@@ -463,8 +465,8 @@ export const projects: Project[] = [
     },
     background: {
       business: {
-        en: "The creator economy was about $250B in 2023 and is projected to reach $480B by 2027 (Goldman Sachs). Yet Instagram Insights gives numbers without interpretation, management SaaS is priced for agencies, general AI chatbots aren't grounded in your own data, and consulting is expensive and stops after you post.",
-        ko: "크리에이터 경제는 2023년 약 2,500억 달러에서 2027년 4,800억 달러로 커질 전망입니다(Goldman Sachs). 그런데 인스타그램 인사이트는 해석 없이 지표만 보여주고, SNS 관리 SaaS는 에이전시용 가격이고, 범용 AI 챗봇은 내 계정 데이터에 근거하지 않고, 컨설팅은 비싸고 게시 후까지 따라와 주지 않습니다.",
+        en: "More and more people are starting out as creators, but many struggle to grow their accounts. The available tools fall short: Instagram Insights gives numbers without interpretation, management SaaS is priced for agencies, general AI chatbots aren't grounded in your own data, and consulting is expensive and stops after you post.",
+        ko: "크리에이터에 도전하는 사람은 많아졌지만 막상 시작하면 계정을 키우는 데 어려움을 겪습니다. 도움을 받을 도구도 마땅치 않습니다. 인스타그램 인사이트는 해석 없이 지표만 보여주고 SNS 관리 SaaS는 에이전시용 가격입니다. 범용 AI 챗봇은 내 계정 데이터에 근거하지 않습니다. 컨설팅은 비싼 데다 게시 후까지 따라와 주지 않습니다.",
       },
       pain: {
         en: "Beginner creators struggle to define their strengths and differences and turn them into a content strategy. By watching the high view counts of growth-tip content on other accounts, and the demand for related content, I found the problem of beginner creators setting a branding direction and building a content strategy.",
@@ -488,12 +490,12 @@ export const projects: Project[] = [
       ],
       lesson: {
         en: "In my earlier project I came up with and built features first without defining how the service differed. To make up for that, on Augu I explored the user problem first, compared four existing tools to set the direction for differentiation, and then carried it from forming a hypothesis through to launching the MVP.\n\nAfter the real launch, I found a gap between the value I had expected and the value users felt. I learned that, as much as shipping the product, it matters to validate the hypothesis through real user reactions and adjust the product direction by the result.\n\nI take the startup camp award not as proof that the market is validated, but as recognition that the business plan and product direction were convincing.",
-        ko: "이전 프로젝트에서는 기능을 먼저 구상하고 구현하는 과정에서 서비스의 차별점을 충분히 정의하지 못했습니다. 이를 보완하기 위해 Augu에서는 사용자 문제 탐색을 먼저 진행하고, 기존 도구 4종을 비교해 서비스의 차별화 방향을 설정한 뒤 가설 수립부터 MVP 출시까지 실행했습니다.\n\n실제 출시 이후에는 예상했던 가치와 사용자가 느끼는 가치 사이에 차이가 있음을 확인했습니다. 제품을 출시하는 것만큼 실제 사용자 반응을 통해 가설을 검증하고, 그 결과에 따라 제품 방향을 조정하는 과정이 중요하다는 점을 배웠습니다.\n\n창업캠프 우수상 역시 시장성이 검증되었다는 의미보다는 사업계획과 제품 방향의 설득력을 인정받은 결과로 받아들이고 있습니다.",
+        ko: "이전 프로젝트에서는 기능을 먼저 구상하고 구현하는 과정에서 서비스의 차별점을 충분히 정의하지 못했습니다. 이를 보완하기 위해 Augu에서는 사용자 문제 탐색을 먼저 하고, 기존 도구 4종을 비교해 서비스의 차별화 방향을 설정한 뒤 가설 수립부터 MVP 출시까지 실행했습니다.\n\n실제 출시 이후에는 예상했던 가치와 사용자가 느끼는 가치 사이에 차이가 있음을 확인했습니다. 제품을 출시하는 것만큼 실제 사용자 반응을 통해 가설을 검증하고, 그 결과에 따라 제품 방향을 조정하는 과정이 중요하다는 점을 배웠습니다.\n\n창업캠프 우수상 역시 시장성이 검증되었다는 의미보다는 사업계획과 제품 방향의 설득력을 인정받은 결과로 받아들이고 있습니다.",
       },
       miss: {
         what: {
           en: "I lowered the barrier by analysing public posts without connecting an Instagram account, but the data I could obtain was limited, which put a ceiling on how personalised the analysis could be to each user's experience and character.\n\nBased on user feedback I redesigned the product around personalised brand guides, but I could not validate the changed version with enough users. I have put further development on hold.",
-          ko: "Instagram 계정 연결 없이 공개 게시물만으로 분석할 수 있도록 진입 장벽을 낮췄지만, 확보할 수 있는 데이터가 제한되면서 사용자별 경험과 성향을 반영한 개인화 수준을 높이는 데 한계가 있었습니다.\n\n사용자 피드백을 바탕으로 개인화된 브랜드 가이드 중심으로 제품을 재설계했지만, 변경된 버전에서는 충분한 사용자 검증을 진행하지 못했습니다. 현재는 추가 개발을 보류한 상태입니다.",
+          ko: "Instagram 계정 연결 없이 공개 게시물만으로 분석할 수 있도록 진입 장벽을 낮췄지만, 확보할 수 있는 데이터가 제한되면서 사용자별 경험과 성향을 반영한 개인화 수준을 높이는 데 한계가 있었습니다.\n\n사용자 피드백을 바탕으로 개인화된 브랜드 가이드 중심으로 제품을 재설계했지만, 변경된 버전에서는 충분한 사용자 검증을 하지 못했습니다. 현재는 추가 개발을 보류한 상태입니다.",
         },
         next: {
           en: "If I did it again, I would design the service from the start in a light trial stage and a deep analysis stage.\n1. Light trial stage: provide analysis based on public posts so users experience the service's value without connecting an account, and check early interest and the chance of conversion through whether they view the result and ask for more analysis.\n2. Deep analysis stage: prompt users to add more information when they feel the need, and provide a brand guide and concrete content execution strategy that reflect their experience, character and goals.\n\nI would measure the conversion rate between stages, the rate of additional information entered and satisfaction with the analysis result, to validate the balance between the entry barrier and the level of personalization.",
@@ -673,7 +675,7 @@ export const projects: Project[] = [
             },
             result: {
               en: "I redesigned the product structure and direction around brand guides, but the redesigned version has not yet been validated with enough users and is currently on hold.",
-              ko: "브랜드 가이드 중심으로 제품 구조와 방향을 재설계했으나, 재설계 버전은 아직 충분한 사용자 검증을 진행하지 못해 현재 보류 중입니다.",
+              ko: "브랜드 가이드 중심으로 제품 구조와 방향을 재설계했으나, 재설계 버전은 아직 충분한 사용자 검증을 하지 못해 현재 보류 중입니다.",
             },
           },
         ],
@@ -738,7 +740,7 @@ export const projects: Project[] = [
       ],
       lesson: {
         en: "In the planning process I experienced that it is hard not just to define features but to settle clear policies and exception-handling standards for each user situation. The standards for how features behave, the data structure and the frontend and backend implementation are all linked, so when the early policy definition was thin, repeated discussion and rework followed in development. From this I learned how important it is to make policies and requirements concrete before building features and to write them down so the team can build to the same standard.",
-        ko: "서비스 기획 과정에서 기능을 정의하는 것뿐 아니라, 사용자 상황별 정책과 예외 처리 기준을 명확히 정하는 것이 어렵다는 점을 경험했습니다. 기능 간 동작 기준과 데이터 구조, 프론트엔드·백엔드 구현 방식이 서로 연결되어 있어 초기 정책 정의가 미흡하면 개발 과정에서 반복적인 논의와 수정이 발생했습니다. 이를 통해 기능 구현에 앞서 정책과 요구사항을 구체화하고, 팀이 동일한 기준으로 개발할 수 있도록 정리하는 과정의 중요성을 배웠습니다.",
+        ko: "서비스 기획 과정에서 기능을 정의하는 것뿐 아니라, 사용자 상황별 정책과 예외 처리 기준을 명확히 정하는 것이 어렵다는 점을 경험했습니다. 기능 간 동작 기준과 데이터 구조, 프론트엔드·백엔드 구현 방식이 서로 연결되어 있어 초기 정책 정의가 미흡하면 개발 과정에서 반복적인 논의와 수정이 발생했습니다. 이 경험으로 기능 구현에 앞서 정책과 요구사항을 구체화하고, 팀이 동일한 기준으로 개발할 수 있도록 정리하는 과정의 중요성을 배웠습니다.",
       },
     },
     views: {
@@ -779,7 +781,7 @@ export const projects: Project[] = [
             label: { en: "Collaboration & QA", ko: "협업 · QA" },
             body: {
               en: "• Set issue branches, a PR template and code rules together with the frontend teammates, and merged after PR review\n• Ran 3 QA rounds over 13 scenarios, split issues by owner and checked whether they were resolved",
-              ko: "• 이슈별 브랜치, PR 템플릿, 코드 규칙을 프론트엔드 팀원들과 함께 정하고 PR 리뷰 후 병합\n• 13개 시나리오로 3차례 QA를 진행하며 이슈를 담당자별로 나누고 해결 여부 점검",
+              ko: "• 이슈별 브랜치, PR 템플릿, 코드 규칙을 프론트엔드 팀원들과 함께 정하고 PR 리뷰 후 병합\n• 13개 시나리오로 3차례 QA를 하며 이슈를 담당자별로 나누고 해결 여부 점검",
             },
           },
         ],
@@ -1049,7 +1051,7 @@ export const projects: Project[] = [
     background: {
       business: {
         en: "A Douzone Bizon internship project: I planned and built BAEUGO, a short-form learning platform for aspiring and working professionals. Based on the required features the mentor set, planning through development had to be done within 6 weeks.",
-        ko: "더존비즈온 인턴십 프로젝트로, 예비 직장인 및 직장인을 대상으로 한 숏폼 학습 플랫폼 BAEUGO(배우고)를 기획·개발했습니다. 멘토가 제시한 필수 기능 요구사항을 바탕으로 6주 내 기획부터 개발까지 진행해야 했습니다.",
+        ko: "더존비즈온 인턴십 프로젝트로, 예비 직장인 및 직장인을 대상으로 한 숏폼 학습 플랫폼 BAEUGO(배우고)를 기획·개발했습니다. 멘토가 제시한 필수 기능 요구사항을 바탕으로 6주 내 기획부터 개발까지 해야 했습니다.",
       },
       pain: {
         en: "Short videos lower the barrier to learning, but watching alone has limits for absorbing and remembering knowledge. To make up for that, I designed as the core feature a flow where learners repeat what they learned through quizzes after watching, saved wrong answers and re-quizzing.",
@@ -1078,7 +1080,7 @@ export const projects: Project[] = [
       miss: {
         what: {
           en: "In the early stage I concentrated on the backend architecture and database design, and did not design the frontend's structure and way of working enough. When I then built the frontend in limited time, it was hard to think systematically about component structure and code reuse, and in the end I was left unsatisfied with the consistency and maintainability of the code.",
-          ko: "프로젝트 초기에 백엔드 아키텍처와 데이터베이스 설계에 집중한 나머지, 프론트엔드의 구조와 개발 방식은 충분히 설계하지 못했습니다. 이후 제한된 시간 안에 프론트엔드 개발을 진행하면서 컴포넌트 구조와 코드 재사용성 등을 체계적으로 고려하기 어려웠고, 결과적으로 코드의 일관성과 유지보수성 측면에서 아쉬움이 남았습니다.",
+          ko: "프로젝트 초기에 백엔드 아키텍처와 데이터베이스 설계에 집중한 나머지, 프론트엔드의 구조와 개발 방식은 충분히 설계하지 못했습니다. 이후 제한된 시간 안에 프론트엔드 개발을 하면서 컴포넌트 구조와 코드 재사용성 등을 체계적으로 고려하기 어려웠고, 결과적으로 코드의 일관성과 유지보수성 측면에서 아쉬움이 남았습니다.",
         },
         next: {
           en: "If I ran this project again, I would design not only the backend but also the frontend's architecture, state management approach and component structure together at the start, and reflect that in the development schedule.",
@@ -1321,17 +1323,34 @@ export const projects: Project[] = [
           ko: "2026.03 – 2026.06 · 4인 팀 · 기획·백엔드",
         },
         summary: {
-          en: "A service that reads a transcript PDF and shows which credits are still missing for graduation.\nI built the Python PDF parser, credit calculation and RAG over school regulations, and designed the database schema.",
-          ko: "성적표 PDF를 올리면 졸업까지 부족한 학점을 알려 주는 서비스입니다.\nPython으로 PDF 파서, 이수 학점 계산, 학칙 기반 RAG를 구현하고 DB 스키마를 설계했습니다.",
+          en: "A service that reads a transcript PDF and shows which credits are still missing for graduation.\nI built the Python PDF parser and credit calculation, developed the search and answer generation of the RAG over school regulations, and designed the database schema.",
+          ko: "성적표 PDF를 올리면 졸업까지 부족한 학점을 알려 주는 서비스입니다.\nPython으로 PDF 파서와 이수 학점 계산, 학칙 기반 RAG의 검색과 답변 생성을 개발하고 DB 스키마를 설계했습니다.",
         },
         highlights: [
+          { en: "**RAG** over school regulations", ko: "학칙 기반 **RAG** 개발" },
           { en: "Transcript PDF parser", ko: "성적표 PDF 파서" },
-          { en: "Credit calculation", ko: "이수 학점 계산" },
-          { en: "RAG over school regulations", ko: "학칙 기반 RAG" },
           "**A+**",
         ],
-        stack: "Python · FastAPI · PostgreSQL · pytest",
+        stack: "Python · FastAPI · PostgreSQL · GPT & Gemini APIs · pytest",
         cases: [
+          {
+            title: {
+              en: "RAG that grounds recommendations in school regulations",
+              ko: "학칙을 근거로 추천하는 RAG 개발",
+            },
+            problem: {
+              en: "Given only timetable candidates, the LLM could not explain its recommendations with actual regulations, such as credit limits or rules for retaking courses.",
+              ko: "LLM에 시간표 후보만 주면 추천 사유를 설명할 때 수강 학점 제한이나 재수강 같은 실제 학칙을 근거로 들기 어려웠습니다.",
+            },
+            solution: {
+              en: "• My part: in the team of 4, I took on search, answer generation and prompts, and developed them with AI coding tools.\n• Search: PostgreSQL full-text search finds regulations related to the areas where the student is short of credits.\n• Filter: only common rules and rules for the student's department are used, and department names are normalised so different spellings still match.\n• Generate: the regulations found go into the LLM prompt as evidence for the recommendation.",
+              ko: "• 맡은 부분: 4인 팀에서 검색과 답변 생성, 프롬프트를 맡아 AI 코딩 도구로 개발했습니다.\n• 검색: PostgreSQL 전문 검색으로 학생에게 부족한 이수 영역의 관련 학칙을 찾습니다.\n• 필터: 공통 규정과 해당 학과 규정만 사용합니다. 학과명은 정규화해 표기가 달라도 찾을 수 있게 했습니다.\n• 생성: 찾은 학칙을 LLM 프롬프트에 넣어 추천 사유의 근거로 씁니다.",
+            },
+            result: {
+              en: "Recommendations now come with regulations as evidence, while whether requirements are met is calculated by code, not AI.",
+              ko: "추천 사유에 학칙 근거를 담았습니다. 정확성이 중요한 졸업요건 판정은 AI 대신 코드가 계산하도록 나눴습니다.",
+            },
+          },
           {
             title: {
               en: "Calculating missing credits from a transcript PDF",
@@ -1342,8 +1361,8 @@ export const projects: Project[] = [
               ko: "부전공·복수전공 학생은 졸업요건이 복잡해 남은 학점을 직접 계산하기 어렵습니다.",
             },
             solution: {
-              en: "• Built a parser that extracts student information and completed courses from the transcript PDF.\n• Collected course information from the department's curriculum page to tell required and elective major courses apart, and calculated completed credits by area.\n• Designed the PostgreSQL schema.\n• Implemented RAG over school regulations: PostgreSQL full-text search finds the relevant rules, which go into the LLM prompt as evidence.",
-              ko: "• 성적표 PDF에서 학생 정보와 이수 과목을 추출하는 파서를 개발했습니다.\n• 학과 교육과정 페이지에서 과목 정보를 수집해 전공필수·전공선택을 구분하고, 영역별 이수 학점을 계산했습니다.\n• PostgreSQL 스키마를 설계했습니다.\n• 학칙 기반 RAG를 구현했습니다. PostgreSQL 전문 검색으로 관련 학칙을 찾아 LLM 프롬프트에 근거로 넣습니다.",
+              en: "• Built a parser that extracts student information and completed courses from the transcript PDF.\n• Collected course information from the department's curriculum page to tell required and elective major courses apart, and calculated completed credits by area.\n• Designed the PostgreSQL schema.",
+              ko: "• 성적표 PDF에서 학생 정보와 이수 과목을 추출하는 파서를 개발했습니다.\n• 학과 교육과정 페이지에서 과목 정보를 수집해 전공필수·전공선택을 구분하고, 영역별 이수 학점을 계산했습니다.\n• PostgreSQL 스키마를 설계했습니다.",
             },
             result: {
               en: "I verified the parsing and credit calculation with pytest.",
@@ -1396,8 +1415,8 @@ export const projects: Project[] = [
               ko: "부전공·복수전공 학생은 복잡한 졸업요건을 직접 확인하고 관리하기 어려웠습니다. 프로젝트 초기 팀원들의 참여가 저조했고, 팀장이 정해지지 않아 진행이 원활하지 않았습니다.",
             },
             solution: {
-              en: "• Technical design: Collected school policies and related documents by crawling and designed a RAG chatbot to answer graduation-requirement questions. Judgments where accuracy matters, such as whether requirements are met, ran on separate calculation logic instead of AI.\n• Project leading: I volunteered to divide the roles and led the Discord meetings. I managed progress by recording decisions and work in Notion, and finished the project by taking on everything from development to making the presentation materials and presenting.",
-              ko: "• 기술 설계: 학교 정책 및 관련 문서를 크롤링으로 수집하고, RAG 챗봇을 통해 졸업요건 관련 질문에 답하도록 설계했습니다. 졸업요건 충족 여부처럼 정확성이 중요한 판정은 AI 대신 별도의 계산 로직으로 처리했습니다.\n• 프로젝트 리딩: 자발적으로 역할 분담을 진행하고 Discord 회의를 주도했습니다. Notion에 결정 사항과 작업 내용을 정리해 진행 상황을 관리했으며, 개발부터 발표 자료 제작 및 발표까지 맡아 프로젝트를 마무리했습니다.",
+              en: "• Technical design: Took on the search, answer generation and prompts of the RAG over school regulations, and developed them with AI coding tools. Judgments where accuracy matters, such as whether requirements are met, ran on separate calculation logic instead of AI.\n• Project leading: I volunteered to divide the roles and led the Discord meetings. I managed progress by recording decisions and work in Notion, and finished the project by taking on everything from development to making the presentation materials and presenting.",
+              ko: "• 기술 설계: 학칙 기반 RAG의 검색과 답변 생성, 프롬프트를 맡아 AI 코딩 도구로 개발했습니다. 졸업요건 충족 여부처럼 정확성이 중요한 판정은 AI 대신 별도의 계산 로직으로 처리했습니다.\n• 프로젝트 리딩: 자발적으로 역할을 나누고 Discord 회의를 주도했습니다. Notion에 결정 사항과 작업 내용을 정리해 진행 상황을 관리했으며, 개발부터 발표 자료 제작 및 발표까지 맡아 프로젝트를 마무리했습니다.",
             },
             result: {
               en: "Final project evaluation: A+.",
@@ -1406,12 +1425,12 @@ export const projects: Project[] = [
           },
           {
             title: {
-              en: "Choosing a backend technology for the RAG chatbot",
-              ko: "RAG 챗봇 구현을 위한 백엔드 기술 선택",
+              en: "Choosing a backend technology for RAG",
+              ko: "RAG 구현을 위한 백엔드 기술 선택",
             },
             problem: {
-              en: "I only had Node.js experience, but to build the RAG chatbot and document processing I had to choose a backend technology that fit AI integration.",
-              ko: "Node.js 개발 경험만 있었지만, RAG 챗봇과 문서 처리 기능을 구현하기 위해 AI 연동에 적합한 백엔드 기술을 선택해야 했습니다.",
+              en: "I only had Node.js experience, but to build RAG and document processing I had to choose a backend technology that fit AI integration.",
+              ko: "Node.js 개발 경험만 있었지만, RAG와 문서 처리 기능을 구현하기 위해 AI 연동에 적합한 백엔드 기술을 선택해야 했습니다.",
             },
             solution: {
               en: "I judged that Python's AI and document-processing ecosystem suited the RAG work. A teammate also had FastAPI experience, so, weighing collaboration and implementation efficiency, I chose FastAPI and built the backend while learning it myself.",
@@ -1484,7 +1503,7 @@ export const projects: Project[] = [
           },
           next: {
             en: "I learned that adding features or changing direction alone doesn't make a good product. Since then I spend more time defining the user problem, comparing existing services to find what they leave unsolved, and setting the product's core value. On Augu I ran that whole process myself, from finding the problem and analysing competing tools to setting a hypothesis, launching an MVP and acting on feedback, and the business plan won an Excellence Award at the startup camp.",
-            ko: "이 경험을 통해 단순히 기능을 추가하거나 서비스 방향을 바꾸는 것만으로는 좋은 제품이 만들어지지 않는다는 점을 배웠습니다. 이후 사용자 문제를 구체적으로 정의하고, 기존 서비스와 비교해 해결되지 않은 문제를 찾은 뒤 제품의 핵심 가치를 설정하는 과정에 더 많은 시간을 투자했습니다. 이러한 고민과 학습을 바탕으로 이후 진행한 Augu에서는 사용자 문제 발견부터 경쟁 도구 분석, 가설 설정, MVP 출시와 피드백 반영까지 직접 진행했고, 창업캠프 사업계획서 발표에서 우수상을 받았습니다.",
+            ko: "이 경험을 통해 단순히 기능을 추가하거나 서비스 방향을 바꾸는 것만으로는 좋은 제품이 만들어지지 않는다는 점을 배웠습니다. 이후 사용자 문제를 구체적으로 정의하고, 기존 서비스와 비교해 해결되지 않은 문제를 찾은 뒤 제품의 핵심 가치를 설정하는 과정에 더 많은 시간을 투자했습니다. 이러한 고민과 학습을 바탕으로 이후 진행한 Augu에서는 사용자 문제 발견부터 경쟁 도구 분석, 가설 설정, MVP 출시와 피드백 반영까지 직접 했고, 창업캠프 사업계획서 발표에서 우수상을 받았습니다.",
           },
         },
       ],
@@ -1577,11 +1596,11 @@ export const projects: Project[] = [
             },
             solution: {
               en: "I reviewed the API's authentication policy and the network characteristics of the Vercel serverless environment, and checked whether the integration could work in the deployed environment. But I could not resolve the authentication constraint, so it was hard to use as an environment for real app testing.",
-              ko: "API 인증 정책과 Vercel 서버리스 환경의 네트워크 특성을 검토하고, 배포 환경에서의 연동 가능성을 확인했습니다. 그러나 인증 제약을 해결하지 못해 실제 앱 테스트 환경으로 활용하기 어려웠습니다.",
+              ko: "API 인증 정책과 Vercel 서버리스 환경의 네트워크 특성을 검토하고, 배포 환경에서 연동할 수 있는지 확인했습니다. 그러나 인증 제약을 해결하지 못해 실제 앱 테스트 환경으로 활용하기 어려웠습니다.",
             },
             result: {
               en: "In the end we kept building features by developing and testing mainly against a local backend. I experienced why the compatibility between the deployment environment and an external API's authentication policy has to be checked at the very start of development.",
-              ko: "최종적으로 로컬 백엔드를 중심으로 개발 및 테스트를 진행해 기능 구현을 이어갔습니다. 배포 환경과 외부 API 인증 정책의 호환성을 개발 초기 단계에서 검증해야 한다는 점을 경험했습니다.",
+              ko: "최종적으로 로컬 백엔드를 중심으로 개발과 테스트를 하며 기능 구현을 이어갔습니다. 배포 환경과 외부 API 인증 정책의 호환성을 개발 초기 단계에서 검증해야 한다는 점을 경험했습니다.",
             },
           },
           {
@@ -1591,7 +1610,7 @@ export const projects: Project[] = [
             },
             problem: {
               en: "Kakao login (OAuth) runs in a browser, but the app is React Native and the tokens have to stay on the server, so the flow crosses three places.",
-              ko: "카카오 로그인(OAuth)은 브라우저에서 진행되는데 앱은 React Native이고 토큰은 서버에서 다뤄야 해서, 흐름이 세 곳을 오갑니다.",
+              ko: "카카오 로그인(OAuth)은 브라우저에서 이뤄지는데 앱은 React Native이고 토큰은 서버에서 다뤄야 해서, 흐름이 세 곳을 오갑니다.",
             },
             solution: {
               en: "The app asks the FastAPI backend for the Kakao login URL and opens it in a browser. After the user logs in, Kakao redirects the browser to the backend /callback with an authorization code. The backend exchanges the code for a Kakao token, fetches the user's profile and saves the user in Supabase, then issues the service's own access and refresh tokens and redirects to the app's deep link. The app catches that link with expo-linking, reads the tokens and stores them, and refreshes the access token when it expires.",
@@ -1719,11 +1738,11 @@ export const projects: Project[] = [
             },
             solution: {
               en: "I reviewed the API's authentication policy and the network characteristics of the Vercel serverless environment, and checked whether the integration could work in the deployed environment. But I could not resolve the authentication constraint, so it was hard to use as an environment for real app testing.",
-              ko: "API 인증 정책과 Vercel 서버리스 환경의 네트워크 특성을 검토하고, 배포 환경에서의 연동 가능성을 확인했습니다. 그러나 인증 제약을 해결하지 못해 실제 앱 테스트 환경으로 활용하기 어려웠습니다.",
+              ko: "API 인증 정책과 Vercel 서버리스 환경의 네트워크 특성을 검토하고, 배포 환경에서 연동할 수 있는지 확인했습니다. 그러나 인증 제약을 해결하지 못해 실제 앱 테스트 환경으로 활용하기 어려웠습니다.",
             },
             result: {
               en: "In the end we kept building features by developing and testing mainly against a local backend. I experienced why the compatibility between the deployment environment and an external API's authentication policy has to be checked at the very start of development.",
-              ko: "최종적으로 로컬 백엔드를 중심으로 개발 및 테스트를 진행해 기능 구현을 이어갔습니다. 배포 환경과 외부 API 인증 정책의 호환성을 개발 초기 단계에서 검증해야 한다는 점을 경험했습니다.",
+              ko: "최종적으로 로컬 백엔드를 중심으로 개발과 테스트를 하며 기능 구현을 이어갔습니다. 배포 환경과 외부 API 인증 정책의 호환성을 개발 초기 단계에서 검증해야 한다는 점을 경험했습니다.",
             },
           },
         ],
@@ -1855,7 +1874,7 @@ export const featured: Record<Role, string[]> = {
   frontend: ["vsgg", "baeugo", "tripick", "planu"],
   pm: ["augu", "baeugo", "tripick", "planu"],
   problemSolver: ["augu", "baeugo", "vsgg", "tripick", "planu"],
-  ai: [],
+  ai: ["collapia", "augu", "baeugo", "uni-pass"],
 };
 
 /** Projects for the full list: newest start first, unknown dates last, ties keep the curated order. */
