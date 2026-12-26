@@ -20,6 +20,9 @@ export type StrengthVisualKind =
   | "realtime"
   | "flow"
   | "augu"
+  | "workflow"
+  | "verify"
+  | "lock"
   | "scope"
   | "board";
 
@@ -231,6 +234,84 @@ export const roles: Record<Role, RoleCopy> = {
       en: "I get to the root of the problem, try many possibilities,\nand find the answer through ==execution and verification==.",
       ko: "문제의 본질을 파악하고, 다양한 가능성을 시도하며\n==실행과 검증==을 통해 답을 찾아갑니다.",
     },
+  },
+  ai: {
+    roleLabel: { en: "AI development", ko: "AI 개발" },
+    title: { en: "Suhyeon Lee · AI Development", ko: "이수현 · AI 개발" },
+    kicker: { en: "Portfolio · AI development", ko: "Portfolio · AI 개발" },
+    headline: {
+      en: "I break down problems from real work into steps\nand solve them with ==services I build myself==.",
+      ko: "현업에서 겪은 불편을 업무 단계로 나눠 보고,\n==직접 만든 서비스==로 해결합니다.",
+    },
+    strengths: [
+      {
+        visual: "workflow",
+        label: { en: "01 · Understanding the work", ko: "01 · 현업 이해" },
+        title: {
+          en: "I look at where the work gets stuck, then turn it into a service",
+          ko: "일이 어디서 막히는지 먼저 보고, 서비스로 만듭니다",
+        },
+        summary: {
+          en: "Turned the DM and spreadsheet work I did as a creator into COLLAPIA",
+          ko: "크리에이터로 일하며 겪은 DM·스프레드시트 업무를 COLLAPIA로 구현",
+        },
+        body: {
+          en: "Working with 4 companies as a UGC creator, I saw job hunting, applications, video review and payment scattered across DMs and spreadsheets. I split the real workflow into steps and first built COLLAPIA to handle posting, applying, reviewing and selecting, and chat in one place.\n\n56 creators pre-registered, and 2 overseas companies posted jobs before the official launch. I plan, build and run it alone, and improve it from user feedback.",
+          ko: "4개 회사와 UGC 크리에이터로 일하며 공고 찾기, 지원, 영상 검수, 정산이 DM과 스프레드시트에 흩어져 있는 것을 겪었습니다. 실제 업무 흐름을 단계별로 나눈 뒤, 먼저 공고 등록, 지원, 검토·선정, 채팅을 한곳에서 처리하는 COLLAPIA를 만들었습니다.\n\n크리에이터 56명이 사전 신청했고, 정식 오픈 전 해외 기업 2곳이 공고를 등록했습니다. 기획부터 개발, 운영까지 혼자 맡아 사용자 의견을 반영하며 개선하고 있습니다.",
+        },
+        projects: { en: "Featured: COLLAPIA", ko: "대표 프로젝트: COLLAPIA" },
+      },
+      {
+        visual: "verify",
+        label: { en: "02 · Checking AI output", ko: "02 · AI 결과 검증" },
+        title: {
+          en: "I check AI output against the source before using it",
+          ko: "AI가 만든 결과를 원본과 대조해 확인합니다",
+        },
+        summary: {
+          en: "Augu checks the AI's evidence against the source posts in code; numbers are calculated by code, not AI",
+          ko: "Augu에서 AI가 든 근거를 원본 게시물과 코드로 대조, 숫자는 AI 대신 코드가 계산",
+        },
+        body: {
+          en: "On Augu, code calculates numbers such as posting frequency, and the AI handles only qualitative judgment. Code checks that every post the AI cites exists in the input data, removes evidence that does not, and holds the judgment back when none is left.\n\nOn COLLAPIA, I compared the designs and code I made with Claude Code against the planning and policy documents and used the screens myself to find omissions. Types, builds, missing translations and database permissions are checked by CI on every PR.",
+          ko: "Augu에서는 게시 빈도 같은 숫자는 코드가 계산하고, AI는 정성 판단만 맡도록 역할을 나눴습니다. AI가 근거로 든 게시물이 입력 데이터에 있는지 코드로 확인해 없는 근거는 지우고, 근거가 하나도 남지 않으면 '판단 보류'로 바꿉니다.\n\nCOLLAPIA에서는 Claude Code와 만든 설계와 코드를 기획서·정책 문서와 대조하고, 화면을 직접 써 보며 누락을 찾았습니다. 타입, 빌드, 번역 누락, DB 권한은 PR마다 CI가 확인합니다.",
+        },
+        projects: { en: "Featured: Augu, COLLAPIA", ko: "대표 프로젝트: Augu, COLLAPIA" },
+      },
+      {
+        visual: "lock",
+        label: { en: "03 · From screen to data", ko: "03 · 화면부터 데이터까지" },
+        title: {
+          en: "I build the screen, the API and the data rules behind them",
+          ko: "화면과 API, 그 뒤의 데이터 규칙까지 구현합니다",
+        },
+        summary: {
+          en: "COLLAPIA handles simultaneous edits with transactions and row locks; BAEUGO screens connected to APIs",
+          ko: "COLLAPIA의 동시 수정을 트랜잭션과 행 잠금으로 처리, BAEUGO 화면 개발·API 연동",
+        },
+        body: {
+          en: "On COLLAPIA, several people can change the same application at once, and two publish requests can arrive at the same moment. I handled status changes and the job-post limit with database transactions and row locks so the rules hold.\n\nDuring the Douzone Bizon internship, I connected BAEUGO's login, learning, quiz and course-management screens to APIs. I also traced why protected videos failed with 401/403, proposed signed URLs to the backend developer, and finished the frontend integration.",
+          ko: "COLLAPIA에서는 여러 담당자가 같은 지원 건을 동시에 수정하거나, 공고 게시 요청이 같은 순간에 들어올 수 있습니다. 이때도 규칙이 깨지지 않도록 지원 상태 변경과 공고 개수 제한을 DB 트랜잭션과 행 잠금으로 처리했습니다.\n\n더존비즈온 인턴십에서는 BAEUGO의 로그인, 학습, 퀴즈, 강좌 관리 화면을 API와 연동했습니다. 보호 영상이 401/403으로 재생되지 않는 원인을 찾아 백엔드 담당자에게 Signed URL을 제안하고 프론트엔드 연동을 완료했습니다.",
+        },
+        projects: { en: "Featured: COLLAPIA, BAEUGO (Douzone Bizon)", ko: "대표 프로젝트: COLLAPIA, BAEUGO(더존비즈온)" },
+      },
+    ],
+    skillsSub: { en: "Tools I build with", ko: "주로 다루는 기술" },
+    skills: [
+      {
+        group: { en: "Frontend", ko: "프론트엔드" },
+        items: ["TypeScript", "React", "Next.js", "TanStack Query", "Zustand", "Tailwind CSS"],
+      },
+      {
+        group: { en: "Backend & data", ko: "백엔드 · 데이터" },
+        items: ["Python", "FastAPI", "PostgreSQL", "Supabase"],
+      },
+      { group: "AI", items: ["OpenAI API", "Gemini API", "Claude Code", "Codex"] },
+      {
+        group: { en: "Collaboration & tools", ko: "협업 · 도구" },
+        items: ["Git", "GitHub", "GitHub Actions", "Figma", "Notion"],
+      },
+    ],
   },
 };
 

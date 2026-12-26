@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { plain } from "@/components/Rich";
 import { findProject } from "@/content/projects";
 import { roles } from "@/content/site";
-import { pathFor, projectPath, t, type Lang, type Role } from "@/lib/i18n";
+import { isKoreanOnly, pathFor, projectPath, t, type Lang, type Role } from "@/lib/i18n";
 
 export function pageMetadata(role: Role, lang: Lang): Metadata {
   const copy = roles[role];
@@ -13,7 +13,7 @@ export function pageMetadata(role: Role, lang: Lang): Metadata {
     description,
     alternates: {
       canonical: pathFor(role, lang),
-      ...(role !== "problemSolver" && { languages: { en: pathFor(role, "en"), ko: pathFor(role, "ko") } }),
+      ...(!isKoreanOnly(role) && { languages: { en: pathFor(role, "en"), ko: pathFor(role, "ko") } }),
     },
     openGraph: { title, description, type: "website", locale: lang === "en" ? "en_US" : "ko_KR" },
   };
@@ -30,7 +30,7 @@ export function projectMetadata(role: Role, lang: Lang, id: string): Metadata {
     description,
     alternates: {
       canonical: projectPath(role, lang, id),
-      ...(role !== "problemSolver" && {
+      ...(!isKoreanOnly(role) && {
         languages: { en: projectPath(role, "en", id), ko: projectPath(role, "ko", id) },
       }),
     },

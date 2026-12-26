@@ -116,7 +116,7 @@ export function Portfolio({ role, lang }: { role: Role; lang: Lang }) {
                   name: tx(project.name),
                   tagline: project.tagline ? tx(project.tagline) : undefined,
                   icons:
-                    role === "frontend" && view.stack ? (
+                    (role === "frontend" || role === "ai") && view.stack ? (
                       <TechIcons items={splitStack(view.stack).slice(0, 5)} size="sm" />
                     ) : undefined,
                   navy: !isPink(role, project),

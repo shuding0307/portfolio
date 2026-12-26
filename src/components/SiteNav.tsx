@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { profile, roles, ui } from "@/content/site";
-import { LANGS, ROLES, t, type Lang, type Role } from "@/lib/i18n";
+import { isKoreanOnly, LANGS, ROLES, t, type Lang, type Role } from "@/lib/i18n";
 
 /**
  * Top bar shared by the home page and project pages.
@@ -36,16 +36,16 @@ export function SiteNav({
             </li>
           ))}
         </ul>
-        {role !== "problemSolver" && (
+        {!isKoreanOnly(role) && (
           <div className="role" role="group" aria-label={tx(ui.versionLabel)}>
-            {ROLES.filter((r) => r !== "problemSolver").map((r) => (
+            {ROLES.filter((r) => !isKoreanOnly(r)).map((r) => (
               <Link key={r} href={roleHref(r)} aria-current={r === role ? "page" : undefined}>
                 {tx(roles[r].roleLabel)}
               </Link>
             ))}
           </div>
         )}
-        {role !== "problemSolver" && (
+        {!isKoreanOnly(role) && (
           <div className="lang" role="group" aria-label={tx(ui.langLabel)}>
             {LANGS.map((l) => (
               // Plain <a>: each language has its own root layout, so switching is a full page load anyway.

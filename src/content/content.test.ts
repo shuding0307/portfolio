@@ -103,6 +103,19 @@ describe("project pages", () => {
     expect(pathFor("problemSolver", "ko")).toBe("/problemSolver");
   });
 
+  it("serves the AI version with its own views, falling back to the frontend view", () => {
+    expect(projectOrder.ai).toEqual(["collapia", "augu", "baeugo", "uni-pass", "vsgg", "planu"]);
+    expect(findProject("ai", "augu")?.view).toBe(projects.find((p) => p.id === "augu")?.views.ai);
+    expect(findProject("ai", "baeugo")?.view).toBe(findProject("frontend", "baeugo")?.view);
+    expect(pathFor("ai", "ko")).toBe("/ai");
+    expect(projectPath("ai", "ko", "collapia")).toBe("/ai/projects/collapia");
+  });
+
+  it("keeps COLLAPIA in the AI version only, without a repo link", () => {
+    for (const role of ROLES) expect(projectOrder[role].includes("collapia")).toBe(role === "ai");
+    expect(JSON.stringify(findProject("ai", "collapia"))).not.toMatch(/github\.com/);
+  });
+
   it("builds project paths under each version", () => {
     expect(projectPath("pm", "ko", "tripick")).toBe("/ko/pm/projects/tripick");
     expect(projectPath("frontend", "en", "vsgg")).toBe("/frontend/projects/vsgg");

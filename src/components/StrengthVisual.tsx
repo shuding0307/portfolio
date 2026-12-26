@@ -1,6 +1,9 @@
 import type { StrengthVisualKind } from "@/content/site";
 import type { Lang } from "@/lib/i18n";
 
+/** Kinds drawn as two lanes of nodes, sharing the "flow" styles. */
+const FLOW_KINDS = new Set<StrengthVisualKind>(["flow", "augu", "workflow", "verify", "lock"]);
+
 /**
  * Small mock UIs at the top of strength cards, drawn in HTML/CSS from real numbers.
  * Decorative: the card text says the same thing, so screen readers skip it.
@@ -8,7 +11,7 @@ import type { Lang } from "@/lib/i18n";
 export function StrengthVisual({ kind, lang }: { kind: StrengthVisualKind; lang: Lang }) {
   const ko = lang === "ko";
   return (
-    <div className={`viz viz-${kind === "augu" ? "flow" : kind}`} aria-hidden="true">
+    <div className={`viz viz-${FLOW_KINDS.has(kind) ? "flow" : kind}`} aria-hidden="true">
       {kind === "vitals" && (
         <>
           <div className="viz-card gauge">
@@ -98,6 +101,63 @@ export function StrengthVisual({ kind, lang }: { kind: StrengthVisualKind; lang:
               <small>{ko ? "재설계" : "Redesign"}</small>→
             </span>
             <span className="node pink">{ko ? "브랜드 가이드 · 점검" : "Brand guide · check"}</span>
+          </div>
+        </div>
+      )}
+
+      {kind === "workflow" && (
+        <div className="viz-card flow aligned">
+          <div className="lane">
+            <span className="node">{ko ? "DM · 스프레드시트" : "DMs · spreadsheets"}</span>
+            <span className="link">
+              <small>{ko ? "단계별로 나눔" : "Split into steps"}</small>→
+            </span>
+            <span className="node pink">COLLAPIA</span>
+          </div>
+          <div className="lane">
+            <span className="node">{ko ? "공고 · 지원" : "Post · apply"}</span>
+            <span className="link">
+              <small>{ko ? "한곳에서" : "One place"}</small>→
+            </span>
+            <span className="node">{ko ? "선정 · 채팅" : "Select · chat"}</span>
+          </div>
+        </div>
+      )}
+
+      {kind === "verify" && (
+        <div className="viz-card flow aligned">
+          <div className="lane">
+            <span className="node">{ko ? "AI가 든 근거" : "AI's evidence"}</span>
+            <span className="link">
+              <small>{ko ? "코드로 대조" : "Checked in code"}</small>→
+            </span>
+            <span className="node">{ko ? "원본 게시물" : "Source posts"}</span>
+          </div>
+          <div className="lane">
+            <span className="node">{ko ? "근거 없음" : "No evidence"}</span>
+            <span className="link">
+              <small>{ko ? "제거" : "Removed"}</small>→
+            </span>
+            <span className="node pink">{ko ? "판단 보류" : "Held back"}</span>
+          </div>
+        </div>
+      )}
+
+      {kind === "lock" && (
+        <div className="viz-card flow aligned">
+          <div className="lane">
+            <span className="node">{ko ? "요청 A" : "Request A"}</span>
+            <span className="link">
+              <small>{ko ? "행 잠금" : "Row lock"}</small>→
+            </span>
+            <span className="node">{ko ? "3번째 공고 ✓" : "3rd post ✓"}</span>
+          </div>
+          <div className="lane">
+            <span className="node">{ko ? "요청 B" : "Request B"}</span>
+            <span className="link">
+              <small>{ko ? "대기 후 확인" : "Waits, checks"}</small>→
+            </span>
+            <span className="node pink">{ko ? "4번째 거절" : "4th refused"}</span>
           </div>
         </div>
       )}

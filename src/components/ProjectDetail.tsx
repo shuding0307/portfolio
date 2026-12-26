@@ -51,6 +51,7 @@ export function ProjectDetail({
   const { project, view } = found;
   const tx = (text: Text) => t(text, lang);
   const home = pathFor(role, lang);
+  const background = view.background ?? project.background;
 
   const order = projectOrder[role];
   const index = order.indexOf(id);
@@ -160,7 +161,7 @@ export function ProjectDetail({
 
           <section className="band-gray pdp-body">
             <div className="wrap">
-              {project.background && (
+              {background && (
                 <section className="pdp-block" aria-labelledby="bg">
                   <h2 className="pdp-h" id="bg">
                     {tx(ui.background)}
@@ -169,11 +170,11 @@ export function ProjectDetail({
                     <dl className="pd-rows">
                       <div className="ps">
                         <dt>{tx(ui.business)}</dt>
-                        <dd><Lines text={tx(project.background.business)} /></dd>
+                        <dd><Lines text={tx(background.business)} /></dd>
                       </div>
                       <div className="ps">
                         <dt>{tx(ui.pain)}</dt>
-                        <dd><Lines text={tx(project.background.pain)} /></dd>
+                        <dd><Lines text={tx(background.pain)} /></dd>
                       </div>
                     </dl>
                   </div>
@@ -210,7 +211,7 @@ export function ProjectDetail({
                           <dd>{tx(c.problem)}</dd>
                         </div>
                         <div className="ps">
-                          <dt>{tx(role === "frontend" ? ui.solution : ui.did)}</dt>
+                          <dt>{tx(role === "frontend" || role === "ai" ? ui.solution : ui.did)}</dt>
                           <dd>{tx(c.solution)}</dd>
                         </div>
                         {c.result && (

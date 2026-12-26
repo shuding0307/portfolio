@@ -1,10 +1,11 @@
 import type { Role, Text } from "@/lib/i18n";
 
 /**
- * Project data shared by /frontend, /pm and /problemSolver.
+ * Project data shared by /frontend, /pm, /problemSolver and /ai.
  * Each project has a view per role: the frontend view tells the build story
  * (problem → solution → result), the PM view tells the decision story
- * (problem → what I did → result). Rich text: **bold**.
+ * (problem → what I did → result). An `ai` view is optional: without one, /ai shows
+ * the frontend view. Rich text: **bold**.
  * Unknown facts are marked `tbd` and shown as "To be added". Never invent numbers.
  */
 
@@ -35,6 +36,8 @@ export type ProjectView = {
   summary: Text;
   highlights: Text[];
   stack?: string;
+  /** Replaces the project's shared background in this view. */
+  background?: Background;
   /** Extra links shown under the card, e.g. repo or design files. */
   links?: { label: Text; href: string }[];
   /** Slides from a presentation, with an optional link to the full deck. */
@@ -79,12 +82,129 @@ export type Project = {
   feedbackNote?: Text;
   /** Overall result: wins, and any miss with a retrospective. Shared by both versions. */
   outcome?: Outcome;
-  views: Partial<Record<"frontend" | "pm", ProjectView>>;
+  views: Partial<Record<"frontend" | "pm" | "ai", ProjectView>>;
 };
 
 const ROLE: Text = { en: "My role", ko: "내 역할" };
 
 export const projects: Project[] = [
+  {
+    id: "collapia",
+    tagline: {
+      en: "Collaboration platform for brands and UGC creators",
+      ko: "브랜드와 UGC 크리에이터 협업 플랫폼",
+    },
+    start: "2026-12",
+    name: "COLLAPIA",
+    tone: "navy",
+    live: "https://www.collapia.com",
+    metrics: [
+      { value: "56", label: { en: "Pre-registration", ko: "사전 신청" }, sub: { en: "creators signed up", ko: "크리에이터 신청자 수" } },
+      { value: "2", label: { en: "Before launch", ko: "정식 오픈 전" }, sub: { en: "overseas companies posted jobs", ko: "공고를 등록한 해외 기업 수" } },
+    ],
+    background: {
+      business: {
+        en: "I worked with 4 companies as a UGC creator. Finding jobs, applying, video review and payment were all handled separately in DMs and spreadsheets.",
+        ko: "4개 회사와 UGC 크리에이터로 직접 일했습니다. 공고 찾기, 지원, 영상 검수, 정산이 DM과 스프레드시트에서 따로 이루어졌습니다.",
+      },
+      pain: {
+        en: "With the work scattered, neither brands nor creators could easily see where things stood.",
+        ko: "업무가 여러 곳에 흩어져 있어 브랜드도 크리에이터도 진행 상황을 한눈에 보기 어려웠습니다.",
+      },
+    },
+    outcome: {
+      wins: [
+        {
+          en: "56 creators pre-registered, and I then announced the official launch to them",
+          ko: "크리에이터 56명의 사전 신청을 받은 뒤 정식 오픈 안내",
+        },
+        {
+          en: "2 overseas companies posted jobs before the official launch",
+          ko: "정식 오픈 전 해외 기업 2곳이 공고 등록",
+        },
+        {
+          en: "Added Korean and English tabs to job posting based on feedback; a post written in one language is shown in that language on the other language's screen, so it is never blank",
+          ko: "의견을 반영해 공고 작성에 한국어·영어 탭 추가. 한 언어로만 쓴 공고는 다른 언어 화면에서도 작성된 언어로 보여 주어 빈 화면 방지",
+        },
+      ],
+      lesson: {
+        en: "I learned to look first at where people actually get stuck before building a tool. Next, I am planning an AI assistant for writing job posts and automatic translation.",
+        ko: "도구를 만들기 전에 현업이 실제로 어디서 막히는지 먼저 봐야 한다는 것을 배웠습니다. 다음 단계로 AI 공고 작성 도우미와 자동 번역을 기획하고 있습니다.",
+      },
+    },
+    views: {
+      ai: {
+        when: {
+          en: "Dec 2026 – Present · Solo planning, development and operation",
+          ko: "2026.12 – 운영 중 · 1인 기획·개발·운영",
+        },
+        summary: {
+          en: "A platform where brands and UGC creators handle job posts, applications, review and selection, and chat in one place.\nI split the workflow I experienced as a creator into steps and built it into a service.",
+          ko: "브랜드와 UGC 크리에이터가 공고 등록, 지원, 검토·선정, 채팅을 한곳에서 처리하는 플랫폼입니다.\n크리에이터로 일하며 겪은 실제 업무 흐름을 단계별로 나눠 서비스로 만들었습니다.",
+        },
+        highlights: [
+          { en: "**56** pre-registrations", ko: "사전 신청 **56명**" },
+          { en: "**2** overseas companies posted jobs", ko: "해외 기업 **2곳** 공고 등록" },
+          { en: "Simultaneous edits handled", ko: "동시 수정 처리" },
+        ],
+        stack: "Next.js · TypeScript · Supabase · PostgreSQL · Tailwind CSS · Vercel · GitHub Actions",
+        cases: [
+          {
+            title: {
+              en: "When several requests change the same data at once",
+              ko: "여러 요청이 같은 데이터를 동시에 수정할 때",
+            },
+            problem: {
+              en: "Several people at a brand can change the same applicant's status at once. Unverified brands can also have only 3 live job posts, but if two publish requests count the posts at the same moment, both could pass and make 4.",
+              ko: "한 브랜드의 여러 담당자가 같은 지원자의 상태를 동시에 바꿀 수 있습니다. 또 미인증 브랜드는 공고를 3개까지만 게시할 수 있는데, 게시 요청 두 개가 같은 순간에 개수를 세면 둘 다 통과해 4개가 될 수 있습니다.",
+            },
+            solution: {
+              en: "• Application status: lock the application row with SELECT … FOR UPDATE, check the current status, and allow only valid transitions. The status change, history and notification are saved in one transaction.\n• 3-post limit: lock the brand row before counting, so a later request sees the count after the earlier one finishes.\n• Duplicate applications: a unique index allows only one active application per job post.\n• Permissions: RLS and database functions separately check who can read and write which data.",
+              ko: "• 지원 상태 변경: 지원 행을 SELECT … FOR UPDATE로 잠근 뒤 현재 상태를 확인하고, 허용된 순서일 때만 변경합니다. 상태 변경, 이력 저장, 알림 생성은 한 트랜잭션으로 묶었습니다.\n• 공고 3개 제한: 브랜드 행을 먼저 잠그고 개수를 세어, 나중에 들어온 요청은 앞 요청이 끝난 뒤의 개수를 보게 했습니다.\n• 중복 지원: 같은 공고에 진행 중인 지원이 하나만 있도록 고유 인덱스를 두었습니다.\n• 권한: 누가 어떤 데이터를 읽고 쓸 수 있는지는 RLS와 DB 함수에서 따로 확인합니다.",
+            },
+            result: {
+              en: "I wrote database tests (pgTAP) that check that invalid status changes and an unverified brand's fourth post are refused, and connected them to CI.",
+              ko: "허용되지 않은 상태 변경과 미인증 브랜드의 네 번째 공고 게시가 거절되는지 확인하는 DB 테스트(pgTAP)를 작성해 CI에 연결했습니다.",
+            },
+          },
+          {
+            title: {
+              en: "Finding what is missing in AI-made output",
+              ko: "AI로 만든 결과에서 누락 찾기",
+            },
+            problem: {
+              en: "I made design documents, wireframes and code with Claude Code. Output that looks right can still differ from the plan or leave parts out.",
+              ko: "설계 문서, 와이어프레임, 코드를 Claude Code와 함께 만들었습니다. 결과가 그럴듯해 보여도 기획과 다르거나 빠진 부분이 있을 수 있었습니다.",
+            },
+            solution: {
+              en: "I compared the output with the planning and policy documents and used the screens myself. Attaching a PDF to a real job post, I found it did not appear on the detail page: the form showed only the file name, and upload and saving were missing. I connected everything from upload to saving and viewing.",
+              ko: "결과를 기획서·정책 문서와 대조하고 화면을 직접 써 보며 확인했습니다. 실제로 공고에 PDF를 첨부해 보다가 상세 화면에 나타나지 않는 문제를 발견했습니다. 화면에 파일 이름만 표시되고 업로드와 저장은 빠져 있던 것이 원인이어서, 업로드부터 저장, 열람까지 연결했습니다.",
+            },
+            result: {
+              en: "CI now checks types, the build, missing Korean or English text and database permissions on every PR.",
+              ko: "타입 검사, 빌드, 한국어·영어 문구 누락, DB 권한 테스트를 PR마다 CI가 확인하도록 했습니다.",
+            },
+          },
+        ],
+        details: [
+          {
+            label: { en: "Screens & API", ko: "화면 · API" },
+            body: {
+              en: "• Built the job post, application, chat, profile, applicant management and admin screens.\n• Built the data API with Supabase and Next.js Server Actions and Route Handlers, and documented its spec.",
+              ko: "• 공고, 지원, 채팅, 프로필, 지원자 관리, 관리자 화면을 구현했습니다.\n• Supabase와 Next.js Server Actions·Route Handler로 데이터 API를 개발하고 명세를 문서로 남겼습니다.",
+            },
+          },
+          {
+            label: { en: "Structure", ko: "구조" },
+            body: {
+              en: "Applied the FSD structure, which splits code by feature, and recorded the reasons for technical decisions as ADRs.",
+              ko: "기능별로 코드를 나누는 FSD 구조를 적용하고, 기술 결정의 이유를 ADR로 기록했습니다.",
+            },
+          },
+        ],
+      },
+    },
+  },
   {
     id: "vsgg",
     tagline: {
@@ -132,6 +252,58 @@ export const projects: Project[] = [
       },
     },
     views: {
+      ai: {
+        when: {
+          en: "Jun 2024 – Oct 2026 · Team of 6 · Frontend",
+          ko: "2024.06 – 2026.10 · 6인 팀 · 프론트엔드",
+        },
+        summary: {
+          en: "A League of Legends (LoL) fault-judging community service.\nFor over 2 years I built voting, judgment and comment features on a live service, wrote 95 PRs and reviewed code with teammates.",
+          ko: "리그 오브 레전드(LoL) 과실 판결 커뮤니티 서비스입니다.\n2년 넘게 라이브 서비스의 투표·판결·댓글 기능을 개발하며 PR 95개를 올리고 팀원과 코드 리뷰를 했습니다.",
+        },
+        highlights: [
+          { en: "**95** PRs", ko: "PR **95개**" },
+          "Lighthouse **82 → 97**",
+          "LCP **−44%**",
+        ],
+        stack: "Next.js · TypeScript · TanStack Query · Zustand · Tailwind CSS",
+        background: {
+          business: {
+            en: "A community where League of Legends players upload game-play clips and other players vote on who was at fault.",
+            ko: "롤 플레이어가 플레이 영상을 올리고, 누구 잘못인지 다른 플레이어들의 투표로 판정받는 커뮤니티입니다.",
+          },
+          pain: {
+            en: "On mobile it took 4.14 seconds for the home page's main content to appear.",
+            ko: "모바일에서 홈 화면의 주요 콘텐츠가 표시되기까지 4.14초가 걸렸습니다.",
+          },
+        },
+        cases: [
+          {
+            title: { en: "Improving mobile page performance", ko: "모바일 페이지 성능 개선" },
+            problem: {
+              en: "The mobile page measured a Lighthouse score of 82, an LCP of 4.14 seconds and 206 kB of first-load JS, so the main content appeared late.",
+              ko: "모바일 페이지를 측정한 결과 Lighthouse 82점, LCP 4.14초, 첫 로드 JS 206 kB로 주요 콘텐츠가 늦게 표시됐습니다.",
+            },
+            solution: {
+              en: "I applied SSR with TanStack Query hydration, code splitting and dependency cleanup, merged them through PR review and measured again.",
+              ko: "TanStack Query hydration 기반 SSR, 코드 스플리팅, 불필요한 의존성 정리를 적용하고, PR 리뷰를 거쳐 반영한 뒤 다시 측정했습니다.",
+            },
+            result: {
+              en: "Lighthouse 82 → 97, LCP 4.14s → 2.33s, first-load JS 206 kB → 116 kB.",
+              ko: "Lighthouse 82점 → 97점, LCP 4.14초 → 2.33초, 첫 로드 JS 206 kB → 116 kB로 개선했습니다.",
+            },
+          },
+        ],
+        details: [
+          {
+            label: { en: "Collaboration", ko: "협업" },
+            body: {
+              en: "• Reviewed feature changes and code with teammates through PRs\n• Traced errors with the network tab and console and passed on the direction for the fix",
+              ko: "• PR 리뷰로 팀원과 기능 변경과 코드를 함께 검토\n• 네트워크 탭과 콘솔로 오류 원인을 분석해 수정 방향 전달",
+            },
+          },
+        ],
+      },
       frontend: {
         when: {
           en: "Jun 2024 – Present · Team project · Frontend Engineer",
@@ -330,6 +502,58 @@ export const projects: Project[] = [
       },
     },
     views: {
+      ai: {
+        when: {
+          en: "Sep 2026 – Present (on hold) · Solo planning and development",
+          ko: "2026.09 – 현재 (보류 중) · 1인 기획·개발",
+        },
+        summary: {
+          en: "An AI service that analyses public Instagram posts and tells beginner creators what to fix first.\nCode checks the AI's output against the source data, and the prompts went through 9 rounds of improvement.",
+          ko: "인스타그램 공개 게시물을 AI로 분석해 초보 크리에이터에게 무엇부터 고칠지 알려 주는 서비스입니다.\nAI가 만든 결과를 코드로 원본 데이터와 대조하고, 프롬프트를 9차례 개선했습니다.",
+        },
+        highlights: [
+          { en: "AI output checked against the source", ko: "AI 결과 원본 대조" },
+          { en: "Prompts improved **9 times**", ko: "프롬프트 **9차례** 개선" },
+          { en: "**85** users in 2 days", ko: "2일간 **85명** 사용" },
+        ],
+        stack: "Next.js · TypeScript · GPT & Gemini APIs · Supabase · Vercel",
+        cases: [
+          {
+            title: {
+              en: "Checking AI output against the source",
+              ko: "AI가 만든 결과를 원본과 대조",
+            },
+            problem: {
+              en: "The AI could cite posts that do not exist as evidence, or put numbers it had not calculated into its sentences.",
+              ko: "AI가 실제로 없는 게시물을 근거로 들거나, 직접 계산하지 않은 숫자를 문장에 넣을 수 있었습니다.",
+            },
+            solution: {
+              en: "• Split roles: code calculates numbers such as posting frequency and topic share, and the AI handles only qualitative judgment.\n• Format check: the AI answers in a set JSON format, which Zod checks again.\n• Source check: code confirms each cited post is in the input data. Missing evidence is removed, and with none left the result becomes \"judgment withheld\".\n• Retry: for script writing and Reels Q&A, the AI is told which rules it broke and generates again.",
+              ko: "• 역할 분리: 게시 빈도와 주제 비중 같은 숫자는 코드가 계산하고, AI는 정성 판단만 맡습니다.\n• 형식 검증: AI 응답을 정해진 JSON 형식으로 받고 Zod로 다시 검사합니다.\n• 원본 대조: AI가 근거로 든 게시물이 입력 데이터에 있는지 확인합니다. 없는 근거는 지우고, 하나도 남지 않으면 '판단 보류'로 바꿉니다.\n• 재요청: 대본 생성과 릴스 질문 답변에서는 어긴 규칙을 알려 주고 다시 생성하게 합니다.",
+            },
+            result: {
+              en: "I wrote the checking rules as unit tests, so a prompt change that breaks a rule shows up. The prompts were improved 9 times along the way.",
+              ko: "검증 규칙을 단위 테스트로 작성해, 프롬프트를 바꿨을 때 규칙이 깨지면 드러나게 했습니다. 이 과정에서 프롬프트를 9차례 개선했습니다.",
+            },
+          },
+          {
+            title: { en: '"Not personal enough"', ko: '"개인화가 부족하다"' },
+            problem: {
+              en: "One tester said the analysis was too abstract and could apply to anyone.",
+              ko: "한 테스터로부터 분석 결과가 추상적이고 누구에게나 적용할 수 있는 수준이라는 의견을 받았습니다.",
+            },
+            solution: {
+              en: "I judged that public data alone limits personalisation, and redesigned the service to first create a brand guide from the user's experience and character, then check the account against it.",
+              ko: "공개 데이터만으로는 개인화에 한계가 있다고 판단해, 사용자의 경험과 성향을 담은 브랜드 가이드를 먼저 만들고 그 기준으로 계정을 점검하는 방식으로 재설계했습니다.",
+            },
+            result: {
+              en: "The redesigned version has not yet been validated with enough users and is currently on hold.",
+              ko: "재설계 버전은 아직 충분한 사용자 검증을 하지 못해 현재 보류 중입니다.",
+            },
+          },
+        ],
+        details: [],
+      },
       frontend: {
         when: {
           en: "Sep 2026 – Present · Solo project",
@@ -518,6 +742,48 @@ export const projects: Project[] = [
       },
     },
     views: {
+      ai: {
+        when: {
+          en: "Nov 2024 – Jun 2025 · Lead of a team of 6 · Planning & frontend",
+          ko: "2024.11 – 2025.06 · 6인 팀 리드 · 기획·프론트엔드",
+        },
+        summary: {
+          en: "A service for coordinating group schedules by month.\nI led the team and planning, and built real-time group chat on the frontend.",
+          ko: "월 단위로 그룹 일정을 조율하는 서비스입니다.\n팀장으로 기획을 이끌고, 프론트엔드에서 실시간 그룹 채팅을 구현했습니다.",
+        },
+        highlights: [
+          { en: "Real-time group chat", ko: "실시간 그룹 채팅" },
+          { en: "PR review and shared rules", ko: "PR 리뷰·공동 규칙" },
+          { en: "**3** QA rounds", ko: "QA **3차례**" },
+        ],
+        stack: "React · TypeScript · TanStack Query · Zustand · STOMP",
+        cases: [
+          {
+            title: { en: "Real-time chat for group plans", ko: "그룹 약속을 위한 실시간 채팅" },
+            problem: {
+              en: "Schedules shared in a group chat get buried in messages, so it is hard to compare everyone's availability.",
+              ko: "단체 채팅방에서는 각자 공유한 일정이 메시지에 묻혀 여러 사람의 일정을 비교하기 어려웠습니다.",
+            },
+            solution: {
+              en: "I built group chat over STOMP with read receipts, live unread counts and image sending, and changed the socket to connect only when a user enters a chat room.",
+              ko: "STOMP로 읽음 처리, 실시간 안 읽은 사람 수, 이미지 전송을 갖춘 그룹 채팅을 만들고, 채팅방에 들어갈 때만 소켓을 연결하도록 구조를 바꿨습니다.",
+            },
+            result: {
+              en: "We finished and deployed the service, including real-time chat.",
+              ko: "실시간 채팅까지 구현해 서비스를 배포했습니다.",
+            },
+          },
+        ],
+        details: [
+          {
+            label: { en: "Collaboration & QA", ko: "협업 · QA" },
+            body: {
+              en: "• Set issue branches, a PR template and code rules together with the frontend teammates, and merged after PR review\n• Ran 3 QA rounds over 13 scenarios, split issues by owner and checked whether they were resolved",
+              ko: "• 이슈별 브랜치, PR 템플릿, 코드 규칙을 프론트엔드 팀원들과 함께 정하고 PR 리뷰 후 병합\n• 13개 시나리오로 3차례 QA를 진행하며 이슈를 담당자별로 나누고 해결 여부 점검",
+            },
+          },
+        ],
+      },
       frontend: {
         when: {
           en: "Nov 2024 – Jun 2025 · Team project · Team Lead & Frontend",
@@ -1049,6 +1315,63 @@ export const projects: Project[] = [
       ],
     },
     views: {
+      ai: {
+        when: {
+          en: "Mar – Jun 2026 · Team of 4 · Planning & backend",
+          ko: "2026.03 – 2026.06 · 4인 팀 · 기획·백엔드",
+        },
+        summary: {
+          en: "A service that reads a transcript PDF and shows which credits are still missing for graduation.\nI built the Python PDF parser, credit calculation and RAG over school regulations, and designed the database schema.",
+          ko: "성적표 PDF를 올리면 졸업까지 부족한 학점을 알려 주는 서비스입니다.\nPython으로 PDF 파서, 이수 학점 계산, 학칙 기반 RAG를 구현하고 DB 스키마를 설계했습니다.",
+        },
+        highlights: [
+          { en: "Transcript PDF parser", ko: "성적표 PDF 파서" },
+          { en: "Credit calculation", ko: "이수 학점 계산" },
+          { en: "RAG over school regulations", ko: "학칙 기반 RAG" },
+          "**A+**",
+        ],
+        stack: "Python · FastAPI · PostgreSQL · pytest",
+        cases: [
+          {
+            title: {
+              en: "Calculating missing credits from a transcript PDF",
+              ko: "성적표 PDF에서 부족한 학점 계산하기",
+            },
+            problem: {
+              en: "Graduation requirements are complex for minor and double-major students, so working out the remaining credits by hand is hard.",
+              ko: "부전공·복수전공 학생은 졸업요건이 복잡해 남은 학점을 직접 계산하기 어렵습니다.",
+            },
+            solution: {
+              en: "• Built a parser that extracts student information and completed courses from the transcript PDF.\n• Collected course information from the department's curriculum page to tell required and elective major courses apart, and calculated completed credits by area.\n• Designed the PostgreSQL schema.\n• Implemented RAG over school regulations: PostgreSQL full-text search finds the relevant rules, which go into the LLM prompt as evidence.",
+              ko: "• 성적표 PDF에서 학생 정보와 이수 과목을 추출하는 파서를 개발했습니다.\n• 학과 교육과정 페이지에서 과목 정보를 수집해 전공필수·전공선택을 구분하고, 영역별 이수 학점을 계산했습니다.\n• PostgreSQL 스키마를 설계했습니다.\n• 학칙 기반 RAG를 구현했습니다. PostgreSQL 전문 검색으로 관련 학칙을 찾아 LLM 프롬프트에 근거로 넣습니다.",
+            },
+            result: {
+              en: "I verified the parsing and credit calculation with pytest.",
+              ko: "파싱과 학점 계산을 pytest로 검증했습니다.",
+            },
+          },
+          {
+            title: { en: "Learning FastAPI for the project", ko: "프로젝트에 맞춰 FastAPI 익히기" },
+            problem: {
+              en: "I had only studied Node.js, but the project needed document processing and RAG.",
+              ko: "Node.js만 공부한 상태였지만, 프로젝트에는 문서 처리와 RAG가 필요했습니다.",
+            },
+            solution: {
+              en: "Considering Python's ecosystem and a teammate's experience, I learned FastAPI and applied it.",
+              ko: "Python 생태계와 팀원의 경험을 고려해 FastAPI를 새로 익혀 적용했습니다.",
+            },
+          },
+        ],
+        details: [
+          {
+            label: { en: "Collaboration", ko: "협업" },
+            body: {
+              en: "With no team lead, work had stalled, so I volunteered to divide the roles and lead meetings, and recorded decisions and tasks in Notion.",
+              ko: "팀장이 없어 진행이 멈췄을 때 자발적으로 역할을 나누고 회의를 이끌었으며, 결정 사항과 할 일을 Notion에 정리했습니다.",
+            },
+          },
+        ],
+      },
       pm: {
         when: {
           en: "Mar – Jun 2026 · Team project · University course",
@@ -1521,6 +1844,7 @@ export const projectOrder: Record<Role, string[]> = {
   frontend: ["vsgg", "baeugo", "tripick", "planu", "fatepet"],
   pm: ["augu", "baeugo", "tripick", "planu", "uni-pass", "ttokttok", "vsgg"],
   problemSolver: ["augu", "baeugo", "vsgg", "tripick", "planu", "uni-pass", "ttokttok"],
+  ai: ["collapia", "augu", "baeugo", "uni-pass", "vsgg", "planu"],
 };
 
 /**
@@ -1531,6 +1855,7 @@ export const featured: Record<Role, string[]> = {
   frontend: ["vsgg", "baeugo", "tripick", "planu"],
   pm: ["augu", "baeugo", "tripick", "planu"],
   problemSolver: ["augu", "baeugo", "vsgg", "tripick", "planu"],
+  ai: [],
 };
 
 /** Projects for the full list: newest start first, unknown dates last, ties keep the curated order. */
@@ -1553,9 +1878,11 @@ export function isPink(role: Role, project: Project): boolean {
     : project.tone === "pink";
 }
 
-/** The Problem Solver version shows the Tech PM view of each project. */
-function viewRole(role: Role): keyof Project["views"] {
-  return role === "problemSolver" ? "pm" : role;
+/** Problem Solver shows the Tech PM view; AI shows its own view, or the frontend one when there is none. */
+function viewFor(role: Role, project: Project): ProjectView | undefined {
+  if (role === "problemSolver") return project.views.pm;
+  if (role === "ai") return project.views.ai ?? project.views.frontend;
+  return project.views[role];
 }
 
 export function findProject(
@@ -1564,7 +1891,7 @@ export function findProject(
 ): { project: Project; view: ProjectView } | null {
   if (!projectOrder[role].includes(id)) return null;
   const project = projects.find((p) => p.id === id);
-  const view = project?.views[viewRole(role)];
+  const view = project && viewFor(role, project);
   return project && view ? { project, view } : null;
 }
 
@@ -1573,7 +1900,7 @@ export function projectsFor(
 ): { project: Project; view: ProjectView }[] {
   return projectOrder[role].map((id) => {
     const project = projects.find((p) => p.id === id);
-    const view = project?.views[viewRole(role)];
+    const view = project && viewFor(role, project);
     if (!project || !view)
       throw new Error(`Project "${id}" has no ${role} view`);
     return { project, view };
