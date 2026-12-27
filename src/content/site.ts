@@ -307,7 +307,14 @@ export const roles: Record<Role, RoleCopy> = {
         },
       },
       {
-        title: { en: "Set the scope and build fast with AI", ko: "범위를 정하고 AI로 빠르게 만듭니다" },
+        title: { en: "Settle the policies first", ko: "정책부터 꼼꼼히 정합니다" },
+        body: {
+          en: "Before development, I set the rules for who can do what. For COLLAPIA, I decided policies such as when an application changes status and how many jobs a brand can post, and had them documented before development started.",
+          ko: "개발에 들어가기 전에 누가 무엇을 할 수 있는지 규칙부터 세웁니다. COLLAPIA는 지원 상태가 바뀌는 조건과 공고 등록 제한 같은 정책을 정하고 문서로 정리한 뒤 개발을 시작했습니다.",
+        },
+      },
+      {
+        title: { en: "Build fast with AI", ko: "AI로 빠르게 만듭니다" },
         body: {
           en: "I decide which features are essential, then develop with AI coding tools such as Claude Code and Codex. I built the COLLAPIA MVP on my own within 2 weeks, from job posting to applications, selection and chat, and I run it now.",
           ko: "꼭 필요한 기능부터 정한 뒤 Claude Code와 Codex 같은 AI 코딩 도구로 개발합니다. COLLAPIA는 공고 등록부터 지원, 선정, 채팅까지 갖춘 MVP를 2주 안에 혼자 만들어 운영하고 있습니다.",

@@ -548,13 +548,14 @@ body:has(.cap-dialog[open]) { overflow: hidden; }
 /* three metric cards in one row on wide screens */
 @container (min-width: 761px) { .pf-detail .metrics:has(> .metric-card:nth-child(3)) { grid-template-columns: repeat(3, minmax(0, 220px)); } }
 
-/* how I work: three plain numbered steps joined by a thin line */
-.pf .how { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+/* how I work: plain numbered steps joined by a thin line */
+.pf .how { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
 .pf .how li { position: relative; display: grid; gap: 8px; align-content: start; min-width: 0; }
 .pf .how li:not(:last-child)::before { content: ""; position: absolute; top: 17px; left: 46px; right: -16px; height: 1px; background: var(--m-hl); }
 .pf .how-n { display: grid; place-items: center; width: 34px; height: 34px; margin-bottom: 4px; border-radius: 50%; background: #fff; color: var(--m-pink); font-weight: 800; font-size: 15px; }
 .pf .how h3 { margin: 0; font-size: 18px; line-height: 1.45; word-break: keep-all; }
 .pf .how p { margin: 0; font-size: 14.5px; line-height: 1.7; color: var(--m-mut); word-break: keep-all; }
+@container (min-width: 761px) and (max-width: 960px) { .pf .how li:nth-child(2n)::before { display: none; } }
 @container (max-width: 760px) {
   .pf .how { grid-template-columns: 1fr; gap: 24px; }
   .pf .how li { padding-left: 50px; }
@@ -563,10 +564,10 @@ body:has(.cap-dialog[open]) { overflow: hidden; }
 }
 @container (min-width: 961px) {
   .pf #how > .wrap { gap: 64px; }
-  .pf .how { gap: 40px; }
+  .pf .how { grid-template-columns: repeat(4, 1fr); gap: 32px; }
   .pf .how li { gap: 12px; }
   .pf .how-n { width: 44px; height: 44px; margin-bottom: 10px; font-size: 18px; }
-  .pf .how li:not(:last-child)::before { top: 22px; left: 58px; right: -26px; }
-  .pf .how h3 { font-size: 20px; }
+  .pf .how li:not(:last-child)::before { top: 22px; left: 56px; right: -20px; }
+  .pf .how h3 { font-size: 19px; }
   .pf .how p { font-size: 16px; line-height: 1.75; }
 }
