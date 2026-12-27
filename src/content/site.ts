@@ -242,8 +242,8 @@ export const roles: Record<Role, RoleCopy> = {
     title: { en: "Suhyeon Lee · AI Development", ko: "이수현 · AI 개발" },
     kicker: { en: "Portfolio · AI development", ko: "Portfolio · AI 개발" },
     headline: {
-      en: "I spot the discomfort that keeps repeating\nand ==cut the repetition with technology==.",
-      ko: "반복되는 불편을 발견하고\n==기술로 반복을 줄입니다==.",
+      en: "I spot everyday inconveniences\nand ==build the tools they call for into real services==.",
+      ko: "일상 속 불편을 발견하고\n필요한 도구를 직접\n==서비스로 구현하는 개발자==입니다.",
     },
     strengths: [
       {
@@ -309,8 +309,8 @@ export const roles: Record<Role, RoleCopy> = {
       {
         title: { en: "Set the scope and build fast with AI", ko: "범위를 정하고 AI로 빠르게 만듭니다" },
         body: {
-          en: "I decide which features are essential, then develop with AI coding tools such as Claude Code and Codex. On BAEUGO, we finished the core features within 6 weeks.",
-          ko: "꼭 필요한 기능부터 정한 뒤 Claude Code와 Codex 같은 AI 코딩 도구로 개발합니다. BAEUGO에서는 6주 안에 핵심 기능을 완성했습니다.",
+          en: "I decide which features are essential, then develop with AI coding tools such as Claude Code and Codex. I built the COLLAPIA MVP on my own within 2 weeks, from job posting to applications, selection and chat, and I run it now.",
+          ko: "꼭 필요한 기능부터 정한 뒤 Claude Code와 Codex 같은 AI 코딩 도구로 개발합니다. COLLAPIA는 공고 등록부터 지원, 선정, 채팅까지 갖춘 MVP를 2주 안에 혼자 만들어 운영하고 있습니다.",
         },
       },
       {
