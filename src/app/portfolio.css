@@ -547,3 +547,19 @@ body:has(.cap-dialog[open]) { overflow: hidden; }
 
 /* three metric cards in one row on wide screens */
 @container (min-width: 761px) { .pf-detail .metrics:has(> .metric-card:nth-child(3)) { grid-template-columns: repeat(3, minmax(0, 220px)); } }
+
+/* how I work: three plain numbered steps joined by a thin line */
+.pf main > #how { min-height: 0; }
+.pf #how > .wrap { padding-block: 72px; }
+.pf .how { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.pf .how li { position: relative; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.pf .how li:not(:last-child)::before { content: ""; position: absolute; top: 17px; left: 46px; right: -16px; height: 1px; background: var(--m-hl); }
+.pf .how-n { display: grid; place-items: center; width: 34px; height: 34px; margin-bottom: 4px; border-radius: 50%; background: #fff; color: var(--m-pink); font-weight: 800; font-size: 15px; }
+.pf .how h3 { margin: 0; font-size: 18px; line-height: 1.45; word-break: keep-all; }
+.pf .how p { margin: 0; font-size: 14.5px; line-height: 1.7; color: var(--m-mut); word-break: keep-all; }
+@container (max-width: 760px) {
+  .pf .how { grid-template-columns: 1fr; gap: 24px; }
+  .pf .how li { padding-left: 50px; }
+  .pf .how-n { position: absolute; left: 0; top: 0; }
+  .pf .how li:not(:last-child)::before { top: 42px; bottom: -16px; left: 17px; right: auto; width: 1px; height: auto; }
+}

@@ -103,10 +103,10 @@ describe("project pages", () => {
     expect(pathFor("problemSolver", "ko")).toBe("/problemSolver");
   });
 
-  it("serves the AI version with its own views, falling back to the frontend view", () => {
-    expect(projectOrder.ai).toEqual(["collapia", "augu", "baeugo", "uni-pass", "vsgg", "planu"]);
+  it("serves the AI version with its own views", () => {
+    expect(projectOrder.ai).toEqual(["collapia", "augu", "baeugo", "uni-pass", "tripick", "vsgg", "planu"]);
     expect(findProject("ai", "augu")?.view).toBe(projects.find((p) => p.id === "augu")?.views.ai);
-    expect(findProject("ai", "baeugo")?.view).toBe(findProject("frontend", "baeugo")?.view);
+    expect(findProject("ai", "baeugo")?.view).toBe(projects.find((p) => p.id === "baeugo")?.views.ai);
     expect(pathFor("ai", "ko")).toBe("/ai");
     expect(projectPath("ai", "ko", "collapia")).toBe("/ai/projects/collapia");
   });

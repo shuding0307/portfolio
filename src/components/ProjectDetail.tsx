@@ -181,6 +181,24 @@ export function ProjectDetail({
                 </section>
               )}
 
+              {view.features && (
+                <section className="pdp-block" aria-labelledby="features">
+                  <h2 className="pdp-h" id="features">
+                    {tx(ui.features)}
+                  </h2>
+                  <div className="pdp-card">
+                    <dl className="pd-rows">
+                      {view.features.map((f, i) => (
+                        <div className="ps" key={i}>
+                          <dt>{tx(f.label)}</dt>
+                          <dd>{tx(f.body)}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </div>
+                </section>
+              )}
+
               {project.glance && (
                 <section className="pdp-block" aria-label={tx(ui.glance)}>
                   <div className="glance">

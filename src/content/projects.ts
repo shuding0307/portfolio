@@ -42,6 +42,8 @@ export type ProjectView = {
   links?: { label: Text; href: string }[];
   /** Slides from a presentation, with an optional link to the full deck. */
   deck?: { title: Text; slides: { src: string; alt: Text }[]; pdf?: string };
+  /** What the product does now and what is planned, shown under the background. */
+  features?: { label: Text; body: Text }[];
   /** Problem → solution → result stories. A project can have several. */
   cases?: Case[];
   details: Detail[];
@@ -101,17 +103,17 @@ export const projects: Project[] = [
     logo: { src: "/logos/collapia.svg", alt: "COLLAPIA", width: 512, height: 512 },
     metrics: [
       { value: "56", label: { en: "Pre-registration", ko: "사전 신청" }, sub: { en: "creators signed up", ko: "크리에이터 신청자 수" } },
-      { value: "42", label: { en: "Joined", ko: "현재 가입" }, sub: { en: "creators who have joined", ko: "가입한 크리에이터 수" } },
+      { value: "51", label: { en: "Joined", ko: "현재 가입" }, sub: { en: "creators who have joined", ko: "가입한 크리에이터 수" } },
       { value: "2", label: { en: "Before launch", ko: "정식 오픈 전" }, sub: { en: "overseas companies posted jobs", ko: "공고를 등록한 해외 기업 수" } },
     ],
     background: {
       business: {
-        en: "I worked with 4 companies as a UGC creator. Finding jobs, applying, video review and payment were all handled separately in DMs and spreadsheets.",
-        ko: "4개 회사와 UGC 크리에이터로 직접 일했습니다. 공고 찾기, 지원, 영상 검수, 정산이 DM과 스프레드시트에서 따로 이루어졌습니다.",
+        en: "More companies are using UGC marketing, and more people in Korea want to work as creators. Working with 4 companies as a UGC creator myself, I experienced first-hand the inefficiency of moving between several communication channels and scattered files during collaboration.",
+        ko: "UGC 마케팅을 하는 회사가 많아지고 한국에서도 크리에이터로 활동하고 싶어 하는 사람이 늘고 있습니다. 저도 UGC 크리에이터로 4개 회사와 일하며 협업 과정에서 여러 소통 채널과 흩어진 파일들을 오가야 하는 비효율을 직접 겪었습니다.",
       },
       pain: {
-        en: "With the work scattered, neither brands nor creators could easily see where things stood.",
-        ko: "업무가 여러 곳에 흩어져 있어 브랜드도 크리에이터도 진행 상황을 한눈에 보기 어려웠습니다.",
+        en: "Creators find it hard to tell how far the job they applied for has progressed. Companies have to look for applicant details, conversations and video files in several places and manage them separately.",
+        ko: "크리에이터는 지원한 공고가 어디까지 진행됐는지 알기 어렵습니다. 회사는 지원자 정보와 대화, 영상 파일을 여러 곳에서 따로 찾아 관리해야 합니다.",
       },
     },
     outcome: {
@@ -130,8 +132,8 @@ export const projects: Project[] = [
         },
       ],
       lesson: {
-        en: "I learned to look first at where people actually get stuck before building a tool. Next, I am planning an AI assistant for writing job posts and automatic translation.",
-        ko: "도구를 만들기 전에 현업이 실제로 어디서 막히는지 먼저 봐야 한다는 것을 배웠습니다. 다음 단계로 AI 공고 작성 도우미와 자동 번역을 기획하고 있습니다.",
+        en: "I learned to look first at where people actually get stuck before building a tool.",
+        ko: "도구를 만들기 전에 현업이 실제로 어디서 막히는지 먼저 봐야 한다는 것을 배웠습니다.",
       },
     },
     views: {
@@ -145,11 +147,27 @@ export const projects: Project[] = [
           ko: "브랜드와 UGC 크리에이터가 공고 등록, 지원, 검토·선정, 채팅을 한곳에서 처리하는 플랫폼입니다.\n크리에이터로 일하며 겪은 실제 업무 흐름을 단계별로 나눠 서비스로 만들었습니다.",
         },
         highlights: [
-          { en: "**56** pre-registered, **42** joined", ko: "사전 신청 **56명**, 가입 **42명**" },
+          { en: "**56** pre-registered, **51** joined", ko: "사전 신청 **56명**, 가입 **51명**" },
           { en: "**2** overseas companies posted jobs", ko: "해외 기업 **2곳** 공고 등록" },
           { en: "Simultaneous edits handled", ko: "동시 수정 처리" },
         ],
         stack: "Next.js · TypeScript · Supabase · PostgreSQL · Tailwind CSS · Vercel · GitHub Actions",
+        features: [
+          {
+            label: { en: "Available now", ko: "현재 기능" },
+            body: {
+              en: "• Brands: post jobs in Korean and English, review and select applicants\n• Creators: find jobs, apply and check application status\n• Both: chat and notifications",
+              ko: "• 브랜드: 한국어·영어 공고 등록, 지원자 검토와 선정\n• 크리에이터: 공고 찾기, 지원, 지원 현황 확인\n• 공통: 채팅, 알림",
+            },
+          },
+          {
+            label: { en: "Planned", ko: "개발 계획" },
+            body: {
+              en: "• Manage the whole flow from video upload to review and payment\n• AI assistant for writing job posts, and automatic translation\n• AI chatbot for companies (under consideration)",
+              ko: "• 영상 업로드부터 검수, 정산까지 이어지는 흐름 관리\n• AI 공고 작성 도우미와 자동 번역\n• 회사용 AI 챗봇(검토 중)",
+            },
+          },
+        ],
         cases: [
           {
             title: {
@@ -179,8 +197,8 @@ export const projects: Project[] = [
               ko: "설계 문서, 와이어프레임, 코드를 Claude Code와 함께 만들었습니다. 결과가 그럴듯해 보여도 기획과 다르거나 빠진 부분이 있을 수 있었습니다.",
             },
             solution: {
-              en: "I compared the output with the planning and policy documents and used the screens myself. Attaching a PDF to a real job post, I found it did not appear on the detail page: the form showed only the file name, and upload and saving were missing. I connected everything from upload to saving and viewing.",
-              ko: "결과를 기획서·정책 문서와 대조하고 화면을 직접 써 보며 확인했습니다. 실제로 공고에 PDF를 첨부해 보다가 상세 화면에 나타나지 않는 문제를 발견했습니다. 화면에 파일 이름만 표시되고 업로드와 저장이 빠져 있어서 생긴 문제였고, 업로드부터 저장, 열람까지 연결했습니다.",
+              en: "I used the screens myself to check that they matched the planning and policy documents. Attaching a PDF to a real job post, I found it did not appear on the detail page: the form showed only the file name, and upload and saving were missing. I connected everything from upload to saving and viewing.",
+              ko: "화면을 직접 써 보며 기획서·정책 문서와 맞는지 확인했습니다. 실제로 공고에 PDF를 첨부해 보다가 상세 화면에 나타나지 않는 문제를 발견했습니다. 화면에 파일 이름만 표시되고 업로드와 저장이 빠져 있어서 생긴 문제였고, 업로드부터 저장, 열람까지 연결했습니다.",
             },
             result: {
               en: "CI now checks types, the build, missing Korean or English text and database permissions on every PR.",
@@ -1074,8 +1092,8 @@ export const projects: Project[] = [
         },
       ],
       lesson: {
-        en: "I used AI to cut repetitive work and coding time, but I experienced that development efficiency depends on clear requirements and design standards more than on using AI itself. Even AI-generated code had to be checked myself against the design intent, and I learned that defining the file structure and code conventions in advance and applying them consistently matters for collaboration and maintenance.",
-        ko: "AI를 활용해 반복 작업과 코드 작성 시간을 단축했지만, 개발 효율은 AI 활용 자체보다 명확한 요구사항과 설계 기준에 좌우됨을 경험했습니다. AI가 생성한 코드도 설계 의도와 일치하는지 직접 검증해야 했으며, 파일 구조와 코드 컨벤션을 사전에 정의하고 일관되게 적용하는 것이 협업과 유지보수에 중요함을 배웠습니다.",
+        en: "I used AI to cut repetitive work and coding time, but I experienced that development efficiency depends on clear requirements and design standards more than on using AI itself. AI-generated output also needed to be checked against the design intent, and I learned that defining the file structure and code conventions in advance and applying them consistently matters for collaboration and maintenance.",
+        ko: "AI를 활용해 반복 작업과 코드 작성 시간을 단축했지만, 개발 효율은 AI 활용 자체보다 명확한 요구사항과 설계 기준에 좌우됨을 경험했습니다. AI가 생성한 결과도 설계 의도와 맞는지 확인하는 과정이 필요했으며, 파일 구조와 코드 컨벤션을 사전에 정의하고 일관되게 적용하는 것이 협업과 유지보수에 중요함을 배웠습니다.",
       },
       miss: {
         what: {
@@ -1187,6 +1205,97 @@ export const projects: Project[] = [
             body: {
               en: "• Checked the frontend against the backend API spec and implementation, and fixed missing integrations and errors.\n• Documented the extra APIs and changes needed on the backend and passed them to the team.",
               ko: "• 프론트엔드와 백엔드의 API 명세와 구현 내용을 대조해 누락된 연동과 오류를 확인하고 고쳤습니다.\n• 백엔드에 추가로 필요한 API와 수정 사항을 문서로 정리해 팀원에게 전달했습니다.",
+            },
+          },
+        ],
+      },
+      ai: {
+        when: {
+          en: "Sep – Nov 2026 · Team project · Internship",
+          ko: "2026.09 – 2026.11 · 팀 프로젝트 · 인턴십",
+        },
+        summary: {
+          en: "BAEUGO, a short-form learning platform for aspiring and working professionals.\nUsing Claude and Codex, I built the login, learning, quiz and course-management screens and connected them to APIs. I also took part in the database schema and API design.",
+          ko: "예비 직장인 / 직장인 대상 숏폼 학습 플랫폼 BAEUGO(배우고).\nClaude와 Codex를 활용해 로그인, 학습, 퀴즈, 강좌 관리 화면을 개발하고 API와 연동했습니다. DB 스키마와 API 설계에도 참여했습니다.",
+        },
+        highlights: [
+          { en: "Protected video fixed with **signed URLs**", ko: "**signed URL**로 영상 재생 오류 해결" },
+          { en: "Checked the API spec against the build", ko: "API 명세와 구현 대조" },
+          { en: "**37+ → 28** tables", ko: "테이블 **37개+ → 28개**" },
+        ],
+        stack: "Next.js · TypeScript · TanStack Query · Zustand · Tailwind CSS",
+        cases: [
+          {
+            title: {
+              en: "Protected video playback errors and the authentication method",
+              ko: "보호 영상 재생 오류 및 인증 방식 개선",
+            },
+            problem: {
+              en: "Requests for protected lecture videos failed with 401/403 errors, so the videos could not play.",
+              ko: "보호된 강의 영상 요청에서 401/403 오류가 발생해 영상 재생이 불가능했습니다.",
+            },
+            solution: {
+              en: "I found that, unlike regular API calls, video playback requests can't easily carry an auth header. I proposed three authentication methods to the backend developer, cookies, URL tokens and signed URLs, compared on implementation difficulty and security. Among them I recommended signed URLs, which need an extra API but let the token's validity be limited.",
+              ko: "영상 재생 요청에는 일반 API와 달리 인증 헤더를 직접 전달하기 어려운 구조임을 파악했습니다. 백엔드 담당자에게 쿠키, URL 토큰, Signed URL 세 가지 인증 방식을 구현 난이도와 보안 측면에서 비교해 제안했습니다. 그중 추가 API 구현이 필요하지만 토큰 유효시간을 제한할 수 있는 Signed URL 방식을 권장했습니다.",
+            },
+            result: {
+              en: "I finished the frontend integration with the signed-URL approach, which solved the protected video playback problem.",
+              ko: "Signed URL 방식으로 프론트엔드 연동까지 완료해 보호 영상 재생 문제를 해결했습니다.",
+            },
+          },
+          {
+            title: {
+              en: "Finding where the API spec and the build differ",
+              ko: "API 명세와 구현이 어긋난 부분 찾기",
+            },
+            problem: {
+              en: "Claude and Codex cut the time spent on repetitive work and writing code, but some parts of the build did not match the API spec.",
+              ko: "Claude와 Codex로 반복 작업과 코드 작성 시간을 줄였지만 API 명세와 구현이 맞지 않는 부분이 있었습니다.",
+            },
+            solution: {
+              en: "• Used the screens myself and had AI compare the API spec with the implementation to find missing connections and errors, then fixed them with AI.\n• Wrote up the extra APIs and changes needed and passed them to the backend developer.",
+              ko: "• 화면을 직접 써 보고 AI에게 API 명세와 구현 내용을 비교하게 해 누락된 연동과 오류를 찾은 뒤 AI로 고쳤습니다.\n• 추가로 필요한 API와 수정 사항을 문서로 정리해 백엔드 담당자에게 전달했습니다.",
+            },
+          },
+          {
+            title: {
+              en: "Deciding what to finish in 6 weeks",
+              ko: "6주 안에 완성할 범위 정하기",
+            },
+            problem: {
+              en: "There were more planned features than 6 weeks allowed, and the database schema had grown with them.",
+              ko: "6주 개발 기간에 비해 기획된 기능이 많았고 DB 스키마도 그만큼 커져 있었습니다.",
+            },
+            solution: {
+              en: "• Sorted features into must-have, core differentiator and later. To finish the core learning flow first, instructors enter quizzes themselves instead of AI generating them.\n• Took part in reviewing the schema to fit the smaller scope, merging the course-version and instructor-certification tables into existing ones.",
+              ko: "• 기능을 필수, 핵심 차별화, 고도화로 나눴습니다. 핵심 학습 흐름을 먼저 완성하기 위해 AI 퀴즈 생성 대신 강사가 직접 입력하는 방식을 택했습니다.\n• 줄인 범위에 맞춰 스키마 검토에 참여했습니다. 강좌 버전과 강사 인증 파일 테이블은 기존 테이블에 합쳤습니다.",
+            },
+            result: {
+              en: "Finished the must-have and core differentiating features by the deadline and cut the tables from at least 37 to 28.",
+              ko: "마감 안에 필수 기능과 핵심 차별화 기능을 완성했고 DB 테이블은 최소 37개에서 28개로 줄였습니다.",
+            },
+          },
+        ],
+        details: [
+          {
+            label: { en: "Planning & design", ko: "기획 및 설계" },
+            body: {
+              en: "• Compared competing short-form learning platforms and benchmarked what to borrow.\n• Organised the plan document, menu tree, flowcharts and differentiating features, and took part in dividing the roles for the DB design.",
+              ko: "• 경쟁 숏폼 플랫폼을 비교 분석해 벤치마킹할 점을 정리했습니다.\n• 기획서, 메뉴 트리, 플로우차트, 차별화 기능을 정리하고 DB 설계 과정의 역할 분담에 참여했습니다.",
+            },
+          },
+          {
+            label: { en: "Frontend", ko: "프론트엔드 개발" },
+            body: {
+              en: "• Set up the frontend environment, shared components and design tokens.\n• Built the screens for learners, instructors and operators, splitting the work by component.\n• Used TanStack Query to connect backend APIs for login, sign-up, onboarding, short-form learning, quizzes, and course, section and video management.",
+              ko: "• 프론트엔드 개발 환경을 구축하고 공통 컴포넌트와 디자인 토큰을 설정했습니다.\n• 수강자, 강사, 운영자별 화면을 구현하고 컴포넌트 단위로 작업을 나눠 개발했습니다.\n• TanStack Query로 로그인, 회원가입, 온보딩, 숏폼 학습, 퀴즈, 강좌·섹션·영상 관리 등 백엔드 API를 연동했습니다.",
+            },
+          },
+          {
+            label: { en: "Access control", ko: "접근 제어" },
+            body: {
+              en: "Built access control and route guards so learners, instructors and operators can only enter their own screens.",
+              ko: "수강자, 강사, 운영자가 각자의 화면에만 들어갈 수 있도록 역할별 접근 제어와 라우트 가드를 구현했습니다.",
             },
           },
         ],
@@ -1329,7 +1438,6 @@ export const projects: Project[] = [
         highlights: [
           { en: "**RAG** over school regulations", ko: "학칙 기반 **RAG** 개발" },
           { en: "Transcript PDF parser", ko: "성적표 PDF 파서" },
-          "**A+**",
         ],
         stack: "Python · FastAPI · PostgreSQL · GPT & Gemini APIs · pytest",
         cases: [
@@ -1632,6 +1740,66 @@ export const projects: Project[] = [
           },
         ],
       },
+      ai: {
+        when: {
+          en: "Apr – Jun 2026 · Team project · Team lead, full-stack",
+          ko: "2026.04 – 2026.06 · 팀 프로젝트 · 팀장 · 풀스택",
+        },
+        summary: {
+          en: "A travel app that recommends trips to regions at risk of depopulation.\nAs team lead, I built the FastAPI login and place APIs, improved the bookmark API and connected a Kakao Maps web view to the app.",
+          ko: "소멸위기지역으로 떠나는 여행을 추천하는 앱입니다.\n팀장으로 FastAPI 로그인·장소 API를 개발하고 북마크 API를 개선했으며 카카오맵 웹뷰를 앱과 연결했습니다.",
+        },
+        highlights: [
+          { en: "**FastAPI** login and place APIs", ko: "**FastAPI** 로그인·장소 API" },
+          { en: "API tests with pytest", ko: "pytest API 테스트" },
+          { en: "Team lead", ko: "팀장" },
+        ],
+        stack: "Python · FastAPI · Supabase · React Native · React · Kakao Maps",
+        cases: [
+          {
+            title: {
+              en: "Kakao login across app, browser and server",
+              ko: "앱·브라우저·서버를 오가는 카카오 로그인",
+            },
+            problem: {
+              en: "Kakao login (OAuth) runs in a browser, but the app is React Native and the tokens have to stay on the server, so the flow crosses three places.",
+              ko: "카카오 로그인(OAuth)은 브라우저에서 이뤄지는데 앱은 React Native이고 토큰은 서버에서 다뤄야 해서, 흐름이 세 곳을 오갑니다.",
+            },
+            solution: {
+              en: "The app asks the FastAPI backend for the Kakao login URL and opens it in a browser. After the user logs in, Kakao redirects the browser to the backend /callback with an authorization code. The backend exchanges the code for a Kakao token, fetches the user's profile and saves the user in Supabase, then issues the service's own access and refresh tokens and redirects to the app's deep link. The app catches that link with expo-linking, reads the tokens and stores them, and refreshes the access token when it expires.",
+              ko: "앱이 FastAPI 백엔드에서 카카오 로그인 URL을 받아 브라우저로 엽니다. 사용자가 로그인하면 카카오가 redirect_uri로 브라우저를 백엔드 /callback으로 보내면서 인가 코드를 전달합니다. 백엔드는 이 코드로 카카오 토큰을 받고 사용자 정보를 조회해 Supabase에 저장한 뒤, 서비스 자체 access·refresh 토큰을 발급해 앱의 딥링크로 리다이렉트합니다. 앱은 expo-linking으로 이 링크를 받아 토큰을 꺼내 저장하고, access 토큰이 만료되면 refresh 토큰으로 다시 발급받습니다.",
+            },
+            result: {
+              en: "Kakao tokens never reach the app; the app only holds the service's own access and refresh tokens.",
+              ko: "카카오 토큰은 앱에 노출되지 않고, 앱은 서비스 자체 access·refresh 토큰으로 로그인 상태를 유지합니다.",
+            },
+          },
+          {
+            title: { en: "Handling technical constraints in the map integration", ko: "지도 연동 과정의 기술적 제약 대응" },
+            problem: {
+              en: "Using the Kakao Maps SDK required app registration and approval, and rendering the map in the React Native environment had limits. The map integration could affect the whole development schedule.",
+              ko: "카카오맵 SDK 사용을 위한 앱 등록 및 승인 절차가 필요했고, React Native 환경에서 지도 렌더링에 제약이 있었습니다. 지도 연동이 전체 개발 일정에 영향을 줄 가능성이 있었습니다.",
+            },
+            solution: {
+              en: "I did the app registration and approval early in development to reduce the schedule risk. Instead of integrating the SDK directly in React Native, I chose a web-view-based map that could draw on my existing React experience, and connected the web view and the app with postMessage for passing data.",
+              ko: "앱 등록 및 승인 절차를 개발 초기에 진행해 일정 리스크를 줄였습니다. React Native에서 SDK를 직접 연동하는 대신, 기존 React 개발 경험을 활용할 수 있는 웹뷰 기반 지도 구현을 선택했습니다. 웹뷰와 앱 간 데이터 전달은 postMessage로 연결했습니다.",
+            },
+            result: {
+              en: "Without relying on a direct native SDK integration, I built map rendering, route display and place search inside the app through a web view.",
+              ko: "네이티브 SDK 직접 연동에 의존하지 않고, 앱 내 웹뷰를 통해 지도 렌더링, 동선 표시, 장소 검색 기능을 구현했습니다.",
+            },
+          },
+        ],
+        details: [
+          {
+            label: { en: "AI feature", ko: "AI 기능" },
+            body: {
+              en: "• The app takes places from the database or the Korea Tourism Organization TourAPI and picks recommendations by score, and the OpenAI API writes the reason. If the call fails, a rule-based sentence is used instead.\n• A teammate built this feature. As team lead, I managed the schedule and integrated the team's work.",
+              ko: "• DB나 한국관광공사 TourAPI에서 가져온 장소를 점수로 골라 추천하고, 추천 이유는 OpenAI API로 작성합니다. 호출에 실패하면 규칙 기반 문장으로 대신합니다.\n• 이 기능은 팀원이 개발했습니다. 저는 팀장으로 일정을 관리하고 팀원들의 작업을 통합했습니다.",
+            },
+          },
+        ],
+      },
       pm: {
         stack: "React Native · React · Vite · Kakao Maps · FastAPI",
         when: {
@@ -1750,15 +1918,15 @@ export const projects: Project[] = [
           {
             label: { en: "Tech notes", ko: "기술 메모" },
             body: {
-              en: "Built Kakao Maps as a React + Vite web view with lazy SDK loading, bridged to React Native through postMessage, and wrote FastAPI APIs for Kakao OAuth, places and bookmarks, tested with pytest. Kakao login runs through a browser redirect to the backend callback, which exchanges the code and returns the service's own tokens to the app through a deep link.",
-              ko: "카카오맵을 React + Vite 웹뷰로 만들어 SDK를 지연 로딩하고 postMessage로 React Native와 연결했으며, 카카오 OAuth·장소·북마크 FastAPI API를 만들고 pytest로 검증했습니다. 카카오 로그인은 브라우저 리다이렉트로 백엔드 callback이 인가 코드를 받아 토큰을 교환하고, 서비스 자체 토큰을 딥링크로 앱에 돌려주는 구조입니다.",
+              en: "Built Kakao Maps as a React + Vite web view with lazy SDK loading, and bridged it to React Native through postMessage. Wrote FastAPI APIs for Kakao OAuth and places and improved the bookmark API, tested with pytest. Kakao login runs through a browser redirect to the backend callback, which exchanges the code and returns the service's own tokens to the app through a deep link.",
+              ko: "카카오맵을 React + Vite 웹뷰로 만들어 SDK를 지연 로딩하고 postMessage로 React Native와 연결했습니다. 카카오 OAuth·장소 FastAPI API를 만들고 북마크 API를 개선했으며 pytest로 검증했습니다. 카카오 로그인은 브라우저 리다이렉트로 백엔드 callback이 인가 코드를 받아 토큰을 교환하고, 서비스 자체 토큰을 딥링크로 앱에 돌려주는 구조입니다.",
             },
           },
           {
             label: { en: "Features", ko: "핵심 기능" },
             body: {
-              en: "Taste-based place recommendations (TourAPI) · AI route generation with an LLM · Public transport guidance (ODsay API) · Map exploration with Kakao Maps · Missions and stamps that pull visitors to more local places.",
-              ko: "취향 기반 장소 추천(TourAPI) · LLM 기반 여행 동선 생성 · 대중교통 안내(ODsay API) · 카카오맵 지도 탐색 · 지역 장소 방문을 이끄는 미션·스탬프.",
+              en: "Taste-based place recommendations (TourAPI) · score-based route recommendation · LLM-written reasons · Public transport guidance (ODsay API) · Map exploration with Kakao Maps · Missions and stamps that pull visitors to more local places.",
+              ko: "취향 기반 장소 추천(TourAPI) · 점수 기반 여행 동선 추천 · LLM 추천 이유 생성 · 대중교통 안내(ODsay API) · 카카오맵 지도 탐색 · 지역 장소 방문을 이끄는 미션·스탬프.",
             },
           },
           {
@@ -1863,7 +2031,7 @@ export const projectOrder: Record<Role, string[]> = {
   frontend: ["vsgg", "baeugo", "tripick", "planu", "fatepet"],
   pm: ["augu", "baeugo", "tripick", "planu", "uni-pass", "ttokttok", "vsgg"],
   problemSolver: ["augu", "baeugo", "vsgg", "tripick", "planu", "uni-pass", "ttokttok"],
-  ai: ["collapia", "augu", "baeugo", "uni-pass", "vsgg", "planu"],
+  ai: ["collapia", "augu", "baeugo", "uni-pass", "tripick", "vsgg", "planu"],
 };
 
 /**

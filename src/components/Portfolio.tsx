@@ -35,6 +35,7 @@ export function Portfolio({ role, lang }: { role: Role; lang: Lang }) {
   const dotIds = [
     "top",
     "strengths",
+    ...(copy.howIWork ? (["how"] as const) : []),
     "work",
     "skills",
     "awards",
@@ -101,6 +102,25 @@ export function Portfolio({ role, lang }: { role: Role; lang: Lang }) {
             </div>
           </section>
 
+          {copy.howIWork && (
+            <section className="band-blush" id="how">
+              <div className="wrap">
+                <h2 className="sec-title">
+                  <b>{tx(ui.how)}</b>
+                  <small>{tx(ui.howSub)}</small>
+                </h2>
+                <ol className="how">
+                  {copy.howIWork.map((step, i) => (
+                    <li key={i}>
+                      <span className="how-n" aria-hidden="true">{i + 1}</span>
+                      <h3>{tx(step.title)}</h3>
+                      <p>{tx(step.body)}</p>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </section>
+          )}
 
           <section className="band-gray" id="work">
             <div className="wrap">

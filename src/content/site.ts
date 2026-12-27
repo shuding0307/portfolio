@@ -42,6 +42,8 @@ export type RoleCopy = {
     projects?: Text;
     visual?: StrengthVisualKind;
   }[];
+  /** Short numbered steps under the strengths. Omit to hide the section. */
+  howIWork?: { title: Text; body: Text }[];
   skillsSub: Text;
   skills: { group: Text; items: Text[] }[];
 };
@@ -256,8 +258,8 @@ export const roles: Record<Role, RoleCopy> = {
           ko: "크리에이터로 일하며 겪은 DM·스프레드시트 반복 업무의 비효율을 파악해, COLLAPIA 업무 자동화 도구로 직접 구현했습니다.",
         },
         body: {
-          en: "Working with 4 companies as a UGC creator, I experienced first-hand the inefficiency of moving between several communication channels and scattered files during collaboration. I split the real workflow into steps and first built COLLAPIA to handle posting, applying, reviewing, selecting and chat in one place.\n\n56 creators pre-registered and 42 have now joined, and 2 overseas companies posted jobs before the official launch. I handle everything alone, from planning and development to marketing and operations, and keep improving features based on user feedback.",
-          ko: "4개 회사와 UGC 크리에이터로 일하며 협업 과정에서 여러 소통 채널과 흩어진 파일들을 오가야 하는 비효율을 직접 겪었습니다. 실제 업무 흐름을 단계별로 나눈 뒤, 먼저 공고 등록·지원·검토·선정·채팅을 한곳에서 처리하는 COLLAPIA를 만들었습니다.\n\n크리에이터 56명이 사전 신청해 현재 42명이 가입했고, 정식 오픈 전 해외 기업 2곳이 공고를 등록했습니다. 기획부터 개발, 마케팅, 운영까지 혼자 맡아 사용자 의견을 반영하며 기능을 개선하고 있습니다.",
+          en: "Working with 4 companies as a UGC creator, I experienced first-hand the inefficiency of moving between several communication channels and scattered files during collaboration. I split the real workflow into steps and first built COLLAPIA to handle posting, applying, reviewing, selecting and chat in one place.\n\n56 creators pre-registered and 51 have now joined, and 2 overseas companies posted jobs before the official launch. I handle everything alone, from planning and development to marketing and operations, and keep improving features based on user feedback.",
+          ko: "4개 회사와 UGC 크리에이터로 일하며 협업 과정에서 여러 소통 채널과 흩어진 파일들을 오가야 하는 비효율을 직접 겪었습니다. 실제 업무 흐름을 단계별로 나눈 뒤, 먼저 공고 등록·지원·검토·선정·채팅을 한곳에서 처리하는 COLLAPIA를 만들었습니다.\n\n크리에이터 56명이 사전 신청해 현재 51명이 가입했고, 정식 오픈 전 해외 기업 2곳이 공고를 등록했습니다. 기획부터 개발, 마케팅, 운영까지 혼자 맡아 사용자 의견을 반영하며 기능을 개선하고 있습니다.",
         },
         projects: { en: "Featured: COLLAPIA", ko: "대표 프로젝트: COLLAPIA" },
       },
@@ -269,12 +271,12 @@ export const roles: Record<Role, RoleCopy> = {
           ko: "근거를 찾아 쓰는 AI를 만들고 결과까지 검증합니다",
         },
         summary: {
-          en: "On uni-pass, I developed the search and answer generation of RAG over school regulations. On Augu, I checked the evidence the AI generated against the source posts and code to find errors and omissions, and kept number calculation in code to secure accuracy",
-          ko: "uni-pass에서 학칙 기반 RAG의 검색과 답변 생성을 개발했습니다. Augu에서 AI가 생성한 근거를 원본 게시물·코드와 대조해 오류와 누락을 검증하고, 수치 계산은 코드로 분리해 정확도를 확보했습니다.",
+          en: "On uni-pass, I developed the search and answer generation of RAG over school regulations. On Augu, I used code to check the evidence the AI generated against the source posts to find errors and omissions, and kept number calculation in code to secure accuracy",
+          ko: "uni-pass에서 학칙 기반 RAG의 검색과 답변 생성을 개발했습니다. Augu에서 AI가 생성한 근거를 원본 게시물과 코드로 대조해 오류와 누락을 검증하고, 수치 계산은 코드로 분리해 정확도를 확보했습니다.",
         },
         body: {
-          en: "On uni-pass, I took on the search, answer generation and prompts of its RAG over school regulations, using AI coding tools. PostgreSQL full-text search finds the relevant rules, which go into the LLM prompt so its recommendations rest on real regulations.\n\nOn Augu, code calculates quantitative metrics such as posting frequency, and the AI handles only qualitative judgment. Code checks that every post the AI cites actually exists in the input data, removes evidence that does not, and I designed it to hold the judgment back when none is left.\n\nOn COLLAPIA, I compared the designs and code written with Claude Code against the planning and policy documents and used the screens myself to find errors and omissions. CI verifies types, builds, missing translations and database permissions on every PR.",
-          ko: "uni-pass에서는 학칙 기반 RAG의 검색과 답변 생성, 프롬프트를 맡아 AI 코딩 도구로 개발했습니다. PostgreSQL 전문 검색으로 관련 학칙을 찾고 이를 LLM 프롬프트에 넣어 추천 사유가 실제 규정을 근거로 하게 했습니다.\n\nAugu에서는 게시 빈도 같은 정량 지표는 코드가 계산하고, AI는 정성 판단만 맡도록 역할을 나눴습니다. AI가 근거로 든 게시물이 실제 입력 데이터에 있는지 코드로 확인해 없는 근거는 지우고, 근거가 하나도 남지 않으면 ‘판단 보류’로 처리하도록 설계했습니다.\n\nCOLLAPIA에서는 Claude Code로 작성한 설계와 코드를 기획서·정책 문서와 대조하고, 화면을 직접 써 보며 오류와 누락을 찾았습니다. 타입, 빌드, 번역 누락, DB 권한은 PR마다 CI가 검증합니다.",
+          en: "On uni-pass, I took on the search, answer generation and prompts of its RAG over school regulations, using AI coding tools. PostgreSQL full-text search finds the relevant rules, which go into the LLM prompt so its recommendations rest on real regulations.\n\nOn Augu, code calculates quantitative metrics such as posting frequency, and the AI handles only qualitative judgment. Code checks that every post the AI cites actually exists in the input data, removes evidence that does not, and I designed it to hold the judgment back when none is left.\n\nOn COLLAPIA, I used the screens built with Claude Code myself to find parts that were missing or differed from the planning and policy documents. CI verifies types, builds, missing translations and database permissions on every PR.",
+          ko: "uni-pass에서는 학칙 기반 RAG의 검색과 답변 생성, 프롬프트를 맡아 AI 코딩 도구로 개발했습니다. PostgreSQL 전문 검색으로 관련 학칙을 찾고 이를 LLM 프롬프트에 넣어 추천 사유가 실제 규정을 근거로 하게 했습니다.\n\nAugu에서는 게시 빈도 같은 정량 지표는 코드가 계산하고, AI는 정성 판단만 맡도록 역할을 나눴습니다. AI가 근거로 든 게시물이 실제 입력 데이터에 있는지 코드로 확인해 없는 근거는 지우고, 근거가 하나도 남지 않으면 ‘판단 보류’로 처리하도록 설계했습니다.\n\nCOLLAPIA에서는 Claude Code로 만든 화면을 직접 써 보며 기획서·정책 문서와 다르거나 누락된 부분을 찾았습니다. 타입, 빌드, 번역 누락, DB 권한은 PR마다 CI가 검증합니다.",
         },
         projects: { en: "Featured: uni-pass, Augu, COLLAPIA", ko: "대표 프로젝트: uni-pass, Augu, COLLAPIA" },
       },
@@ -294,6 +296,29 @@ export const roles: Record<Role, RoleCopy> = {
           ko: "COLLAPIA에서는 여러 담당자가 같은 지원 건을 동시에 수정하거나, 공고 게시 요청이 같은 순간에 몰릴 수 있습니다. 이때도 데이터 정합성이 깨지지 않도록 지원 상태 변경과 공고 개수 제한을 DB 트랜잭션과 행 잠금으로 처리했습니다.\n\n더존비즈온 인턴십에서는 BAEUGO의 로그인, 학습, 퀴즈, 강좌 관리 화면을 개발하고 API와 연동했습니다. 보호 영상이 401/403 오류로 재생되지 않는 원인을 찾아 백엔드 담당자에게 Signed URL 방식을 제안하고 프론트엔드 연동을 완료했습니다.",
         },
         projects: { en: "Featured: COLLAPIA, BAEUGO (Douzone Bizon)", ko: "대표 프로젝트: COLLAPIA, BAEUGO(더존비즈온)" },
+      },
+    ],
+    howIWork: [
+      {
+        title: { en: "Look at the problem first-hand", ko: "불편을 직접 확인합니다" },
+        body: {
+          en: "COLLAPIA started from what frustrated me while working as a creator, and Augu from interviews and a survey with creators.",
+          ko: "COLLAPIA는 크리에이터로 일하며 겪은 불편에서, Augu는 크리에이터 인터뷰와 설문에서 시작했습니다.",
+        },
+      },
+      {
+        title: { en: "Set the scope and build fast with AI", ko: "범위를 정하고 AI로 빠르게 만듭니다" },
+        body: {
+          en: "I decide which features are essential, then develop with AI coding tools such as Claude Code and Codex. On BAEUGO, we finished the core features within 6 weeks.",
+          ko: "꼭 필요한 기능부터 정한 뒤 Claude Code와 Codex 같은 AI 코딩 도구로 개발합니다. BAEUGO에서는 6주 안에 핵심 기능을 완성했습니다.",
+        },
+      },
+      {
+        title: { en: "Use it, then improve it", ko: "직접 써 보고 개선합니다" },
+        body: {
+          en: "I use the screens myself to find what is missing or broken. I also act on user feedback, such as adding Korean and English tabs to COLLAPIA job posts.",
+          ko: "화면을 직접 써 보며 누락과 오류를 찾습니다. 사용자 의견도 반영해 COLLAPIA 공고 작성에 한국어·영어 탭을 추가했습니다.",
+        },
       },
     ],
     skillsSub: { en: "Tools I build with", ko: "주로 다루는 기술" },
@@ -437,6 +462,7 @@ export const ui = {
   dots: {
     top: { en: "Intro", ko: "소개" },
     strengths: { en: "Strengths", ko: "핵심 역량" },
+    how: { en: "How I work", ko: "일하는 방식" },
     skills: { en: "Skills", ko: "기술" },
     work: { en: "Work", ko: "프로젝트" },
     awards: { en: "Awards & more", ko: "수상 및 기타 경험" },
@@ -444,6 +470,8 @@ export const ui = {
     contact: { en: "Contact", ko: "연락처" },
   },
   strengths: { en: "STRENGTHS", ko: "핵심 역량" },
+  how: "How I Work",
+  howSub: { en: "From problem to improvement", ko: "일하는 방식" },
   skills: { en: "SKILLS", ko: "기술" },
   work: { en: "SELECTED WORK", ko: "프로젝트" },
   awardsTitle: { en: "AWARDS & OTHER EXPERIENCE", ko: "수상 및 기타 경험" },
@@ -468,6 +496,7 @@ export const ui = {
   background: { en: "Background", ko: "배경" },
   business: { en: "Business", ko: "비즈니스 배경" },
   pain: { en: "User pain", ko: "사용자 페인포인트" },
+  features: { en: "Features", ko: "기능 소개" },
   problemsAndSolutions: { en: "Problems & solutions", ko: "문제와 해결" },
   outcome: { en: "Outcome", ko: "성과" },
   glance: { en: "At a glance", ko: "한눈에 보기" },
